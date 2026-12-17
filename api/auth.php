@@ -4,6 +4,22 @@
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers/auth_middleware.php';
+require_once __DIR__ . '/services/MailService.php';
+
+function ensurePasswordResetsTable(PDO $pdo): void {
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS `password_resets` (
+          `id` INT AUTO_INCREMENT PRIMARY KEY,
+          `user_id` INT NOT NULL,
+          `token_hash` VARCHAR(64) NOT NULL UNIQUE,
+          `expires_at` DATETIME NOT NULL,
+          `used_at` DATETIME NULL,
+          `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          INDEX `idx_pr_user` (`user_id`),
+          CONSTRAINT `fk_pr_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+    );
+}
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $action = $_GET['action'] ?? 'login';
@@ -167,6 +183,91 @@ try {
         sendResponse([
             'status'  => 'success',
             'message' => 'Kata sandi berhasil diperbarui.',
+        ]);
+    }
+
+    if ($action === 'forgot-password') {
+        if ($method !== 'POST') {
+            sendResponse(['status' => 'error', 'message' => 'Metode harus POST'], 405);
+        }
+
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            sendResponse(['status' => 'error', 'message' => 'Masukkan alamat email yang valid.'], 400);
+        }
+
+        ensurePasswordResetsTable($pdo);
+
+        $stmt = $pdo->prepare("SELECT id, name, email, is_active FROM users WHERE email = ? LIMIT 1");
+        $stmt->execute([$email]);
+        $user = $stmt->fetch();
+
+        if ($user && (int) ($user['is_active'] ?? 1) === 1) {
+            $rawToken  = bin2hex(random_bytes(32));
+            $tokenHash = hash('sha256', $rawToken);
+            $expiresAt = date('Y-m-d H:i:s', strtotime('+1 hour'));
+
+            // Tandai token lama yang belum terpakai sebagai kedaluwarsa/terpakai
+            $stmtClean = $pdo->prepare("UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL");
+            $stmtClean->execute([(int) $user['id']]);
+
+            $stmtIns = $pdo->prepare(
+                "INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (?, ?, ?)"
+            );
+            $stmtIns->execute([(int) $user['id'], $tokenHash, $expiresAt]);
+
+            $resetUrl = APP_URL . '/lupa-kata-sandi?token=' . urlencode($rawToken);
+            MailService::sendPasswordResetEmail($user['email'], (string) ($user['name'] ?? ''), $resetUrl);
+        }
+
+        sendResponse([
+            'status'  => 'success',
+            'message' => 'Jika email tersebut terdaftar di asetlab.id, tautan reset kata sandi telah dikirim ke kotak masuk Anda.',
+        ]);
+    }
+
+    if ($action === 'reset-password') {
+        if ($method !== 'POST') {
+            sendResponse(['status' => 'error', 'message' => 'Metode harus POST'], 405);
+        }
+
+        $rawToken    = trim((string) ($input['token'] ?? ''));
+        $newPassword = (string) ($input['new_password'] ?? '');
+
+        if ($rawToken === '' || strlen($newPassword) < 8) {
+            sendResponse(['status' => 'error', 'message' => 'Token valid dan kata sandi baru minimal 8 karakter wajib diisi.'], 400);
+        }
+
+        ensurePasswordResetsTable($pdo);
+
+        $tokenHash = hash('sha256', $rawToken);
+        $stmt = $pdo->prepare(
+            "SELECT id, user_id, expires_at, used_at
+             FROM password_resets
+             WHERE token_hash = ?
+             LIMIT 1"
+        );
+        $stmt->execute([$tokenHash]);
+        $row = $stmt->fetch();
+
+        if (!$row || !empty($row['used_at']) || strtotime((string) $row['expires_at']) < time()) {
+            sendResponse(['status' => 'error', 'message' => 'Tautan reset kata sandi tidak valid atau sudah kedaluwarsa.'], 400);
+        }
+
+        $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
+        $pdo->beginTransaction();
+
+        $stmtUpdUser = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+        $stmtUpdUser->execute([$newHash, (int) $row['user_id']]);
+
+        $stmtUpdReset = $pdo->prepare("UPDATE password_resets SET used_at = NOW() WHERE id = ?");
+        $stmtUpdReset->execute([(int) $row['id']]);
+
+        $pdo->commit();
+
+        sendResponse([
+            'status'  => 'success',
+            'message' => 'Kata sandi berhasil diatur ulang. Silakan masuk menggunakan kata sandi baru Anda.',
         ]);
     }
 

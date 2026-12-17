@@ -21,6 +21,7 @@ import ConsultationsView from '@/views/admin/ConsultationsView.vue';
 
 import LoginView from '@/views/auth/LoginView.vue';
 import RegisterView from '@/views/auth/RegisterView.vue';
+import ForgotPasswordView from '@/views/auth/ForgotPasswordView.vue';
 import CustomerLibraryView from '@/views/account/CustomerLibraryView.vue';
 
 import { isAuthenticated, isAdmin, authChecked, verifySession } from '@/stores/auth';
@@ -145,6 +146,17 @@ const routes = [
     meta: {
       guestOnly: true,
       title: 'Daftar Akun Baru — asetlab.id',
+      robots: 'noindex, nofollow',
+    },
+  },
+  {
+    path: '/lupa-kata-sandi',
+    alias: '/forgot-password',
+    name: 'ForgotPassword',
+    component: ForgotPasswordView,
+    meta: {
+      guestOnly: true,
+      title: 'Reset Kata Sandi — asetlab.id',
       robots: 'noindex, nofollow',
     },
   },

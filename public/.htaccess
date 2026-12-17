@@ -9,6 +9,12 @@
   # Blokir akses publik ke folder storage private di level root
   RewriteRule ^storage/ - [F,L]
 
+  # Sitemap XML dinamis & Dynamic OG meta untuk halaman detail produk
+  RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^produk/([^/]+)/?$ api/seo_product.php?slug=$1 [L,QSA]
+
   # Jangan rewrite jika request menuju folder api atau uploads
   RewriteRule ^api/ - [L]
   RewriteRule ^uploads/ - [L]

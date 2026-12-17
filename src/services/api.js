@@ -90,6 +90,21 @@ export const AuthApi = {
       }),
     });
   },
+  async forgotPassword(email) {
+    return request('/auth.php?action=forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+  async resetPassword(token, newPassword) {
+    return request('/auth.php?action=reset-password', {
+      method: 'POST',
+      body: JSON.stringify({
+        token,
+        new_password: newPassword,
+      }),
+    });
+  },
 };
 
 // ----------------------------------------------------

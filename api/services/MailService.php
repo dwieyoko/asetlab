@@ -130,6 +130,45 @@ class MailService
         return self::send($toEmail, $subject, $html);
     }
 
+    public static function sendPasswordResetEmail(string $toEmail, string $name, string $resetUrl): bool
+    {
+        $toEmail = trim($toEmail);
+        if ($toEmail === '' || !filter_var($toEmail, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+
+        $safeName = htmlspecialchars($name !== '' ? $name : 'Pengguna', ENT_QUOTES, 'UTF-8');
+        $safeUrl  = htmlspecialchars($resetUrl, ENT_QUOTES, 'UTF-8');
+        $subject  = '[AsetLab] Permintaan Reset Kata Sandi';
+        $html     = "<!DOCTYPE html>
+<html lang=\"id\">
+<body style=\"margin:0;padding:24px;background:#0a0e17;font-family:Arial,Helvetica,sans-serif;color:#dfe2ef;\">
+  <div style=\"max-width:600px;margin:0 auto;background:#131926;border:1px solid #1e293b;border-radius:12px;overflow:hidden;\">
+    <div style=\"padding:24px;background:#0f131c;border-bottom:1px solid #1e293b;\">
+      <div style=\"font-size:22px;font-weight:800;color:#00f2fe;\">aset<span style=\"color:#4edea3;\">lab</span>.id</div>
+      <p style=\"margin:6px 0 0;font-size:13px;color:#94a3b8;\">Keamanan Akun &amp; Pemulihan Kata Sandi</p>
+    </div>
+    <div style=\"padding:24px;\">
+      <h2 style=\"margin:0 0 12px;color:#ffffff;font-size:18px;\">Halo {$safeName},</h2>
+      <p style=\"margin:0 0 18px;font-size:14px;color:#cbd5e1;line-height:1.6;\">
+        Kami menerima permintaan untuk mengatur ulang kata sandi akun asetlab.id Anda. Klik tombol di bawah ini untuk membuat kata sandi baru (tautan berlaku 1 jam):
+      </p>
+      <div style=\"text-align:center;margin:24px 0;\">
+        <a href=\"{$safeUrl}\" style=\"display:inline-block;padding:12px 28px;background:linear-gradient(90deg,#00f2fe,#4edea3);color:#0a0e17;text-decoration:none;border-radius:12px;font-weight:700;font-size:14px;\">
+          Atur Ulang Kata Sandi
+        </a>
+      </div>
+      <p style=\"margin:16px 0 0;font-size:12px;color:#94a3b8;line-height:1.5;\">
+        Jika Anda tidak merasa meminta reset kata sandi, abaikan email ini. Kata sandi akun Anda tidak akan berubah.
+      </p>
+    </div>
+  </div>
+</body>
+</html>";
+
+        return self::send($toEmail, $subject, $html);
+    }
+
     public static function send(string $to, string $subject, string $htmlBody): bool
     {
         $smtpEnabled = (bool) appConfig('SMTP_ENABLED', false);

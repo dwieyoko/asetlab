@@ -86,7 +86,12 @@
               </div>
 
               <div class="flex flex-col gap-space-xs text-left">
-                <label class="font-label-lg text-label-lg text-white" for="passwordInput">Kata Sandi</label>
+                <div class="flex items-center justify-between">
+                  <label class="font-label-lg text-label-lg text-white" for="passwordInput">Kata Sandi</label>
+                  <router-link to="/lupa-kata-sandi" class="font-label-sm text-label-sm text-[#00f2fe] hover:underline">
+                    Lupa Kata Sandi?
+                  </router-link>
+                </div>
                 <div class="relative flex items-center">
                   <span class="material-symbols-outlined absolute left-space-md text-[#94a3b8] text-[20px] pointer-events-none">key</span>
                   <input id="passwordInput" v-model="password" :type="showPassword ? 'text' : 'password'" required placeholder="••••••••••••" class="w-full bg-[#1e2433] text-white font-body-md text-body-md rounded-xl pl-11 pr-12 py-3 placeholder:text-slate-500 border border-slate-700/80 focus:border-[#00f2fe] focus:outline-none focus:ring-2 focus:ring-[#00f2fe]/20 transition-all duration-200 shadow-inner" />
