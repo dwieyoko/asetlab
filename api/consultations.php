@@ -60,6 +60,19 @@ try {
         sendResponse(['status' => 'success', 'message' => 'Status konsultasi diperbarui']);
     }
 
+    if ($method === 'DELETE') {
+        requireAdmin($pdo);
+        $id = (int) ($_GET['id'] ?? 0);
+        if ($id <= 0) {
+            sendResponse(['status' => 'error', 'message' => 'ID konsultasi tidak valid'], 400);
+        }
+
+        $stmt = $pdo->prepare("DELETE FROM consultations WHERE id = ?");
+        $stmt->execute([$id]);
+
+        sendResponse(['status' => 'success', 'message' => 'Pesan konsultasi berhasil dihapus']);
+    }
+
     sendResponse(['status' => 'error', 'message' => 'Metode HTTP tidak didukung'], 405);
 } catch (PDOException $e) {
     error_log('[AsetLab Consultations Error] ' . $e->getMessage());

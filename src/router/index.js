@@ -15,6 +15,9 @@ import DashboardOverviewView from '@/views/admin/DashboardOverviewView.vue';
 import OrdersManagementView from '@/views/admin/OrdersManagementView.vue';
 import ProductsManagementView from '@/views/admin/ProductsManagementView.vue';
 import TransactionsView from '@/views/admin/TransactionsView.vue';
+import DigitalLicensesView from '@/views/admin/DigitalLicensesView.vue';
+import CouponsManagementView from '@/views/admin/CouponsManagementView.vue';
+import ConsultationsView from '@/views/admin/ConsultationsView.vue';
 
 import LoginView from '@/views/auth/LoginView.vue';
 import RegisterView from '@/views/auth/RegisterView.vue';
@@ -177,6 +180,24 @@ const routes = [
         name: 'Transaksi & Keuangan',
         component: TransactionsView,
         meta: { title: 'Laporan Transaksi — Admin asetlab.id' },
+      },
+      {
+        path: 'lisensi',
+        name: 'Order & Lisensi Digital',
+        component: DigitalLicensesView,
+        meta: { title: 'Order & Lisensi Digital — Admin asetlab.id' },
+      },
+      {
+        path: 'kupon',
+        name: 'Kupon Promo',
+        component: CouponsManagementView,
+        meta: { title: 'Manajemen Kupon — Admin asetlab.id' },
+      },
+      {
+        path: 'konsultasi',
+        name: 'Inbox Konsultasi',
+        component: ConsultationsView,
+        meta: { title: 'Inbox Konsultasi — Admin asetlab.id' },
       },
     ],
   },

@@ -75,7 +75,9 @@
               <div class="font-headline-md font-bold text-tertiary tracking-tight font-tabular">
                 {{ kpi.active_projects }} <span class="font-headline-sm font-normal text-on-surface-variant">proyek</span>
               </div>
-              <p class="font-body-sm text-outline mt-1">{{ kpi.new_consultations }} lead konsultasi baru</p>
+              <router-link to="/admin/konsultasi" class="font-body-sm text-primary-container hover:underline mt-1 inline-block">
+                {{ kpi.new_consultations }} lead konsultasi baru →
+              </router-link>
             </div>
           </div>
 

@@ -211,6 +211,50 @@ export const CouponsApi = {
     }).toString();
     return request(`/coupons.php?${qs}`);
   },
+  async getAll() {
+    return request('/coupons.php');
+  },
+  async create(payload) {
+    return request('/coupons.php', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+  async toggle(id, isActive) {
+    return request(`/coupons.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ id, is_active: isActive ? 1 : 0 }),
+    });
+  },
+  async delete(id) {
+    return request(`/coupons.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+  },
+};
+
+export const LicensesApi = {
+  async getAll() {
+    return request('/licenses.php');
+  },
+  async resetQuota(id) {
+    return request(`/licenses.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ id, action: 'reset_quota' }),
+    });
+  },
+  async setMaxDownloads(id, maxDownloads) {
+    return request(`/licenses.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ id, action: 'set_max_downloads', max_downloads: maxDownloads }),
+    });
+  },
+  async toggleActive(id, isActive) {
+    return request(`/licenses.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ id, action: 'toggle_active', is_active: isActive ? 1 : 0 }),
+    });
+  },
 };
 
 // ----------------------------------------------------
@@ -284,6 +328,17 @@ export const ConsultationsApi = {
   },
   async getAll() {
     return request('/consultations.php');
+  },
+  async updateStatus(id, status) {
+    return request(`/consultations.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ id, status }),
+    });
+  },
+  async delete(id) {
+    return request(`/consultations.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
   },
 };
 

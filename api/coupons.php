@@ -91,6 +91,12 @@ try {
         $maxUses  = isset($input['max_uses']) && $input['max_uses'] !== '' ? (int) $input['max_uses'] : null;
         $expires  = !empty($input['expires_at']) ? $input['expires_at'] : null;
 
+        $checkStmt = $pdo->prepare("SELECT id FROM coupons WHERE code = ? LIMIT 1");
+        $checkStmt->execute([$code]);
+        if ($checkStmt->fetch()) {
+            sendResponse(['status' => 'error', 'message' => "Kode kupon {$code} sudah terdaftar."], 409);
+        }
+
         $stmt = $pdo->prepare(
             "INSERT INTO coupons (code, discount_type, discount_value, min_purchase, max_uses, expires_at, is_active)
              VALUES (?, ?, ?, ?, ?, ?, 1)"
@@ -98,6 +104,25 @@ try {
         $stmt->execute([$code, $type, $value, $minPurch, $maxUses, $expires]);
 
         sendResponse(['status' => 'success', 'message' => "Kupon {$code} berhasil dibuat."], 201);
+    }
+
+    if ($method === 'PUT') {
+        requireAdmin($pdo);
+        $input    = getJsonInput();
+        $id       = (int) ($_GET['id'] ?? ($input['id'] ?? 0));
+        $isActive = isset($input['is_active']) ? (int) (bool) $input['is_active'] : null;
+
+        if ($id <= 0 || $isActive === null) {
+            sendResponse(['status' => 'error', 'message' => 'ID kupon dan status aktif wajib diisi'], 400);
+        }
+
+        $stmt = $pdo->prepare("UPDATE coupons SET is_active = ? WHERE id = ?");
+        $stmt->execute([$isActive, $id]);
+
+        sendResponse([
+            'status'  => 'success',
+            'message' => $isActive ? 'Kupon diaktifkan kembali.' : 'Kupon dinonaktifkan.',
+        ]);
     }
 
     if ($method === 'DELETE') {

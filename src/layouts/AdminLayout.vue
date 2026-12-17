@@ -63,6 +63,33 @@
             <span class="font-label-md text-label-md">Transaksi & Keuangan</span>
           </router-link>
 
+          <router-link
+            to="/admin/lisensi"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
+            :class="$route.path === '/admin/lisensi' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
+          >
+            <span class="material-symbols-outlined text-[20px]">key</span>
+            <span class="font-label-md text-label-md">Order &amp; Lisensi Digital</span>
+          </router-link>
+
+          <router-link
+            to="/admin/kupon"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
+            :class="$route.path === '/admin/kupon' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
+          >
+            <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+            <span class="font-label-md text-label-md">Kupon Promo</span>
+          </router-link>
+
+          <router-link
+            to="/admin/konsultasi"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
+            :class="$route.path === '/admin/konsultasi' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
+          >
+            <span class="material-symbols-outlined text-[20px]">inbox</span>
+            <span class="font-label-md text-label-md">Inbox Konsultasi</span>
+          </router-link>
+
           <div class="my-2 border-t border-outline-variant/20"></div>
 
           <router-link 
