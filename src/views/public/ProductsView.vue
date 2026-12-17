@@ -167,7 +167,8 @@
                     >
                       {{ formatRupiah(item.original_price) }}
                     </span>
-                    <div class="font-headline-md text-headline-md text-primary font-extrabold">{{ formatRupiah(item.price) }}</div>
+                    <div v-if="item.price <= 0" class="font-headline-md text-headline-md text-secondary font-extrabold">GRATIS</div>
+                    <div v-else class="font-headline-md text-headline-md text-primary font-extrabold">{{ formatRupiah(item.price) }}</div>
                   </div>
                   <span
                     v-if="getDiscountPercent(item) > 0"
@@ -191,8 +192,8 @@
                     class="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-md text-label-md font-bold shadow-[0_2px_14px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all"
                     type="button"
                   >
-                    <span class="material-symbols-outlined text-[16px]">bolt</span>
-                    <span>Beli Instan</span>
+                    <span class="material-symbols-outlined text-[16px]">{{ item.price <= 0 ? 'download' : 'bolt' }}</span>
+                    <span>{{ item.price <= 0 ? 'Klaim Gratis' : 'Beli Instan' }}</span>
                   </button>
                 </div>
 

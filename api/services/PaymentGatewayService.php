@@ -95,6 +95,17 @@ class PaymentGatewayService
 
         $finishUrl = APP_URL . '/transaksi/' . rawurlencode($order['invoice_number']) . '?token=' . rawurlencode($order['access_token']);
 
+        $enabledPaymentsMap = [
+            'QRIS Dinamis'             => ['other_qris', 'gopay', 'shopeepay'],
+            'BCA Virtual Account'      => ['bca_va'],
+            'Mandiri Virtual Account'  => ['echannel'],
+            'BRI Virtual Account'      => ['bri_va'],
+            'BNI Virtual Account'      => ['bni_va'],
+            'BRI / BNI Virtual Account' => ['bri_va', 'bni_va'],
+        ];
+        $selectedMethod  = (string) ($order['payment_method'] ?? '');
+        $enabledPayments = $enabledPaymentsMap[$selectedMethod] ?? null;
+
         $payload = [
             'transaction_details' => [
                 'order_id'     => $order['invoice_number'],
@@ -114,6 +125,10 @@ class PaymentGatewayService
                 'duration' => 24,
             ],
         ];
+
+        if (is_array($enabledPayments) && count($enabledPayments) > 0) {
+            $payload['enabled_payments'] = $enabledPayments;
+        }
 
         $response = self::httpPostJson($endpoint, $payload, [
             'Authorization: Basic ' . base64_encode($serverKey . ':'),

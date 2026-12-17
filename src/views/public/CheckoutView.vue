@@ -12,13 +12,22 @@
             {{ isAuthenticated ? `Masuk sebagai ${user?.name} (${user?.email})` : 'Guest Checkout aktif — tidak perlu daftar akun untuk langsung membeli.' }}
           </p>
         </div>
-        <router-link
-          to="/produk"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary"
-        >
-          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
-          Tambah Produk Lain
-        </router-link>
+        <div class="flex items-center gap-4">
+          <router-link
+            to="/lacak-pesanan"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-container hover:underline"
+          >
+            <span class="material-symbols-outlined text-[16px]">search</span>
+            Lacak Pesanan Sebelumnya
+          </router-link>
+          <router-link
+            to="/produk"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary"
+          >
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            Tambah Produk Lain
+          </router-link>
+        </div>
       </div>
 
       <!-- Empty Cart State -->
@@ -102,14 +111,29 @@
             </div>
           </div>
 
-          <!-- Step 2: Metode Pembayaran -->
+          <!-- Step 2: Metode Pembayaran (Otomatis dilewati jika total Rp 0) -->
           <div class="rounded-xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
             <div class="flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-full bg-secondary/20 text-secondary font-bold text-xs flex items-center justify-center">2</span>
-              <h2 class="font-headline-sm text-primary font-bold">Pilih Metode Pembayaran</h2>
+              <h2 class="font-headline-sm text-primary font-bold">
+                {{ finalTotal <= 0 ? 'Konfirmasi Klaim Gratis' : 'Pilih Metode Pembayaran' }}
+              </h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div
+              v-if="finalTotal <= 0"
+              class="p-4 rounded-xl bg-secondary/10 border border-secondary/30 text-xs text-on-surface flex items-start gap-3"
+            >
+              <span class="material-symbols-outlined text-secondary text-[22px] shrink-0">verified</span>
+              <div class="space-y-1">
+                <p class="font-bold text-secondary">Total Pembayaran Rp 0 (Gratis)</p>
+                <p class="text-on-surface-variant">
+                  Tidak perlu transfer atau gateway pembayaran. License Key dan tautan unduhan file langsung aktif begitu Anda menekan tombol di samping.
+                </p>
+              </div>
+            </div>
+
+            <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
                 v-for="method in paymentMethods"
                 :key="method.id"
@@ -162,7 +186,7 @@
                   <p class="text-[11px] text-outline truncate">{{ item.license_type }}</p>
                 </div>
                 <div class="text-right shrink-0">
-                  <p class="text-xs font-bold text-secondary">{{ formatRupiah(item.price) }}</p>
+                  <p class="text-xs font-bold text-secondary">{{ item.price <= 0 ? 'GRATIS' : formatRupiah(item.price) }}</p>
                   <button
                     @click="removeFromCart(item.id)"
                     type="button"
@@ -214,7 +238,8 @@
               </div>
               <div class="pt-3 border-t border-outline-variant/30 flex justify-between items-baseline">
                 <span class="font-label-lg text-primary font-bold">Total Pembayaran</span>
-                <span class="font-headline-md text-2xl text-primary font-extrabold">{{ formatRupiah(finalTotal) }}</span>
+                <span v-if="finalTotal <= 0" class="font-headline-md text-2xl text-secondary font-extrabold">GRATIS</span>
+                <span v-else class="font-headline-md text-2xl text-primary font-extrabold">{{ formatRupiah(finalTotal) }}</span>
               </div>
             </div>
 
@@ -223,8 +248,8 @@
               :disabled="isSubmitting"
               class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
             >
-              <span class="material-symbols-outlined text-[20px]">{{ isSubmitting ? 'progress_activity' : 'lock' }}</span>
-              <span>{{ isSubmitting ? 'Membuat Invoice...' : 'Buat Pesanan & Bayar Sekarang' }}</span>
+              <span class="material-symbols-outlined text-[20px]">{{ isSubmitting ? 'progress_activity' : (finalTotal <= 0 ? 'download_done' : 'lock') }}</span>
+              <span>{{ isSubmitting ? 'Memproses Pesanan...' : (finalTotal <= 0 ? 'Klaim & Unduh Gratis Sekarang' : 'Buat Pesanan & Bayar Sekarang') }}</span>
             </button>
 
             <p class="text-[11px] text-outline text-center">
@@ -320,7 +345,7 @@ async function submitCheckout() {
       buyer_name: buyer.value.name.trim(),
       buyer_email: buyer.value.email.trim().toLowerCase(),
       buyer_whatsapp: cleanWa ? `62${cleanWa}` : '',
-      payment_method: selectedPaymentMethod.value,
+      payment_method: finalTotal.value <= 0 ? 'Gratis (Rp 0)' : selectedPaymentMethod.value,
       coupon_code: appliedCoupon.value?.code || '',
       product_ids: items.value.map((i) => i.id),
     };

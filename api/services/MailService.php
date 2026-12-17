@@ -73,6 +73,63 @@ class MailService
         return self::send($toEmail, $subject, $html);
     }
 
+    public static function sendInvoiceAccessLinksEmail(string $toEmail, array $orders): bool
+    {
+        $toEmail = trim($toEmail);
+        if ($toEmail === '' || !filter_var($toEmail, FILTER_VALIDATE_EMAIL) || count($orders) === 0) {
+            return false;
+        }
+
+        $rowsHtml = '';
+        foreach ($orders as $ord) {
+            $inv = htmlspecialchars((string) ($ord['invoice_number'] ?? ''), ENT_QUOTES, 'UTF-8');
+            $token = (string) ($ord['access_token'] ?? '');
+            $status = (string) ($ord['status'] ?? 'pending');
+            $totalFmt = 'Rp ' . number_format((float) ($ord['total_amount'] ?? 0), 0, ',', '.');
+            $url = APP_URL . '/transaksi/' . rawurlencode((string) ($ord['invoice_number'] ?? '')) . '?token=' . rawurlencode($token);
+            $statusLabel = $status === 'paid' ? 'Lunas' : ($status === 'pending' ? 'Menunggu Pembayaran' : ucfirst($status));
+            $statusColor = $status === 'paid' ? '#4edea3' : ($status === 'pending' ? '#fbbf24' : '#f87171');
+
+            $rowsHtml .= "
+            <tr>
+              <td style=\"padding:12px;border-bottom:1px solid #1e293b;color:#f1f5f9;font-size:13px;\">
+                <strong style=\"font-family:monospace;\">{$inv}</strong><br/>
+                <span style=\"font-size:12px;color:{$statusColor};\">{$statusLabel}</span> • <span style=\"color:#cbd5e1;\">{$totalFmt}</span>
+              </td>
+              <td style=\"padding:12px;border-bottom:1px solid #1e293b;text-align:right;\">
+                <a href=\"{$url}\" style=\"display:inline-block;padding:8px 14px;background:#00f2fe;color:#0a0e17;text-decoration:none;border-radius:12px;font-weight:700;font-size:12px;\">Buka Invoice</a>
+              </td>
+            </tr>";
+        }
+
+        $subject = '[AsetLab] Tautan Akses Invoice & Unduhan Anda';
+        $html = "<!DOCTYPE html>
+<html lang=\"id\">
+<body style=\"margin:0;padding:24px;background:#0a0e17;font-family:Arial,Helvetica,sans-serif;color:#dfe2ef;\">
+  <div style=\"max-width:600px;margin:0 auto;background:#131926;border:1px solid #1e293b;border-radius:12px;overflow:hidden;\">
+    <div style=\"padding:24px;background:#0f131c;border-bottom:1px solid #1e293b;\">
+      <div style=\"font-size:22px;font-weight:800;color:#00f2fe;\">aset<span style=\"color:#4edea3;\">lab</span>.id</div>
+      <p style=\"margin:6px 0 0;font-size:13px;color:#94a3b8;\">Pemulihan Tautan Akses Invoice</p>
+    </div>
+    <div style=\"padding:24px;\">
+      <h2 style=\"margin:0 0 12px;color:#ffffff;font-size:18px;\">Daftar Pesanan Terdaftar</h2>
+      <p style=\"margin:0 0 18px;font-size:14px;color:#cbd5e1;line-height:1.6;\">
+        Berikut tautan privat untuk membuka invoice, melanjutkan pembayaran, atau mengunduh produk digital Anda:
+      </p>
+      <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#0a0e17;border:1px solid #1e293b;border-radius:12px;margin-bottom:20px;\">
+        {$rowsHtml}
+      </table>
+      <p style=\"margin:16px 0 0;font-size:12px;color:#94a3b8;line-height:1.5;\">
+        Anda juga dapat mendaftar/masuk di AsetLab menggunakan email <strong>{$toEmail}</strong> untuk menyimpan semua lisensi di Library Akun.
+      </p>
+    </div>
+  </div>
+</body>
+</html>";
+
+        return self::send($toEmail, $subject, $html);
+    }
+
     public static function send(string $to, string $subject, string $htmlBody): bool
     {
         $smtpEnabled = (bool) appConfig('SMTP_ENABLED', false);

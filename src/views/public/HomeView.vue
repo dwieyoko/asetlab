@@ -239,7 +239,8 @@
                     >
                       {{ formatRupiah(item.original_price) }}
                     </span>
-                    <span class="font-headline-sm text-primary font-extrabold">{{ formatRupiah(item.price) }}</span>
+                    <span v-if="item.price <= 0" class="font-headline-sm text-secondary font-extrabold">GRATIS</span>
+                    <span v-else class="font-headline-sm text-primary font-extrabold">{{ formatRupiah(item.price) }}</span>
                   </div>
                   <router-link
                     :to="`/produk/${item.slug || item.id}`"

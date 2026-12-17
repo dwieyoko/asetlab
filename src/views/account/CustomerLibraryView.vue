@@ -78,6 +78,21 @@
         </button>
       </div>
 
+      <!-- Download Error / Notice Banner -->
+      <div
+        v-if="downloadNotice.message"
+        class="p-4 rounded-xl text-xs font-semibold border flex items-center justify-between gap-3"
+        :class="downloadNotice.type === 'error' ? 'bg-error-container/30 border-error/40 text-error' : 'bg-secondary/15 border-secondary/35 text-secondary'"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">{{ downloadNotice.type === 'error' ? 'error' : 'check_circle' }}</span>
+          <span>{{ downloadNotice.message }}</span>
+        </div>
+        <button @click="downloadNotice.message = ''" type="button" class="text-outline hover:text-on-surface">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
       <!-- Loading -->
       <div v-if="isLoading" class="py-16 text-center">
         <span class="material-symbols-outlined text-4xl text-primary-container animate-spin">progress_activity</span>
@@ -158,14 +173,26 @@
                 <span class="text-[11px] text-outline truncate">
                   {{ lic.file_name ? `${lic.file_name} (${formatFileSize(lic.file_size)})` : 'Paket Digital' }}
                 </span>
-                <a
-                  v-if="lic.has_file"
-                  :href="getDownloadHref(lic)"
-                  class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow hover:brightness-110 shrink-0"
-                >
-                  <span class="material-symbols-outlined text-[17px]">download</span>
-                  Unduh File
-                </a>
+                <template v-if="lic.has_file">
+                  <button
+                    v-if="lic.download_count < lic.max_downloads"
+                    @click="handleDownload(lic)"
+                    :disabled="downloadingKey === lic.license_key"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow hover:brightness-110 shrink-0 disabled:opacity-60"
+                  >
+                    <span class="material-symbols-outlined text-[17px]">{{ downloadingKey === lic.license_key ? 'progress_activity' : 'download' }}</span>
+                    <span>{{ downloadingKey === lic.license_key ? 'Menyiapkan...' : 'Unduh File' }}</span>
+                  </button>
+                  <router-link
+                    v-else
+                    to="/#konsultasi"
+                    class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-error-container/30 border border-error/40 text-error text-xs font-semibold shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[15px]">support_agent</span>
+                    Kuota Habis
+                  </router-link>
+                </template>
                 <span v-else class="text-xs text-amber-300 shrink-0">Menunggu upload file</span>
               </div>
             </div>
@@ -286,7 +313,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { AccountApi, AuthApi, buildSecureDownloadUrl } from '@/services/api';
+import { AccountApi, AuthApi, triggerSecureDownload } from '@/services/api';
 import { useAuth } from '@/stores/auth';
 import { formatRupiah, formatFileSize } from '@/data/mockData';
 
@@ -297,6 +324,8 @@ const isLoading = ref(true);
 const licenses = ref([]);
 const orders = ref([]);
 const copiedKey = ref('');
+const downloadingKey = ref('');
+const downloadNotice = ref({ message: '', type: 'success' });
 
 const pwdForm = ref({ current: '', next: '', confirm: '' });
 const savingPwd = ref(false);
@@ -327,8 +356,22 @@ async function loadAccountData() {
   }
 }
 
-function getDownloadHref(lic) {
-  return buildSecureDownloadUrl(lic.license_key, lic.access_token || '');
+async function handleDownload(lic) {
+  if (!lic?.license_key) return;
+  downloadNotice.value = { message: '', type: 'success' };
+  downloadingKey.value = lic.license_key;
+  try {
+    await triggerSecureDownload(lic.license_key, lic.access_token || '');
+    downloadNotice.value = { message: `Unduhan "${lic.product_title}" dimulai.`, type: 'success' };
+    setTimeout(() => {
+      loadAccountData();
+    }, 1500);
+  } catch (err) {
+    downloadNotice.value = { message: err?.message || 'Gagal memproses unduhan file.', type: 'error' };
+    await loadAccountData();
+  } finally {
+    downloadingKey.value = '';
+  }
 }
 
 async function copyLicense(key) {

@@ -92,6 +92,16 @@ try {
         sendDownloadError('File fisik produk tidak ditemukan di penyimpanan privat server.', 404);
     }
 
+    // Mode pre-flight check dari frontend sebelum memicu unduhan browser
+    if (isset($_GET['check']) && $_GET['check'] === '1') {
+        header('Content-Type: application/json; charset=UTF-8');
+        sendResponse([
+            'status'              => 'success',
+            'ready'               => true,
+            'remaining_downloads' => $isAdmin ? null : max(0, $maxDownloads - $downloadCount),
+        ]);
+    }
+
     // Catat log & update counter unduhan
     $stmtUpd = $pdo->prepare(
         "UPDATE user_licenses

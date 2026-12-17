@@ -231,6 +231,12 @@ export const CheckoutApi = {
     const qs = new URLSearchParams(params).toString();
     return request(`/checkout.php?${qs}`);
   },
+  async trackOrder({ email, invoice_number = '' }) {
+    return request('/track_order.php', {
+      method: 'POST',
+      body: JSON.stringify({ email, invoice_number }),
+    });
+  },
 };
 
 // ----------------------------------------------------
@@ -292,4 +298,22 @@ export function buildSecureDownloadUrl(licenseKey, accessToken = '') {
     }
   }
   return `${API_BASE}/download.php?${params.toString()}`;
+}
+
+export async function triggerSecureDownload(licenseKey, accessToken = '') {
+  const downloadUrl = buildSecureDownloadUrl(licenseKey, accessToken);
+  const checkResp = await fetch(`${downloadUrl}&check=1`, { method: 'GET' });
+  const checkData = await checkResp.json().catch(() => ({}));
+
+  if (!checkResp.ok || checkData?.status !== 'success') {
+    throw new Error(checkData?.message || 'File tidak dapat diunduh saat ini.');
+  }
+
+  const anchor = document.createElement('a');
+  anchor.href = downloadUrl;
+  anchor.style.display = 'none';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  return checkData;
 }

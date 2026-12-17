@@ -7,6 +7,7 @@ import ProductsView from '@/views/public/ProductsView.vue';
 import ProductDetailView from '@/views/public/ProductDetailView.vue';
 import CheckoutView from '@/views/public/CheckoutView.vue';
 import InvoiceView from '@/views/public/InvoiceView.vue';
+import TrackOrderView from '@/views/public/TrackOrderView.vue';
 import PortfolioView from '@/views/public/PortfolioView.vue';
 
 import DashboardOverviewView from '@/views/admin/DashboardOverviewView.vue';
@@ -78,6 +79,16 @@ const routes = [
         meta: {
           title: 'Invoice & Unduhan — asetlab.id',
           description: 'Detail status pembayaran, license key, dan tautan unduhan privat produk digital.',
+          robots: 'noindex, nofollow',
+        },
+      },
+      {
+        path: 'lacak-pesanan',
+        name: 'TrackOrder',
+        component: TrackOrderView,
+        meta: {
+          title: 'Lacak Pesanan & Kirim Ulang Invoice — asetlab.id',
+          description: 'Cari invoice pembelian produk digital Anda dan kirim ulang tautan akses unduhan ke email.',
           robots: 'noindex, nofollow',
         },
       },

@@ -133,7 +133,8 @@
                   </span>
                 </div>
                 <div class="flex items-baseline gap-3">
-                  <span class="font-headline-lg text-3xl text-primary font-extrabold">{{ formatRupiah(product.price) }}</span>
+                  <span v-if="product.price <= 0" class="font-headline-lg text-3xl text-secondary font-extrabold">GRATIS</span>
+                  <span v-else class="font-headline-lg text-3xl text-primary font-extrabold">{{ formatRupiah(product.price) }}</span>
                   <span
                     v-if="product.original_price && product.original_price > product.price"
                     class="text-sm text-outline line-through"
@@ -143,7 +144,7 @@
                 </div>
                 <p class="text-[11px] text-secondary flex items-center gap-1 pt-1">
                   <span class="material-symbols-outlined text-[14px]">bolt</span>
-                  Sekali bayar • Akses unduh instan setelah pembayaran terverifikasi
+                  {{ product.price <= 0 ? 'Produk gratis • Unduh instan dengan License Key unik' : 'Sekali bayar • Akses unduh instan setelah pembayaran terverifikasi' }}
                 </p>
               </div>
 
@@ -168,8 +169,8 @@
                   type="button"
                   class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                 >
-                  <span class="material-symbols-outlined text-[20px]">bolt</span>
-                  <span>Beli Sekarang (Guest / Member)</span>
+                  <span class="material-symbols-outlined text-[20px]">{{ product.price <= 0 ? 'download' : 'bolt' }}</span>
+                  <span>{{ product.price <= 0 ? 'Klaim Gratis Sekarang' : 'Beli Sekarang (Guest / Member)' }}</span>
                 </button>
 
                 <button

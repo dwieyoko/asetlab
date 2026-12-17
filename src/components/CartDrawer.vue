@@ -85,7 +85,7 @@
             </div>
             <p class="text-[11px] text-outline mt-0.5">{{ item.category }} • {{ item.license_type }}</p>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-label-lg text-secondary font-extrabold">{{ formatRupiah(item.price) }}</span>
+              <span class="font-label-lg text-secondary font-extrabold">{{ item.price <= 0 ? 'GRATIS' : formatRupiah(item.price) }}</span>
               <span
                 v-if="item.original_price && item.original_price > item.price"
                 class="text-[11px] text-outline line-through"
@@ -110,7 +110,7 @@
           </div>
           <div class="pt-2 border-t border-outline-variant/20 flex items-center justify-between">
             <span class="font-label-md text-primary font-bold">Total Sementara</span>
-            <span class="font-headline-sm text-primary font-extrabold">{{ formatRupiah(subtotal) }}</span>
+            <span class="font-headline-sm text-primary font-extrabold">{{ subtotal <= 0 ? 'GRATIS' : formatRupiah(subtotal) }}</span>
           </div>
         </div>
 
@@ -129,10 +129,19 @@
         </p>
       </div>
 
-      <!-- Recent Guest Invoices (from localStorage) -->
-      <div v-if="recentInvoices.length > 0" class="px-6 py-4 border-t border-outline-variant/20 bg-surface-container-lowest space-y-2">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-outline block">Riwayat Invoice Terakhir</span>
-        <div class="space-y-1.5 max-h-28 overflow-y-auto">
+      <!-- Recent Guest Invoices (from localStorage) + Lacak Pesanan -->
+      <div class="px-6 py-4 border-t border-outline-variant/20 bg-surface-container-lowest space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-outline">Riwayat Invoice</span>
+          <router-link
+            to="/lacak-pesanan"
+            @click="closeCartDrawer"
+            class="text-[11px] font-bold text-primary-container hover:underline"
+          >
+            Lacak / Kirim Ulang Link →
+          </router-link>
+        </div>
+        <div v-if="recentInvoices.length > 0" class="space-y-1.5 max-h-28 overflow-y-auto">
           <router-link
             v-for="inv in recentInvoices.slice(0, 3)"
             :key="inv.invoice_number"
@@ -141,7 +150,7 @@
             class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs border border-outline-variant/20 transition-colors"
           >
             <span class="font-mono font-bold text-primary truncate">{{ inv.invoice_number }}</span>
-            <span class="text-secondary font-semibold shrink-0 ml-2">{{ formatRupiah(inv.total_amount) }}</span>
+            <span class="text-secondary font-semibold shrink-0 ml-2">{{ Number(inv.total_amount) <= 0 ? 'GRATIS' : formatRupiah(inv.total_amount) }}</span>
           </router-link>
         </div>
       </div>

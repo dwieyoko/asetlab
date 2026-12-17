@@ -233,19 +233,37 @@
                   </div>
                   <p class="text-[11px] text-outline">
                     Kuota Unduhan: <strong class="text-on-surface">{{ lic.download_count }} / {{ lic.max_downloads }}</strong>
+                    <span
+                      v-if="lic.download_count < lic.max_downloads && (lic.max_downloads - lic.download_count) <= 3"
+                      class="text-amber-300 font-semibold ml-1"
+                    >
+                      (Sisa {{ lic.max_downloads - lic.download_count }}x)
+                    </span>
                     <template v-if="lic.file_name"> • {{ lic.file_name }} ({{ formatFileSize(lic.file_size) }})</template>
                   </p>
                 </div>
 
                 <div class="shrink-0">
-                  <a
-                    v-if="lic.has_file"
-                    :href="getDownloadHref(lic.license_key)"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all"
-                  >
-                    <span class="material-symbols-outlined text-[18px]">download</span>
-                    <span>Unduh File Privat</span>
-                  </a>
+                  <template v-if="lic.has_file">
+                    <button
+                      v-if="lic.download_count < lic.max_downloads"
+                      @click="handleDownload(lic)"
+                      :disabled="downloadingKey === lic.license_key"
+                      type="button"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all disabled:opacity-60"
+                    >
+                      <span class="material-symbols-outlined text-[18px]">{{ downloadingKey === lic.license_key ? 'progress_activity' : 'download' }}</span>
+                      <span>{{ downloadingKey === lic.license_key ? 'Menyiapkan...' : 'Unduh File Privat' }}</span>
+                    </button>
+                    <router-link
+                      v-else
+                      to="/#konsultasi"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-error-container/30 border border-error/40 text-error text-xs font-semibold hover:bg-error-container/40"
+                    >
+                      <span class="material-symbols-outlined text-[16px]">support_agent</span>
+                      Kuota Habis — Hubungi Support
+                    </router-link>
+                  </template>
                   <span
                     v-else
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold"
@@ -328,7 +346,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { CheckoutApi, PaymentApi, buildSecureDownloadUrl } from '@/services/api';
+import { CheckoutApi, PaymentApi, triggerSecureDownload } from '@/services/api';
 import { useAuth } from '@/stores/auth';
 import { formatRupiah, formatFileSize } from '@/data/mockData';
 
@@ -338,6 +356,7 @@ const { isAuthenticated, isAdmin } = useAuth();
 const order = ref(null);
 const isLoading = ref(true);
 const isPaying = ref(false);
+const downloadingKey = ref('');
 const errorMessage = ref('');
 const actionNotice = ref({ message: '', type: 'success' });
 const copiedLink = ref(false);
@@ -525,8 +544,21 @@ async function confirmManualAsAdmin() {
   }
 }
 
-function getDownloadHref(licenseKey) {
-  return buildSecureDownloadUrl(licenseKey, accessToken.value);
+async function handleDownload(lic) {
+  if (!lic?.license_key) return;
+  downloadingKey.value = lic.license_key;
+  try {
+    await triggerSecureDownload(lic.license_key, accessToken.value);
+    showNotice('Unduhan dimulai! Kuota diperbarui otomatis.', 'success');
+    setTimeout(() => {
+      loadInvoice(true);
+    }, 1500);
+  } catch (err) {
+    showNotice(err?.message || 'Gagal memproses unduhan file.', 'error');
+    await loadInvoice(true);
+  } finally {
+    downloadingKey.value = '';
+  }
 }
 
 async function copyInvoiceLink() {
