@@ -1,18 +1,18 @@
 <template>
-  <div class="bg-[#0a0e17] font-body-md text-[#dfe2ef] antialiased min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-surface-container-lowest relative overflow-x-hidden">
+  <div class="bg-[#09090b] font-body-md text-[#e2e8f0] antialiased min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-surface-container-lowest relative overflow-x-hidden">
     <div class="pointer-events-none fixed inset-0 z-0 flex items-center justify-center">
-      <div class="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-[#00f2fe]/10 blur-[150px]"></div>
-      <div class="absolute top-1/3 -right-24 w-[600px] h-[600px] rounded-full bg-[#10b981]/10 blur-[160px]"></div>
+      <div class="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-cyan-500/[0.06] blur-[150px]"></div>
+      <div class="absolute top-1/3 -right-24 w-[600px] h-[600px] rounded-full bg-emerald-500/[0.05] blur-[160px]"></div>
     </div>
 
-    <header class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-md border-b border-white/5">
+    <header class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-md border-b border-white/[0.06]">
       <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-space-md">
-        <router-link to="/" class="inline-flex items-center gap-space-xs text-[#94a3b8] hover:text-white transition-colors py-space-xs px-space-sm rounded-xl bg-[#131926]/60 border border-slate-800/80 hover:border-slate-700 font-label-md text-label-md">
+        <router-link to="/" class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-white transition-colors py-space-xs px-space-sm rounded-xl bg-[#11131a] border border-white/[0.08] hover:border-white/[0.16] font-label-md text-label-md">
           <span class="material-symbols-outlined text-[18px]">arrow_back</span>
           <span>Kembali ke Beranda</span>
         </router-link>
-        <div class="flex items-center gap-space-xs px-3 py-1.5 rounded-xl bg-[#131926]/80 border border-emerald-500/30 text-[#4edea3] font-label-sm text-label-sm">
-          <span class="material-symbols-outlined text-[15px] text-[#4edea3]">verified_user</span>
+        <div class="flex items-center gap-space-xs px-3 py-1.5 rounded-xl bg-[#11131a] border border-emerald-500/25 text-emerald-400 font-label-sm text-label-sm">
+          <span class="material-symbols-outlined text-[15px] text-emerald-400">verified_user</span>
           <span class="tracking-wide">Koneksi Terenkripsi HTTPS</span>
         </div>
       </div>
@@ -36,15 +36,15 @@
           </div>
 
           <div class="space-y-3">
-            <div class="p-4 rounded-xl bg-[#131926]/80 border border-[#1e293b] flex items-start gap-3">
-              <span class="material-symbols-outlined text-[#00f2fe] text-[20px] shrink-0 mt-0.5">folder_zip</span>
+            <div class="p-4 rounded-xl bg-[#11131a] border border-white/[0.08] flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary-container text-[20px] shrink-0 mt-0.5">folder_zip</span>
               <div>
                 <p class="text-sm font-bold text-white">Unduh Ulang Kapan Saja</p>
                 <p class="text-xs text-[#94a3b8] mt-0.5">Seluruh produk yang telah dibayar tersimpan rapi lengkap dengan license key unik.</p>
               </div>
             </div>
-            <div class="p-4 rounded-xl bg-[#131926]/80 border border-[#1e293b] flex items-start gap-3">
-              <span class="material-symbols-outlined text-[#4edea3] text-[20px] shrink-0 mt-0.5">sync</span>
+            <div class="p-4 rounded-xl bg-[#11131a] border border-white/[0.08] flex items-start gap-3">
+              <span class="material-symbols-outlined text-emerald-400 text-[20px] shrink-0 mt-0.5">sync</span>
               <div>
                 <p class="text-sm font-bold text-white">Sinkronisasi Pembelian Guest</p>
                 <p class="text-xs text-[#94a3b8] mt-0.5">Pernah membeli sebagai guest? Daftar dengan email yang sama untuk mengklaim riwayat pesanan Anda secara otomatis.</p>
@@ -55,7 +55,7 @@
 
         <!-- Right Column: Login Form -->
         <div class="lg:col-span-6 w-full max-w-xl mx-auto">
-          <div class="relative rounded-xl bg-[#131926]/95 border border-[#1e293b] hover:border-[#00f2fe]/40 transition-colors backdrop-blur-2xl p-space-lg lg:p-space-xl shadow-[0_12px_48px_rgba(0,0,0,0.65)] flex flex-col gap-space-md">
+          <div class="relative rounded-xl bg-[#11131a] border border-white/[0.08] hover:border-white/[0.16] transition-colors p-space-lg lg:p-space-xl shadow-[0_12px_48px_rgba(0,0,0,0.65)] flex flex-col gap-space-md">
             <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#00f2fe] to-transparent opacity-80"></div>
 
             <div class="flex flex-col gap-space-xs text-left">
@@ -81,7 +81,7 @@
                 <label class="font-label-lg text-label-lg text-white" for="emailInput">Alamat Email</label>
                 <div class="relative flex items-center">
                   <span class="material-symbols-outlined absolute left-space-md text-[#94a3b8] text-[20px] pointer-events-none">mail</span>
-                  <input id="emailInput" v-model="email" type="email" required placeholder="nama@email.com" class="w-full bg-[#1e2433] text-white font-body-md text-body-md rounded-xl pl-11 pr-space-md py-3 placeholder:text-slate-500 border border-slate-700/80 focus:border-[#00f2fe] focus:outline-none focus:ring-2 focus:ring-[#00f2fe]/20 transition-all duration-200 shadow-inner" />
+                  <input id="emailInput" v-model="email" type="email" required placeholder="nama@email.com" class="w-full bg-[#161822] text-white font-body-md text-body-md rounded-xl pl-11 pr-space-md py-3 placeholder:text-slate-500 border border-white/[0.08] focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-all duration-200 shadow-inner" />
                 </div>
               </div>
 
@@ -94,7 +94,7 @@
                 </div>
                 <div class="relative flex items-center">
                   <span class="material-symbols-outlined absolute left-space-md text-[#94a3b8] text-[20px] pointer-events-none">key</span>
-                  <input id="passwordInput" v-model="password" :type="showPassword ? 'text' : 'password'" required placeholder="••••••••••••" class="w-full bg-[#1e2433] text-white font-body-md text-body-md rounded-xl pl-11 pr-12 py-3 placeholder:text-slate-500 border border-slate-700/80 focus:border-[#00f2fe] focus:outline-none focus:ring-2 focus:ring-[#00f2fe]/20 transition-all duration-200 shadow-inner" />
+                  <input id="passwordInput" v-model="password" :type="showPassword ? 'text' : 'password'" required placeholder="••••••••••••" class="w-full bg-[#161822] text-white font-body-md text-body-md rounded-xl pl-11 pr-12 py-3 placeholder:text-slate-500 border border-white/[0.08] focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-all duration-200 shadow-inner" />
                   <button type="button" @click="showPassword = !showPassword" aria-label="Lihat kata sandi" class="absolute right-space-md text-[#94a3b8] hover:text-white transition-colors flex items-center justify-center p-1">
                     <span class="material-symbols-outlined text-[20px]">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
                   </button>
@@ -108,7 +108,7 @@
                 </label>
               </div>
 
-              <button :disabled="isLoading" class="w-full relative group mt-space-xs py-3 px-space-lg rounded-xl bg-gradient-to-r from-[#00f2fe] via-[#00dce6] to-[#4edea3] text-[#0a0e17] font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-xs tracking-wide shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:opacity-95 active:scale-[0.99] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed" id="submitAuthBtn" type="submit">
+              <button :disabled="isLoading" class="w-full relative group mt-space-xs py-3 px-space-lg rounded-xl btn-studio-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-xs tracking-wide disabled:opacity-60 disabled:cursor-not-allowed" id="submitAuthBtn" type="submit">
                 <span>{{ isLoading ? 'Memverifikasi...' : 'Masuk Sekarang' }}</span>
                 <span class="material-symbols-outlined text-[22px] group-hover:translate-x-1 transition-transform">{{ isLoading ? 'progress_activity' : 'arrow_forward' }}</span>
               </button>
@@ -127,7 +127,7 @@
       </div>
     </main>
 
-    <footer class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-lg border-t border-white/5 bg-[#0a0e17]">
+    <footer class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-lg border-t border-white/[0.06] bg-[#09090b]">
       <div class="w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-space-md text-center sm:text-left">
         <p class="text-[#94a3b8] font-label-sm text-label-sm">© 2026 asetlab.id. Seluruh hak cipta dilindungi.</p>
         <div class="flex items-center gap-space-lg">

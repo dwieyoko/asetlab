@@ -85,7 +85,7 @@
                 @click="payWithMidtransSnap"
                 :disabled="isPaying"
                 type="button"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 disabled:opacity-60"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl btn-studio-primary font-bold text-sm disabled:opacity-60"
               >
                 <span class="material-symbols-outlined text-[19px]">qr_code_scanner</span>
                 <span>{{ isPaying ? 'Membuka Midtrans Snap...' : 'Bayar Sekarang via Midtrans (QRIS / VA)' }}</span>
@@ -108,7 +108,7 @@
                 :href="order.payment_url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl btn-studio-primary font-bold text-sm"
               >
                 <span class="material-symbols-outlined text-[19px]">open_in_new</span>
                 <span>Lanjut Bayar via Tripay ({{ order.payment_method }})</span>
@@ -132,7 +132,7 @@
                   @click="runSimulation('paid')"
                   :disabled="isPaying"
                   type="button"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs shadow-lg hover:brightness-110 disabled:opacity-60"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-studio-primary font-bold text-xs disabled:opacity-60"
                 >
                   <span class="material-symbols-outlined text-[17px]">verified</span>
                   <span>{{ isPaying ? 'Memproses...' : 'Simulasikan Bayar Lunas Sekarang' }}</span>
@@ -250,7 +250,7 @@
                       @click="handleDownload(lic)"
                       :disabled="downloadingKey === lic.license_key"
                       type="button"
-                      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all disabled:opacity-60"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl btn-studio-primary text-xs font-bold disabled:opacity-60"
                     >
                       <span class="material-symbols-outlined text-[18px]">{{ downloadingKey === lic.license_key ? 'progress_activity' : 'download' }}</span>
                       <span>{{ downloadingKey === lic.license_key ? 'Menyiapkan...' : 'Unduh File Privat' }}</span>

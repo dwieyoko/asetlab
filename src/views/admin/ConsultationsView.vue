@@ -31,7 +31,7 @@
         type="button"
         class="px-4 py-2 rounded-xl text-xs font-bold transition-all"
         :class="statusFilter === tab.value
-          ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow'
+          ? 'bg-primary text-on-primary shadow-sm'
           : 'bg-surface-container text-on-surface-variant hover:text-on-surface'"
       >
         {{ tab.label }} ({{ countByStatus(tab.value) }})

@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen flex flex-col bg-background text-on-surface">
     <!-- Fixed Navigation Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.08]">
       <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between">
         <!-- Brand Logo -->
         <div class="flex items-center gap-space-md">
@@ -46,7 +46,8 @@
             <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
             <span
               v-if="cartCount > 0"
-              class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-[10px] font-extrabold flex items-center justify-center shadow"
+              :key="cartCount"
+              class="cart-badge-pop absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-secondary text-on-secondary text-[10px] font-extrabold flex items-center justify-center shadow"
             >
               {{ cartCount }}
             </span>
@@ -98,7 +99,7 @@
 
           <router-link
             to="/produk"
-            class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all duration-300"
+            class="btn-studio-primary inline-flex items-center justify-center px-space-lg py-space-sm rounded-xl font-label-lg text-label-lg"
           >
             Jelajahi Produk
           </router-link>
@@ -140,9 +141,13 @@
       </div>
     </header>
 
-    <!-- Main View with Top Spacing for Fixed Nav -->
+    <!-- Main View with Smooth Page Transition -->
     <main class="flex-1 pt-20 w-full overflow-hidden">
-      <router-view />
+      <router-view v-slot="{ Component }">
+        <Transition name="page-fade" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </router-view>
     </main>
 
     <!-- Global Footer -->

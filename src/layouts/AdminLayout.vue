@@ -138,7 +138,7 @@
     <!-- Main Wrapper -->
     <div class="flex-1 lg:pl-72 flex flex-col min-w-0 min-h-screen">
       <!-- Admin Topbar -->
-      <header class="sticky top-0 z-30 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 flex items-center justify-between px-space-md lg:px-space-lg">
+      <header class="sticky top-0 z-30 h-16 bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.08] flex items-center justify-between px-space-md lg:px-space-lg">
         <div class="flex items-center gap-space-sm">
           <button 
             @click="sidebarOpen = !sidebarOpen" 
@@ -185,7 +185,11 @@
 
       <!-- Sub Page Content -->
       <main class="flex-1 w-full bg-background p-space-md lg:p-space-lg">
-        <router-view />
+        <router-view v-slot="{ Component }">
+          <Transition name="page-fade" mode="out-in">
+            <component :is="Component" />
+          </Transition>
+        </router-view>
       </main>
     </div>
   </div>

@@ -1,13 +1,13 @@
 <template>
-  <div class="bg-[#0a0e17] font-body-md text-[#dfe2ef] antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+  <div class="bg-[#09090b] font-body-md text-[#e2e8f0] antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
     <div class="pointer-events-none fixed inset-0 z-0 flex items-center justify-center">
-      <div class="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-[#00f2fe]/10 blur-[150px]"></div>
-      <div class="absolute top-1/3 -right-24 w-[600px] h-[600px] rounded-full bg-[#10b981]/10 blur-[160px]"></div>
+      <div class="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-cyan-500/[0.06] blur-[150px]"></div>
+      <div class="absolute top-1/3 -right-24 w-[600px] h-[600px] rounded-full bg-emerald-500/[0.05] blur-[160px]"></div>
     </div>
 
-    <header class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-md border-b border-white/5">
+    <header class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-md border-b border-white/[0.06]">
       <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-space-md">
-        <router-link to="/login" class="inline-flex items-center gap-space-xs text-[#94a3b8] hover:text-white transition-colors py-space-xs px-space-sm rounded-xl bg-[#131926]/60 border border-slate-800/80 hover:border-slate-700 font-label-md text-label-md">
+        <router-link to="/login" class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-white transition-colors py-space-xs px-space-sm rounded-xl bg-[#11131a] border border-white/[0.08] hover:border-white/[0.16] font-label-md text-label-md">
           <span class="material-symbols-outlined text-[18px]">arrow_back</span>
           <span>Kembali ke Login</span>
         </router-link>
@@ -16,7 +16,7 @@
     </header>
 
     <main class="relative z-10 w-full flex-1 flex items-center justify-center px-gutter-mobile lg:px-gutter py-space-lg">
-      <div class="w-full max-w-md rounded-xl bg-[#131926]/95 border border-[#1e293b] p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="w-full max-w-md rounded-xl bg-[#11131a] border border-white/[0.08] p-6 sm:p-8 shadow-2xl space-y-5">
         <div class="space-y-1">
           <span class="text-xs font-bold uppercase tracking-widest text-[#00f2fe]">Keamanan Akun</span>
           <h1 class="font-headline-md text-white font-extrabold">
@@ -46,13 +46,13 @@
               type="email"
               required
               placeholder="nama@email.com"
-              class="w-full bg-[#1e2433] text-white text-sm rounded-xl px-4 py-3 border border-slate-700/80 focus:border-[#00f2fe] focus:outline-none focus:ring-2 focus:ring-[#00f2fe]/20"
+              class="w-full bg-[#161822] text-white text-sm rounded-xl px-4 py-3 border border-white/[0.08] focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20"
             />
           </div>
           <button
             :disabled="isSubmitting"
             type="submit"
-            class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-[#00f2fe] to-[#4edea3] text-[#0a0e17] font-bold text-sm hover:brightness-110 disabled:opacity-60"
+            class="w-full py-3 px-6 rounded-xl btn-studio-primary font-bold text-sm disabled:opacity-60"
           >
             {{ isSubmitting ? 'Mengirim Tautan...' : 'Kirim Tautan Reset Kata Sandi' }}
           </button>
@@ -69,7 +69,7 @@
               required
               minlength="8"
               placeholder="••••••••••••"
-              class="w-full bg-[#1e2433] text-white text-sm rounded-xl px-4 py-3 border border-slate-700/80 focus:border-[#00f2fe] focus:outline-none focus:ring-2 focus:ring-[#00f2fe]/20"
+              class="w-full bg-[#161822] text-white text-sm rounded-xl px-4 py-3 border border-white/[0.08] focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20"
             />
           </div>
           <div class="space-y-1.5">
@@ -81,27 +81,27 @@
               required
               minlength="8"
               placeholder="••••••••••••"
-              class="w-full bg-[#1e2433] text-white text-sm rounded-xl px-4 py-3 border border-slate-700/80 focus:border-[#00f2fe] focus:outline-none focus:ring-2 focus:ring-[#00f2fe]/20"
+              class="w-full bg-[#161822] text-white text-sm rounded-xl px-4 py-3 border border-white/[0.08] focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20"
             />
           </div>
           <button
             :disabled="isSubmitting"
             type="submit"
-            class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-[#00f2fe] to-[#4edea3] text-[#0a0e17] font-bold text-sm hover:brightness-110 disabled:opacity-60"
+            class="w-full py-3 px-6 rounded-xl btn-studio-primary font-bold text-sm disabled:opacity-60"
           >
             {{ isSubmitting ? 'Menyimpan...' : 'Simpan Kata Sandi Baru' }}
           </button>
         </form>
 
-        <div class="pt-3 border-t border-white/5 text-center">
-          <router-link to="/login" class="text-xs font-semibold text-[#00f2fe] hover:underline">
+        <div class="pt-3 border-t border-white/[0.06] text-center">
+          <router-link to="/login" class="text-xs font-semibold text-primary-container hover:underline">
             Kembali ke halaman Masuk
           </router-link>
         </div>
       </div>
     </main>
 
-    <footer class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-md border-t border-white/5 bg-[#0a0e17] text-center">
+    <footer class="relative z-20 w-full px-gutter-mobile lg:px-gutter py-space-md border-t border-white/[0.06] bg-[#09090b] text-center">
       <p class="text-[#94a3b8] text-xs">© 2026 asetlab.id. Seluruh hak cipta dilindungi.</p>
     </footer>
   </div>

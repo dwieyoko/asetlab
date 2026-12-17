@@ -34,7 +34,7 @@
 
           <button
             @click="openAddModal"
-            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary text-surface-container-lowest font-headline-sm text-label-lg font-bold shadow-md shadow-primary-container/20 hover:shadow-primary-container/30 hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
+            class="px-5 py-2.5 rounded-xl btn-studio-primary font-headline-sm text-label-lg font-bold flex items-center gap-2"
             type="button"
           >
             <span class="material-symbols-outlined font-bold text-[20px]">add_circle</span>
@@ -150,7 +150,7 @@
             :key="cat"
             @click="activeCategory = cat"
             class="px-3.5 py-1.5 rounded-xl font-label-md text-xs transition-all shrink-0"
-            :class="activeCategory === cat ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold shadow-sm' : 'bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'"
+            :class="activeCategory === cat ? 'bg-primary text-on-primary font-bold shadow-sm' : 'bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'"
           >
             {{ cat }}
           </button>
@@ -616,7 +616,7 @@
             <button
               type="submit"
               :disabled="isSaving || uploadingImage || uploadingFile"
-              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all disabled:opacity-60"
+              class="px-5 py-2.5 rounded-xl btn-studio-primary font-bold text-sm disabled:opacity-60"
             >
               {{ isSaving ? 'Menyimpan...' : (isEditMode ? 'Simpan Perubahan' : 'Simpan & Rilis Produk') }}
             </button>

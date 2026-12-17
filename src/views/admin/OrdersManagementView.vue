@@ -39,7 +39,7 @@
 
         <button 
           @click="openAddModal"
-          class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary text-surface-container-lowest font-label-md text-xs font-bold shadow-md shadow-primary-container/20 hover:shadow-primary-container/30 hover:brightness-105 active:scale-[0.98] transition-all" 
+          class="flex items-center gap-2 px-4 py-2.5 rounded-xl btn-studio-primary font-label-md text-xs font-bold" 
           type="button"
         >
           <span class="material-symbols-outlined text-[18px] font-bold">add_circle</span>
@@ -589,7 +589,7 @@
 
           <div class="pt-3 flex justify-end gap-2.5 border-t border-outline-variant/20">
             <button @click="showNewOrderModal = false" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">Batal</button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all">
+            <button type="submit" class="px-5 py-2.5 rounded-xl btn-studio-primary font-bold text-sm">
               Simpan Pesanan
             </button>
           </div>

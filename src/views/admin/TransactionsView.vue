@@ -43,7 +43,7 @@
             <button
               @click="exportCsv"
               type="button"
-              class="flex items-center gap-space-xs bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest px-4 py-2.5 rounded-xl font-label-md text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 active:scale-[0.99] transition-all"
+              class="flex items-center gap-space-xs btn-studio-primary px-4 py-2.5 rounded-xl font-label-md text-xs font-bold"
             >
               <span class="material-symbols-outlined text-[18px]">download</span>
               <span>Unduh CSV</span>

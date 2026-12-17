@@ -46,8 +46,8 @@
           type="button"
           class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           :class="activeTab === 'library'
-            ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow-md'
-            : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-outline-variant/25'"
+            ? 'bg-primary text-on-primary shadow-sm'
+            : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-white/[0.08]'"
         >
           <span class="material-symbols-outlined text-[18px]">folder_zip</span>
           <span>Library Produk Saya ({{ licenses.length }})</span>
@@ -58,8 +58,8 @@
           type="button"
           class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           :class="activeTab === 'orders'
-            ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow-md'
-            : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-outline-variant/25'"
+            ? 'bg-primary text-on-primary shadow-sm'
+            : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-white/[0.08]'"
         >
           <span class="material-symbols-outlined text-[18px]">receipt_long</span>
           <span>Riwayat Transaksi ({{ orders.length }})</span>
@@ -70,8 +70,8 @@
           type="button"
           class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           :class="activeTab === 'security'
-            ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow-md'
-            : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-outline-variant/25'"
+            ? 'bg-primary text-on-primary shadow-sm'
+            : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-white/[0.08]'"
         >
           <span class="material-symbols-outlined text-[18px]">shield_lock</span>
           <span>Keamanan Akun</span>
@@ -109,7 +109,7 @@
           </p>
           <router-link
             to="/produk"
-            class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs"
+            class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl btn-studio-primary font-bold text-xs"
           >
             Jelajahi Katalog Produk
           </router-link>
@@ -179,7 +179,7 @@
                     @click="handleDownload(lic)"
                     :disabled="downloadingKey === lic.license_key"
                     type="button"
-                    class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow hover:brightness-110 shrink-0 disabled:opacity-60"
+                    class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl btn-studio-primary text-xs font-bold shrink-0 disabled:opacity-60"
                   >
                     <span class="material-symbols-outlined text-[17px]">{{ downloadingKey === lic.license_key ? 'progress_activity' : 'download' }}</span>
                     <span>{{ downloadingKey === lic.license_key ? 'Menyiapkan...' : 'Unduh File' }}</span>
@@ -301,7 +301,7 @@
           <button
             type="submit"
             :disabled="savingPwd"
-            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all disabled:opacity-60"
+            class="px-5 py-2.5 rounded-xl btn-studio-primary font-bold text-sm disabled:opacity-60"
           >
             {{ savingPwd ? 'Menyimpan...' : 'Simpan Kata Sandi Baru' }}
           </button>

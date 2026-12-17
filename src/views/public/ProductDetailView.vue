@@ -14,10 +14,15 @@
         <span class="text-primary font-semibold truncate">{{ product?.title || 'Memuat...' }}</span>
       </nav>
 
-      <!-- Loading State -->
-      <div v-if="isLoading" class="py-24 text-center">
-        <span class="material-symbols-outlined text-4xl text-primary-container animate-spin">progress_activity</span>
-        <p class="text-sm text-on-surface-variant mt-3">Memuat detail produk digital...</p>
+      <!-- Skeleton Loading State -->
+      <div v-if="isLoading" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="w-full h-[320px] sm:h-[420px] rounded-xl skeleton-shimmer"></div>
+          <div class="h-44 rounded-xl skeleton-shimmer"></div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="h-[420px] rounded-xl skeleton-shimmer"></div>
+        </div>
       </div>
 
       <!-- Not Found -->
@@ -189,7 +194,7 @@
 
           <!-- Right: Purchase & License Card (Sticky) -->
           <div class="lg:col-span-5 lg:sticky lg:top-24">
-            <div class="rounded-xl bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/35 p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="studio-card rounded-xl p-6 sm:p-8 space-y-6">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-xs text-outline">SKU: {{ product.sku }}</span>
@@ -255,7 +260,7 @@
                 <button
                   @click="buyNow"
                   type="button"
-                  class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                  class="btn-studio-primary w-full py-3.5 px-6 rounded-xl font-label-lg flex items-center justify-center gap-2"
                 >
                   <span class="material-symbols-outlined text-[20px]">{{ product.price <= 0 ? 'download' : 'bolt' }}</span>
                   <span>{{ product.price <= 0 ? 'Klaim Gratis Sekarang' : 'Beli Sekarang (Guest / Member)' }}</span>
@@ -264,7 +269,7 @@
                 <button
                   @click="handleAddToCart"
                   type="button"
-                  class="w-full py-3 px-6 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary font-label-md font-bold border border-outline-variant/35 transition-all flex items-center justify-center gap-2"
+                  class="w-full py-3 px-6 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-primary font-label-md font-bold border border-white/[0.1] transition-all flex items-center justify-center gap-2"
                 >
                   <span class="material-symbols-outlined text-[19px]">
                     {{ alreadyInCart ? 'shopping_bag' : 'add_shopping_cart' }}
@@ -344,7 +349,7 @@
       <button
         @click="buyNow"
         type="button"
-        class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs shadow-lg shrink-0 inline-flex items-center gap-1.5"
+        class="btn-studio-primary px-5 py-2.5 rounded-xl text-xs shrink-0 inline-flex items-center gap-1.5"
       >
         <span class="material-symbols-outlined text-[17px]">{{ product.price <= 0 ? 'download' : 'bolt' }}</span>
         <span>{{ product.price <= 0 ? 'Klaim Gratis' : 'Beli Sekarang' }}</span>

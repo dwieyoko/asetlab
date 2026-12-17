@@ -30,7 +30,7 @@
           type="button"
           class="px-4 py-2 rounded-xl text-xs font-bold transition-all"
           :class="activeTab === 'orders'
-            ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow'
+            ? 'bg-primary text-on-primary shadow-sm'
             : 'bg-surface-container text-on-surface-variant hover:text-on-surface'"
         >
           Order Digital ({{ orders.length }})
@@ -40,7 +40,7 @@
           type="button"
           class="px-4 py-2 rounded-xl text-xs font-bold transition-all"
           :class="activeTab === 'licenses'
-            ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow'
+            ? 'bg-primary text-on-primary shadow-sm'
             : 'bg-surface-container text-on-surface-variant hover:text-on-surface'"
         >
           License Keys ({{ licenses.length }})

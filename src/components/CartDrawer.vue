@@ -117,7 +117,7 @@
         <button
           @click="goToCheckout"
           type="button"
-          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2"
+          class="w-full py-3.5 px-6 rounded-xl btn-studio-primary font-label-lg font-bold flex items-center justify-center gap-2"
         >
           <span>Lanjut ke Checkout</span>
           <span class="material-symbols-outlined text-[18px]">arrow_forward</span>

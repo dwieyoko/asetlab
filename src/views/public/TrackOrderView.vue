@@ -91,7 +91,7 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 transition-all disabled:opacity-60 inline-flex items-center gap-2"
+              class="px-6 py-2.5 rounded-xl btn-studio-primary font-bold text-sm disabled:opacity-60 inline-flex items-center gap-2"
             >
               <span class="material-symbols-outlined text-[18px]">{{ isSubmitting ? 'progress_activity' : 'mail' }}</span>
               <span>{{ isSubmitting ? 'Memproses...' : 'Kirim Link Invoice' }}</span>

@@ -88,7 +88,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
         <router-link
           to="/produk"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-studio-primary font-bold text-sm"
         >
           <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
           Kembali ke Katalog Produk

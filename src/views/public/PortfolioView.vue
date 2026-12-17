@@ -32,8 +32,8 @@
           type="button"
           class="px-space-lg py-space-xs rounded-xl font-label-md text-label-md transition-all duration-300 whitespace-nowrap"
           :class="activeFilter === tab.value
-            ? 'bg-gradient-to-r from-primary-container to-secondary text-on-primary shadow-[0_4px_18px_rgba(0,242,254,0.35)] font-bold'
-            : 'bg-surface-container-high/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest'"
+            ? 'bg-primary text-on-primary font-bold shadow-sm'
+            : 'bg-surface-container-high/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest border border-white/[0.06]'"
         >
           {{ tab.label }}
         </button>
@@ -73,7 +73,7 @@
                 :href="project.liveUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary text-sm font-bold"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl btn-studio-primary text-sm font-bold"
               >
                 <span>Kunjungi Situs Live</span>
                 <span class="material-symbols-outlined text-[18px]">open_in_new</span>
@@ -114,7 +114,7 @@
             </div>
             <router-link
               to="/produk"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-bold text-sm shrink-0 shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl btn-studio-primary font-bold text-sm shrink-0"
             >
               <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
               <span>Uji Kualitas Lewat Produk Kami</span>

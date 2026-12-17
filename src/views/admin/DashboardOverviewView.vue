@@ -237,7 +237,7 @@
 
           <router-link
             to="/admin/pesanan"
-            class="mt-space-md w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-md font-bold flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all"
+            class="mt-space-md w-full py-2.5 px-4 rounded-xl btn-studio-primary font-label-md font-bold flex items-center justify-center gap-2"
           >
             <span class="material-symbols-outlined text-[18px]">add_task</span>
             Kelola Pesanan &amp; Proyek

@@ -37,7 +37,7 @@
         <p class="text-sm text-on-surface-variant mt-1">Pilih minimal satu produk digital terlebih dahulu sebelum melakukan checkout.</p>
         <router-link
           to="/produk"
-          class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm"
+          class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-studio-primary font-bold text-sm"
         >
           Jelajahi Katalog Produk
         </router-link>
@@ -246,7 +246,7 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+              class="w-full py-3.5 px-6 rounded-xl btn-studio-primary font-label-lg font-bold flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <span class="material-symbols-outlined text-[20px]">{{ isSubmitting ? 'progress_activity' : (finalTotal <= 0 ? 'download_done' : 'lock') }}</span>
               <span>{{ isSubmitting ? 'Memproses Pesanan...' : (finalTotal <= 0 ? 'Klaim & Unduh Gratis Sekarang' : 'Buat Pesanan & Bayar Sekarang') }}</span>

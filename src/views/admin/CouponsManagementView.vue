@@ -14,7 +14,7 @@
       <button
         @click="showCreateModal = true"
         type="button"
-        class="self-start lg:self-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow-md inline-flex items-center gap-1.5"
+        class="self-start lg:self-auto px-5 py-2.5 rounded-xl btn-studio-primary text-xs font-bold inline-flex items-center gap-1.5"
       >
         <span class="material-symbols-outlined text-[18px]">add_circle</span>
         <span>Buat Kupon Baru</span>
@@ -126,7 +126,7 @@
 
           <div class="pt-2 flex justify-end gap-2">
             <button @click="showCreateModal = false" type="button" class="px-4 py-2 rounded-xl text-xs text-outline hover:text-on-surface">Batal</button>
-            <button :disabled="isSaving" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold">
+            <button :disabled="isSaving" type="submit" class="px-5 py-2.5 rounded-xl btn-studio-primary text-xs font-bold disabled:opacity-60">
               {{ isSaving ? 'Menyimpan...' : 'Simpan Kupon' }}
             </button>
           </div>
