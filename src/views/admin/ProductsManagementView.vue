@@ -489,6 +489,38 @@
                 placeholder="Atau tempel URL gambar /uploads/products/..."
                 class="w-full bg-surface-container px-3 py-2 rounded-xl border border-outline-variant/30 text-xs text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
+
+              <!-- Multi-Screenshot Gallery -->
+              <div class="pt-3 border-t border-outline-variant/20 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-on-surface-variant">Galeri Screenshot Tambahan (maks. 5)</span>
+                  <label
+                    v-if="(formState.gallery_images || []).length < 5"
+                    class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-surface-container hover:bg-surface-container-highest border border-outline-variant/30 text-[11px] font-semibold text-primary-container"
+                  >
+                    <span class="material-symbols-outlined text-[14px]">add_photo_alternate</span>
+                    <span>{{ uploadingGallery ? 'Mengunggah...' : 'Tambah Screenshot' }}</span>
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="hidden" :disabled="uploadingGallery" @change="handleGalleryUpload" />
+                  </label>
+                </div>
+                <div v-if="formState.gallery_images && formState.gallery_images.length > 0" class="grid grid-cols-5 gap-2">
+                  <div
+                    v-for="(gUrl, gIdx) in formState.gallery_images"
+                    :key="gIdx"
+                    class="relative h-14 rounded-xl overflow-hidden bg-surface-container border border-outline-variant/30 group"
+                  >
+                    <img :src="gUrl" :alt="`Gallery ${gIdx + 1}`" class="w-full h-full object-cover" />
+                    <button
+                      @click="removeGalleryImage(gIdx)"
+                      type="button"
+                      class="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 flex items-center justify-center text-error transition-opacity"
+                      title="Hapus screenshot"
+                    >
+                      <span class="material-symbols-outlined text-[16px]">delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Private Digital File Upload -->
@@ -645,6 +677,7 @@ const searchQuery = ref('');
 const isSyncing = ref(false);
 const isSaving = ref(false);
 const uploadingImage = ref(false);
+const uploadingGallery = ref(false);
 const uploadingFile = ref(false);
 const toast = ref({ message: '', type: 'success' });
 
@@ -704,6 +737,7 @@ function openAddModal() {
     status: 'Live',
     preview_url: '',
     image: '',
+    gallery_images: [],
     file_path: '',
     file_name: '',
     file_size: 0,
@@ -721,6 +755,8 @@ function openEditModal(item) {
     ...item,
     original_price: item.original_price || '',
     preview_url: item.preview_url || '',
+    image: item.image || '',
+    gallery_images: Array.isArray(item.gallery_images) ? [...item.gallery_images] : [],
     file_path: item.file_path || '',
     file_name: item.file_name || '',
     file_size: item.file_size || 0,
@@ -752,6 +788,35 @@ async function handleImageUpload(event) {
     uploadingImage.value = false;
     event.target.value = '';
   }
+}
+
+async function handleGalleryUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (files.length === 0) return;
+  formError.value = '';
+  uploadingGallery.value = true;
+  try {
+    const current = Array.isArray(formState.value.gallery_images) ? [...formState.value.gallery_images] : [];
+    const remainingSlots = Math.max(0, 5 - current.length);
+    for (const file of files.slice(0, remainingSlots)) {
+      const res = await UploadApi.uploadImage(file);
+      if (res?.data?.url) {
+        current.push(res.data.url);
+      }
+    }
+    formState.value.gallery_images = current;
+    showToast('Screenshot galeri berhasil ditambahkan!');
+  } catch (err) {
+    formError.value = err?.message || 'Gagal mengunggah screenshot galeri.';
+  } finally {
+    uploadingGallery.value = false;
+    event.target.value = '';
+  }
+}
+
+function removeGalleryImage(idx) {
+  if (!Array.isArray(formState.value.gallery_images)) return;
+  formState.value.gallery_images.splice(idx, 1);
 }
 
 async function handleProductFileUpload(event) {

@@ -178,6 +178,7 @@
               <li><router-link to="/portofolio" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Portofolio &amp; Bukti Karya</router-link></li>
               <li><router-link to="/checkout" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Keranjang &amp; Checkout</router-link></li>
               <li><router-link to="/lacak-pesanan" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Lacak Pesanan Guest</router-link></li>
+              <li><router-link to="/lisensi" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Ketentuan Lisensi &amp; Garansi</router-link></li>
               <li v-if="!isAuthenticated"><router-link to="/login" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Masuk ke Akun</router-link></li>
               <li v-if="isAuthenticated"><router-link to="/akun" class="font-body-md text-body-md text-primary hover:underline transition-colors">Library Produk Saya</router-link></li>
               <li v-if="isAdmin"><router-link to="/admin" class="font-body-md text-body-md text-secondary hover:underline transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">admin_panel_settings</span> Dashboard Admin</router-link></li>

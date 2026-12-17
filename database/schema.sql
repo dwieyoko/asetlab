@@ -51,6 +51,7 @@ CREATE TABLE `products` (
   `highlights` JSON NULL,
   `preview_url` VARCHAR(1000) NULL,
   `image` VARCHAR(1000) NULL,
+  `gallery_images` JSON NULL,
   `file_path` VARCHAR(500) NULL COMMENT 'Nama file tersimpan di storage/private/products/',
   `file_name` VARCHAR(255) NULL COMMENT 'Nama file asli untuk header Content-Disposition saat diunduh',
   `file_size` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'Ukuran file dalam bytes',

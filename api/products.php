@@ -7,6 +7,26 @@ require_once __DIR__ . '/helpers/auth_middleware.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
+function ensureProductsGalleryColumn(PDO $pdo): bool {
+    static $checked = null;
+    if ($checked !== null) {
+        return $checked;
+    }
+    try {
+        $stmt = $pdo->query("SHOW COLUMNS FROM `products` LIKE 'gallery_images'");
+        if ($stmt && $stmt->fetch()) {
+            $checked = true;
+            return true;
+        }
+        $pdo->exec("ALTER TABLE `products` ADD COLUMN `gallery_images` JSON NULL AFTER `image`");
+        $checked = true;
+        return true;
+    } catch (Throwable $e) {
+        $checked = false;
+        return false;
+    }
+}
+
 function formatProductRow(array $row, bool $isAdmin = false): array {
     $row['price']          = (float) ($row['price'] ?? 0);
     $row['original_price'] = isset($row['original_price']) && $row['original_price'] !== null
@@ -17,6 +37,7 @@ function formatProductRow(array $row, bool $isAdmin = false): array {
     $row['file_size']      = (int) ($row['file_size'] ?? 0);
     $row['tags']           = is_string($row['tags'] ?? null) ? (json_decode($row['tags'], true) ?: []) : ($row['tags'] ?? []);
     $row['highlights']     = is_string($row['highlights'] ?? null) ? (json_decode($row['highlights'], true) ?: []) : ($row['highlights'] ?? []);
+    $row['gallery_images'] = is_string($row['gallery_images'] ?? null) ? (json_decode($row['gallery_images'], true) ?: []) : ($row['gallery_images'] ?? []);
     $row['has_file']       = !empty($row['file_path']);
 
     // Jangan pernah bocorkan nama file fisik private storage ke publik!
@@ -106,16 +127,32 @@ try {
             $fileSize      = (int) ($input['file_size'] ?? 0);
             $tags          = json_encode(is_array($input['tags'] ?? null) ? $input['tags'] : [$category], JSON_UNESCAPED_UNICODE);
             $highlights    = json_encode(is_array($input['highlights'] ?? null) ? $input['highlights'] : [], JSON_UNESCAPED_UNICODE);
+            $galleryList   = is_array($input['gallery_images'] ?? null)
+                ? array_values(array_slice(array_filter(array_map('trim', array_map('strval', $input['gallery_images']))), 0, 6))
+                : [];
+            $galleryJson   = json_encode($galleryList, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-            $sql = "INSERT INTO products
-                    (id, slug, sku, title, category, price, original_price, downloads, rating, status, version, license_type, description, highlights, preview_url, image, file_path, file_name, file_size, tags)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, 0, 5.0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                $id, $slug, $sku, $title, $category, $price, $originalPrice,
-                $status, $version, $licenseType, $description, $highlights,
-                $previewUrl ?: null, $image ?: null, $filePath, $fileName, $fileSize, $tags
-            ]);
+            if (ensureProductsGalleryColumn($pdo)) {
+                $sql = "INSERT INTO products
+                        (id, slug, sku, title, category, price, original_price, downloads, rating, status, version, license_type, description, highlights, preview_url, image, gallery_images, file_path, file_name, file_size, tags)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, 0, 5.0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    $id, $slug, $sku, $title, $category, $price, $originalPrice,
+                    $status, $version, $licenseType, $description, $highlights,
+                    $previewUrl ?: null, $image ?: null, $galleryJson, $filePath, $fileName, $fileSize, $tags
+                ]);
+            } else {
+                $sql = "INSERT INTO products
+                        (id, slug, sku, title, category, price, original_price, downloads, rating, status, version, license_type, description, highlights, preview_url, image, file_path, file_name, file_size, tags)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, 0, 5.0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    $id, $slug, $sku, $title, $category, $price, $originalPrice,
+                    $status, $version, $licenseType, $description, $highlights,
+                    $previewUrl ?: null, $image ?: null, $filePath, $fileName, $fileSize, $tags
+                ]);
+            }
 
             $stmtGet = $pdo->prepare("SELECT * FROM products WHERE id = ? LIMIT 1");
             $stmtGet->execute([$id]);
@@ -165,6 +202,12 @@ try {
             }
             if (array_key_exists('highlights', $input)) {
                 $updates['highlights'] = json_encode(is_array($input['highlights']) ? $input['highlights'] : [], JSON_UNESCAPED_UNICODE);
+            }
+            if (array_key_exists('gallery_images', $input) && ensureProductsGalleryColumn($pdo)) {
+                $galleryList = is_array($input['gallery_images'])
+                    ? array_values(array_slice(array_filter(array_map('trim', array_map('strval', $input['gallery_images']))), 0, 6))
+                    : [];
+                $updates['gallery_images'] = json_encode($galleryList, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             }
 
             if (empty($updates)) {

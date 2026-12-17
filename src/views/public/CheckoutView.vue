@@ -253,11 +253,44 @@
             </button>
 
             <p class="text-[11px] text-outline text-center">
-              Dengan melanjutkan, Anda menyetujui ketentuan lisensi produk digital AsetLab.
+              Dengan melanjutkan, Anda menyetujui
+              <router-link to="/lisensi" class="text-primary-container hover:underline font-semibold">ketentuan lisensi &amp; garansi</router-link>
+              produk digital AsetLab.
             </p>
           </div>
         </div>
       </form>
+
+      <!-- Mini Trust FAQ on Checkout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+        <div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 space-y-1">
+          <p class="text-xs font-bold text-primary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary">bolt</span>
+            Kapan file bisa diunduh?
+          </p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">
+            Langsung setelah pembayaran terkonfirmasi otomatis (hitungan detik via QRIS/VA) atau langsung aktif untuk produk Rp 0.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 space-y-1">
+          <p class="text-xs font-bold text-primary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-primary-container">mail</span>
+            Bagaimana jika tab tertutup?
+          </p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">
+            Salinan link invoice dikirim ke email Anda dan selalu bisa dipulihkan melalui halaman <router-link to="/lacak-pesanan" class="text-primary-container hover:underline">Lacak Pesanan</router-link>.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 space-y-1">
+          <p class="text-xs font-bold text-primary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+            Garansi &amp; Kuota Unduh
+          </p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">
+            Setiap lisensi mendapat kuota 15x unduh ulang dan jaminan perbaikan jika file mengalami kendala teknis.
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </template>

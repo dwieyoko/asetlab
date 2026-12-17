@@ -8,6 +8,7 @@ import ProductDetailView from '@/views/public/ProductDetailView.vue';
 import CheckoutView from '@/views/public/CheckoutView.vue';
 import InvoiceView from '@/views/public/InvoiceView.vue';
 import TrackOrderView from '@/views/public/TrackOrderView.vue';
+import LicenseTermsView from '@/views/public/LicenseTermsView.vue';
 import PortfolioView from '@/views/public/PortfolioView.vue';
 
 import DashboardOverviewView from '@/views/admin/DashboardOverviewView.vue';
@@ -99,6 +100,15 @@ const routes = [
         meta: {
           title: 'Portofolio & Bukti Karya — asetlab.id',
           description: 'Karya nyata, produk terpublikasi, dan rekam jejak pengembangan teknologi asetlab.id.',
+        },
+      },
+      {
+        path: 'lisensi',
+        name: 'LicenseTerms',
+        component: LicenseTermsView,
+        meta: {
+          title: 'Ketentuan Lisensi & Garansi — asetlab.id',
+          description: 'Penjelasan lengkap tipe lisensi komersial, hak penggunaan, kuota unduhan, dan garansi teknis produk digital asetlab.id.',
         },
       },
       {
