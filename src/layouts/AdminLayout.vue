@@ -21,7 +21,7 @@
             v-model="searchQuery"
             type="text" 
             placeholder="Cari modul, ID pesanan..." 
-            class="w-full bg-surface-container-low pl-9 pr-space-md py-space-xs rounded-full font-body-sm text-body-sm text-on-surface border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container"
+            class="w-full bg-surface-container-low pl-9 pr-space-md py-space-xs rounded-xl font-body-sm text-body-sm text-on-surface border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container"
           />
         </div>
 
@@ -29,7 +29,7 @@
         <nav class="flex flex-col gap-1">
           <router-link 
             to="/admin" 
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg transition-all"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
             :class="$route.path === '/admin' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
           >
             <span class="material-symbols-outlined text-[20px]">dashboard</span>
@@ -38,7 +38,7 @@
 
           <router-link 
             to="/admin/pesanan" 
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg transition-all"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
             :class="$route.path === '/admin/pesanan' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
           >
             <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
@@ -47,7 +47,7 @@
 
           <router-link 
             to="/admin/produk" 
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg transition-all"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
             :class="$route.path === '/admin/produk' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
           >
             <span class="material-symbols-outlined text-[20px]">inventory_2</span>
@@ -56,7 +56,7 @@
 
           <router-link 
             to="/admin/transaksi" 
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg transition-all"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl transition-all"
             :class="$route.path === '/admin/transaksi' ? 'bg-surface-container-high text-primary font-bold border-l-2 border-primary-container' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'"
           >
             <span class="material-symbols-outlined text-[20px]">receipt_long</span>
@@ -67,7 +67,7 @@
 
           <router-link 
             to="/" 
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-secondary hover:bg-surface-container transition-all"
+            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-secondary hover:bg-surface-container transition-all"
           >
             <span class="material-symbols-outlined text-[20px]">open_in_new</span>
             <span class="font-label-md text-label-md font-medium">Lihat Website Utama</span>
@@ -115,7 +115,7 @@
         <div class="flex items-center gap-space-sm">
           <button 
             @click="sidebarOpen = !sidebarOpen" 
-            class="lg:hidden p-2 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container"
+            class="lg:hidden p-2 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-container"
           >
             <span class="material-symbols-outlined">menu</span>
           </button>
@@ -129,9 +129,9 @@
 
         <div class="flex items-center gap-space-md">
           <!-- System Status Pill -->
-          <div class="hidden sm:flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded-full border border-outline-variant/30">
+          <div class="hidden sm:flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded-xl border border-outline-variant/30">
             <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-xl bg-secondary opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
             </span>
             <span class="font-label-sm text-label-sm text-on-surface-variant">Live Real-time</span>

@@ -12,21 +12,21 @@
         <nav class="hidden lg:flex items-center gap-space-lg" aria-label="Navigasi Utama">
           <router-link
             to="/"
-            class="transition-colors font-label-lg text-label-lg px-space-md py-space-xs rounded-full"
+            class="transition-colors font-label-lg text-label-lg px-space-md py-space-xs rounded-xl"
             :class="$route.path === '/' ? 'bg-surface-container-high text-primary font-bold shadow-sm' : 'text-on-surface-variant hover:text-on-surface'"
           >
             Beranda
           </router-link>
           <router-link
             to="/produk"
-            class="transition-colors font-label-lg text-label-lg px-space-md py-space-xs rounded-full"
+            class="transition-colors font-label-lg text-label-lg px-space-md py-space-xs rounded-xl"
             :class="$route.path.startsWith('/produk') ? 'bg-surface-container-high text-primary font-bold shadow-sm' : 'text-on-surface-variant hover:text-on-surface'"
           >
             Produk Digital
           </router-link>
           <router-link
             to="/portofolio"
-            class="transition-colors font-label-lg text-label-lg px-space-md py-space-xs rounded-full"
+            class="transition-colors font-label-lg text-label-lg px-space-md py-space-xs rounded-xl"
             :class="$route.path.startsWith('/portofolio') ? 'bg-surface-container-high text-primary font-bold shadow-sm' : 'text-on-surface-variant hover:text-on-surface'"
           >
             Portofolio
@@ -46,7 +46,7 @@
             <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
             <span
               v-if="cartCount > 0"
-              class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-[10px] font-extrabold flex items-center justify-center shadow"
+              class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-[10px] font-extrabold flex items-center justify-center shadow"
             >
               {{ cartCount }}
             </span>
@@ -56,7 +56,7 @@
           <template v-if="!isAuthenticated">
             <router-link
               to="/login"
-              class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-on-surface-variant hover:text-white hover:bg-surface-container font-label-md transition-colors"
+              class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-on-surface-variant hover:text-white hover:bg-surface-container font-label-md transition-colors"
               title="Masuk untuk akses Library Pembeli atau Admin"
             >
               <span class="material-symbols-outlined text-[18px]">lock</span>
@@ -69,7 +69,7 @@
             <router-link
               v-if="isAdmin"
               to="/admin"
-              class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-secondary text-label-sm font-semibold border border-secondary/20 transition-all hover:scale-105"
+              class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary text-label-sm font-semibold border border-secondary/20 transition-all hover:scale-105"
               title="Akses Portal Dashboard Admin"
             >
               <span class="material-symbols-outlined text-[16px]">dashboard</span>
@@ -78,7 +78,7 @@
 
             <router-link
               to="/akun"
-              class="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs text-on-surface hover:text-primary transition-colors"
+              class="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs text-on-surface hover:text-primary transition-colors"
               title="Library Produk & Riwayat Transaksi Saya"
             >
               <span class="w-2 h-2 rounded-full bg-secondary"></span>
@@ -88,7 +88,7 @@
             <button
               @click="handleLogout"
               type="button"
-              class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-on-surface-variant hover:text-error hover:bg-error-container/20 font-label-md transition-colors"
+              class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-on-surface-variant hover:text-error hover:bg-error-container/20 font-label-md transition-colors"
               title="Keluar dari akun"
             >
               <span class="material-symbols-outlined text-[18px]">logout</span>
@@ -98,7 +98,7 @@
 
           <router-link
             to="/produk"
-            class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-full bg-gradient-to-r from-primary-container to-secondary text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all duration-300"
+            class="inline-flex items-center justify-center px-space-lg py-space-sm rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all duration-300"
           >
             Jelajahi Produk
           </router-link>
@@ -108,7 +108,7 @@
             @click="mobileMenuOpen = !mobileMenuOpen"
             type="button"
             aria-label="Toggle menu navigasi"
-            class="lg:hidden p-2 text-on-surface rounded-lg hover:bg-surface-container"
+            class="lg:hidden p-2 text-on-surface rounded-xl hover:bg-surface-container"
           >
             <span class="material-symbols-outlined">{{ mobileMenuOpen ? 'close' : 'menu' }}</span>
           </button>

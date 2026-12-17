@@ -22,13 +22,13 @@
       </div>
 
       <!-- Empty Cart State -->
-      <div v-if="items.length === 0" class="rounded-3xl bg-surface-container-low border border-outline-variant/25 p-12 text-center">
+      <div v-if="items.length === 0" class="rounded-xl bg-surface-container-low border border-outline-variant/25 p-12 text-center">
         <span class="material-symbols-outlined text-5xl text-outline mb-3">shopping_cart</span>
         <h2 class="font-headline-md text-primary font-bold">Keranjang Belanja Masih Kosong</h2>
         <p class="text-sm text-on-surface-variant mt-1">Pilih minimal satu produk digital terlebih dahulu sebelum melakukan checkout.</p>
         <router-link
           to="/produk"
-          class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm"
+          class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm"
         >
           Jelajahi Katalog Produk
         </router-link>
@@ -39,13 +39,13 @@
         <!-- Left Column: Buyer Info & Payment Method -->
         <div class="lg:col-span-7 space-y-6">
           <!-- Error Banner -->
-          <div v-if="errorMessage" class="p-4 rounded-2xl bg-error-container/30 border border-error/40 text-error text-sm flex items-start gap-2.5">
+          <div v-if="errorMessage" class="p-4 rounded-xl bg-error-container/30 border border-error/40 text-error text-sm flex items-start gap-2.5">
             <span class="material-symbols-outlined text-[20px] shrink-0">error</span>
             <span>{{ errorMessage }}</span>
           </div>
 
           <!-- Step 1: Data Pembeli (Guest / Member) -->
-          <div class="rounded-3xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-full bg-primary-container/20 text-primary-container font-bold text-xs flex items-center justify-center">1</span>
@@ -68,7 +68,7 @@
                   type="text"
                   required
                   placeholder="Nama lengkap atau nama studio Anda"
-                  class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                  class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
                 />
               </div>
 
@@ -80,7 +80,7 @@
                     type="email"
                     required
                     placeholder="email@domain.com"
-                    class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                    class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
                   />
                   <p class="text-[11px] text-outline mt-1">Invoice, license key &amp; link unduhan dikirim ke email ini.</p>
                 </div>
@@ -88,13 +88,13 @@
                 <div>
                   <label class="block text-xs font-semibold text-on-surface-variant mb-1.5">Nomor WhatsApp *</label>
                   <div class="flex items-center gap-2">
-                    <span class="px-3 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-xs font-bold text-primary shrink-0">+62</span>
+                    <span class="px-3 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-bold text-primary shrink-0">+62</span>
                     <input
                       v-model="buyer.whatsapp"
                       type="tel"
                       required
                       placeholder="81234567890"
-                      class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                      class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
                     />
                   </div>
                 </div>
@@ -103,7 +103,7 @@
           </div>
 
           <!-- Step 2: Metode Pembayaran -->
-          <div class="rounded-3xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
             <div class="flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-full bg-secondary/20 text-secondary font-bold text-xs flex items-center justify-center">2</span>
               <h2 class="font-headline-sm text-primary font-bold">Pilih Metode Pembayaran</h2>
@@ -113,7 +113,7 @@
               <label
                 v-for="method in paymentMethods"
                 :key="method.id"
-                class="cursor-pointer p-4 rounded-2xl border transition-all flex items-start gap-3"
+                class="cursor-pointer p-4 rounded-xl border transition-all flex items-start gap-3"
                 :class="selectedPaymentMethod === method.label
                   ? 'bg-primary-container/10 border-primary-container shadow-[0_0_16px_rgba(0,242,254,0.15)]'
                   : 'bg-surface-container-lowest/70 border-outline-variant/30 hover:border-outline-variant'"
@@ -129,7 +129,7 @@
                     <span class="font-label-md text-primary font-bold">{{ method.label }}</span>
                     <span
                       v-if="method.badge"
-                      class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary text-[10px] font-bold"
+                      class="px-2 py-0.5 rounded-xl bg-secondary/15 text-secondary text-[10px] font-bold"
                     >
                       {{ method.badge }}
                     </span>
@@ -143,7 +143,7 @@
 
         <!-- Right Column: Order Summary & Coupon -->
         <div class="lg:col-span-5 lg:sticky lg:top-24">
-          <div class="rounded-3xl bg-surface-container-low border border-outline-variant/35 p-6 sm:p-7 shadow-2xl space-y-5">
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant/35 p-6 sm:p-7 shadow-2xl space-y-5">
             <h2 class="font-headline-sm text-primary font-bold">Ringkasan Pesanan ({{ items.length }})</h2>
 
             <!-- Itemized List -->
@@ -153,8 +153,8 @@
                 :key="item.id"
                 class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/20"
               >
-                <img v-if="item.image" :src="item.image" :alt="item.title" class="w-12 h-12 rounded-lg object-cover shrink-0" />
-                <div v-else class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-outline shrink-0">
+                <img v-if="item.image" :src="item.image" :alt="item.title" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                <div v-else class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-outline shrink-0">
                   <span class="material-symbols-outlined text-[20px]">inventory_2</span>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -182,13 +182,13 @@
                   v-model="couponInput"
                   type="text"
                   placeholder="Masukkan kode promo"
-                  class="flex-1 bg-surface-container-lowest px-3.5 py-2 rounded-lg border border-outline-variant/40 text-xs uppercase font-mono text-primary placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                  class="flex-1 bg-surface-container-lowest px-3.5 py-2 rounded-xl border border-outline-variant/40 text-xs uppercase font-mono text-primary placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
                 />
                 <button
                   @click="applyCoupon"
                   :disabled="checkingCoupon || !couponInput.trim()"
                   type="button"
-                  class="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary text-xs font-bold border border-outline-variant/30 transition-colors disabled:opacity-50"
+                  class="px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary text-xs font-bold border border-outline-variant/30 transition-colors disabled:opacity-50"
                 >
                   {{ checkingCoupon ? '...' : 'Pakai' }}
                 </button>
@@ -221,7 +221,7 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+              class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <span class="material-symbols-outlined text-[20px]">{{ isSubmitting ? 'progress_activity' : 'lock' }}</span>
               <span>{{ isSubmitting ? 'Membuat Invoice...' : 'Buat Pesanan & Bayar Sekarang' }}</span>

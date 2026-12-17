@@ -14,13 +14,13 @@
 
       <!-- Quick Actions & View Switcher -->
       <div class="flex flex-wrap items-center gap-space-sm">
-        <div class="flex items-center p-1 rounded-lg bg-surface-container-lowest shadow-inner border border-outline-variant/20">
+        <div class="flex items-center p-1 rounded-xl bg-surface-container-lowest shadow-inner border border-outline-variant/20">
           <button 
             id="viewListBtn" 
             type="button" 
             @click="currentView = 'table'" 
             :class="currentView === 'table' ? 'bg-surface-container text-primary shadow-sm font-bold' : 'text-on-surface-variant hover:text-on-surface'"
-            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md font-label-md text-xs transition-all duration-200"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-label-md text-xs transition-all duration-200"
           >
             <span class="material-symbols-outlined text-[18px]">table_rows</span>
             <span>Tabel</span>
@@ -30,7 +30,7 @@
             type="button" 
             @click="currentView = 'kanban'" 
             :class="currentView === 'kanban' ? 'bg-surface-container text-primary shadow-sm font-bold' : 'text-on-surface-variant hover:text-on-surface'"
-            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md font-label-md text-xs transition-all duration-200"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-label-md text-xs transition-all duration-200"
           >
             <span class="material-symbols-outlined text-[18px]">view_kanban</span>
             <span>Kanban Board</span>
@@ -39,7 +39,7 @@
 
         <button 
           @click="openAddModal"
-          class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary text-surface-container-lowest font-label-md text-xs font-bold shadow-md shadow-primary-container/20 hover:shadow-primary-container/30 hover:brightness-105 active:scale-[0.98] transition-all" 
+          class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary text-surface-container-lowest font-label-md text-xs font-bold shadow-md shadow-primary-container/20 hover:shadow-primary-container/30 hover:brightness-105 active:scale-[0.98] transition-all" 
           type="button"
         >
           <span class="material-symbols-outlined text-[18px] font-bold">add_circle</span>
@@ -51,13 +51,13 @@
     <!-- KPI Metrics Carousel/Grid (Reacting live to reactive orders) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
       <!-- Stat 1: Pending -->
-      <div class="relative overflow-hidden rounded-2xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-error/40 transition-all duration-300">
+      <div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-error/40 transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-error font-bold">1</span>
             <span class="font-label-md text-label-md text-on-surface-variant">Pesanan Pending</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container/30 text-error flex items-center gap-1">
+          <span class="px-2.5 py-0.5 rounded-xl font-label-sm text-label-sm bg-error-container/30 text-error flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Perlu Tinjauan
           </span>
         </div>
@@ -74,13 +74,13 @@
       </div>
 
       <!-- Stat 2: Active Projects -->
-      <div class="relative overflow-hidden rounded-2xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-primary-container/40 transition-all duration-300">
+      <div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-primary-container/40 transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-primary-container font-bold">2</span>
             <span class="font-label-md text-label-md text-on-surface-variant">Proyek Berjalan</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/15 text-primary-container font-bold">In-Progress</span>
+          <span class="px-2.5 py-0.5 rounded-xl font-label-sm text-label-sm bg-primary-container/15 text-primary-container font-bold">In-Progress</span>
         </div>
         <div>
           <div class="flex items-baseline gap-2">
@@ -95,13 +95,13 @@
       </div>
 
       <!-- Stat 3: Pipeline Valuation -->
-      <div class="relative overflow-hidden rounded-2xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-secondary/40 transition-all duration-300">
+      <div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-secondary/40 transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">3</span>
             <span class="font-label-md text-label-md text-on-surface-variant">Pipeline Valuasi</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary/15 text-secondary font-bold">Total Nilai</span>
+          <span class="px-2.5 py-0.5 rounded-xl font-label-sm text-label-sm bg-secondary/15 text-secondary font-bold">Total Nilai</span>
         </div>
         <div>
           <div class="flex items-baseline gap-2">
@@ -115,13 +115,13 @@
       </div>
 
       <!-- Stat 4: CSAT & Completed -->
-      <div class="relative overflow-hidden rounded-2xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-secondary/40 transition-all duration-300">
+      <div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-lg border border-outline-variant/20 hover:border-secondary/40 transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">4</span>
             <span class="font-label-md text-label-md text-on-surface-variant">Proyek Tuntas</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary/10 text-secondary font-bold">{{ completedCount }} Selesai</span>
+          <span class="px-2.5 py-0.5 rounded-xl font-label-sm text-label-sm bg-secondary/10 text-secondary font-bold">{{ completedCount }} Selesai</span>
         </div>
         <div>
           <div class="flex items-baseline gap-2">
@@ -144,7 +144,7 @@
           v-for="tab in statusTabs" 
           :key="tab.value"
           @click="activeStatusTab = tab.value"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-xs transition-all whitespace-nowrap"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-label-md text-xs transition-all whitespace-nowrap"
           :class="activeStatusTab === tab.value 
             ? 'bg-primary-container/20 text-primary-container border border-primary-container/40 font-bold shadow-sm' 
             : 'bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface hover:bg-surface-container'"
@@ -152,7 +152,7 @@
         >
           <span>{{ tab.label }}</span>
           <span 
-            class="px-1.5 py-0.5 rounded-md text-label-sm font-bold text-[10px]"
+            class="px-1.5 py-0.5 rounded-xl text-label-sm font-bold text-[10px]"
             :class="activeStatusTab === tab.value ? 'bg-primary-container text-surface-container-lowest' : 'bg-surface-container-highest text-outline'"
           >
             {{ tab.count }}
@@ -167,7 +167,7 @@
           v-model="searchQuery"
           type="text" 
           placeholder="Cari klien, proyek, ID..."
-          class="w-full bg-surface-container pl-9 pr-9 py-2 rounded-lg border border-outline-variant/30 text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+          class="w-full bg-surface-container pl-9 pr-9 py-2 rounded-xl border border-outline-variant/30 text-xs text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
         />
         <button 
           v-if="searchQuery" 
@@ -181,7 +181,7 @@
 
     <!-- VIEW 1: DATA TABLE VIEW (Primary View) -->
     <div v-show="currentView === 'table'" class="flex flex-col gap-space-md">
-      <div class="rounded-2xl bg-surface-container-low overflow-hidden shadow-xl border border-outline-variant/20">
+      <div class="rounded-xl bg-surface-container-low overflow-hidden shadow-xl border border-outline-variant/20">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -259,7 +259,7 @@
                     </span>
                     <div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
                       <div 
-                        class="h-full rounded-full transition-all duration-500"
+                        class="h-full rounded-xl transition-all duration-500"
                         :class="order.progress === 100 ? 'bg-secondary' : 'bg-primary-container'"
                         :style="{ width: `${order.progress || 10}%` }"
                       ></div>
@@ -279,7 +279,7 @@
                 <!-- Status -->
                 <td class="py-4 px-space-md whitespace-nowrap">
                   <span 
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-label-sm text-label-sm font-semibold"
                     :class="getStatusBadgeClass(order.status)"
                   >
                     <span class="w-1.5 h-1.5 rounded-full" :class="getStatusDotClass(order.status)"></span>
@@ -350,13 +350,13 @@
     <!-- VIEW 2: KANBAN BOARD VIEW -->
     <div v-show="currentView === 'kanban'" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
       <!-- Col 1: Pending & Konfirmasi -->
-      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-2xl shadow-lg border border-outline-variant/20">
+      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl shadow-lg border border-outline-variant/20">
         <div class="flex items-center justify-between pb-2 border-b border-surface-container-highest/20">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
             <span class="font-label-md text-label-md text-primary font-bold">Menunggu Konfirmasi</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-outline">
+          <span class="px-2 py-0.5 rounded-xl bg-surface-container font-label-sm text-label-sm text-outline">
             {{ getOrdersByStatus('Menunggu Konfirmasi').length }}
           </span>
         </div>
@@ -369,7 +369,7 @@
           >
             <div class="flex items-center justify-between">
               <span class="font-mono text-[11px] text-primary-fixed-dim font-bold">{{ card.id }}</span>
-              <span class="px-2 py-0.5 rounded-full bg-error/15 text-error text-[10px] font-bold">Unverified</span>
+              <span class="px-2 py-0.5 rounded-xl bg-error/15 text-error text-[10px] font-bold">Unverified</span>
             </div>
             <h4 class="font-label-md text-label-md text-primary font-semibold">{{ card.client }}</h4>
             <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ card.project }}</p>
@@ -392,13 +392,13 @@
       </div>
 
       <!-- Col 2: Development / Produksi -->
-      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-2xl shadow-lg border border-outline-variant/20">
+      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl shadow-lg border border-outline-variant/20">
         <div class="flex items-center justify-between pb-2 border-b border-surface-container-highest/20">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
             <span class="font-label-md text-label-md text-primary font-bold">Sedang Dikerjakan</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-outline">
+          <span class="px-2 py-0.5 rounded-xl bg-surface-container font-label-sm text-label-sm text-outline">
             {{ getOrdersByStatus('Sedang Dikerjakan').length }}
           </span>
         </div>
@@ -411,12 +411,12 @@
           >
             <div class="flex items-center justify-between">
               <span class="font-mono text-[11px] text-primary-fixed-dim font-bold">{{ card.id }}</span>
-              <span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-container text-[10px] font-bold">In-Dev</span>
+              <span class="px-2 py-0.5 rounded-xl bg-primary-container/20 text-primary-container text-[10px] font-bold">In-Dev</span>
             </div>
             <h4 class="font-label-md text-label-md text-primary font-semibold">{{ card.client }}</h4>
             <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ card.project }}</p>
             <div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden mt-1">
-              <div class="bg-primary-container h-full rounded-full" :style="{ width: `${card.progress || 20}%` }"></div>
+              <div class="bg-primary-container h-full rounded-xl" :style="{ width: `${card.progress || 20}%` }"></div>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-surface-container-highest/30">
               <span class="font-label-sm text-label-sm font-bold text-secondary">{{ formatRupiah(card.budget) }}</span>
@@ -437,13 +437,13 @@
       </div>
 
       <!-- Col 3: Design Review -->
-      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-2xl shadow-lg border border-outline-variant/20">
+      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl shadow-lg border border-outline-variant/20">
         <div class="flex items-center justify-between pb-2 border-b border-surface-container-highest/20">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
             <span class="font-label-md text-label-md text-primary font-bold">Dalam Review Klien</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-outline">
+          <span class="px-2 py-0.5 rounded-xl bg-surface-container font-label-sm text-label-sm text-outline">
             {{ getOrdersByStatus('Review').length }}
           </span>
         </div>
@@ -456,7 +456,7 @@
           >
             <div class="flex items-center justify-between">
               <span class="font-mono text-[11px] text-tertiary-fixed-dim font-bold">{{ card.id }}</span>
-              <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/20 text-tertiary-fixed-dim text-[10px] font-bold">Feedback</span>
+              <span class="px-2 py-0.5 rounded-xl bg-tertiary-fixed-dim/20 text-tertiary-fixed-dim text-[10px] font-bold">Feedback</span>
             </div>
             <h4 class="font-label-md text-label-md text-primary font-semibold">{{ card.client }}</h4>
             <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ card.project }}</p>
@@ -479,13 +479,13 @@
       </div>
 
       <!-- Col 4: Selesai -->
-      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-2xl shadow-lg border border-outline-variant/20">
+      <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl shadow-lg border border-outline-variant/20">
         <div class="flex items-center justify-between pb-2 border-b border-surface-container-highest/20">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
             <span class="font-label-md text-label-md text-primary font-bold">Tuntas &amp; Diserahkan</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-secondary font-bold">
+          <span class="px-2 py-0.5 rounded-xl bg-surface-container font-label-sm text-label-sm text-secondary font-bold">
             {{ getOrdersByStatus('Selesai').length }}
           </span>
         </div>
@@ -498,7 +498,7 @@
           >
             <div class="flex items-center justify-between">
               <span class="font-mono text-[11px] text-secondary font-bold">{{ card.id }}</span>
-              <span class="px-2 py-0.5 rounded-full bg-secondary/20 text-secondary text-[10px] font-bold">Delivered</span>
+              <span class="px-2 py-0.5 rounded-xl bg-secondary/20 text-secondary text-[10px] font-bold">Delivered</span>
             </div>
             <h4 class="font-label-md text-label-md text-primary font-semibold">{{ card.client }}</h4>
             <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ card.project }}</p>
@@ -523,8 +523,8 @@
 
     <!-- MODAL 1: BUAT PESANAN BARU (CREATE) -->
     <div v-if="showNewOrderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-xl rounded-2xl bg-surface-container border border-outline-variant/30 p-6 md:p-8 shadow-2xl">
-        <button @click="showNewOrderModal = false" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-lg hover:bg-surface-container transition-colors">
+      <div class="relative w-full max-w-xl rounded-xl bg-surface-container border border-outline-variant/30 p-6 md:p-8 shadow-2xl">
+        <button @click="showNewOrderModal = false" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-xl hover:bg-surface-container transition-colors">
           <span class="material-symbols-outlined">close</span>
         </button>
 
@@ -542,44 +542,44 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nama Klien / Perusahaan *</label>
-              <input v-model="newOrder.client" required type="text" placeholder="PT Contoh Digital" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model="newOrder.client" required type="text" placeholder="PT Contoh Digital" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Email Klien</label>
-              <input v-model="newOrder.clientEmail" type="email" placeholder="corporate@contoh.id" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model="newOrder.clientEmail" type="email" placeholder="corporate@contoh.id" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nama Proyek *</label>
-            <input v-model="newOrder.project" required type="text" placeholder="Revamp Web Portal & Mobile App" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+            <input v-model="newOrder.project" required type="text" placeholder="Revamp Web Portal & Mobile App" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Paket Jasa / Scope</label>
-              <input v-model="newOrder.scope" type="text" placeholder="Fullstack Web, Next.js, API" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model="newOrder.scope" type="text" placeholder="Fullstack Web, Next.js, API" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">PIC Tim / Assignee</label>
-              <input v-model="newOrder.assignee" type="text" placeholder="Nama PIC / Tim" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model="newOrder.assignee" type="text" placeholder="Nama PIC / Tim" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nilai Kontrak (IDR) *</label>
-              <input v-model.number="newOrder.budget" required type="number" step="500000" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model.number="newOrder.budget" required type="number" step="500000" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Target Deadline</label>
-              <input v-model="newOrder.deadline" type="date" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model="newOrder.deadline" type="date" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-on-surface-variant mb-1">Status Awal</label>
-            <select v-model="newOrder.status" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+            <select v-model="newOrder.status" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
               <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
               <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
               <option value="Review">Dalam Review</option>
@@ -588,8 +588,8 @@
           </div>
 
           <div class="pt-3 flex justify-end gap-2.5 border-t border-outline-variant/20">
-            <button @click="showNewOrderModal = false" type="button" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">Batal</button>
-            <button type="submit" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all">
+            <button @click="showNewOrderModal = false" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all">
               Simpan Pesanan
             </button>
           </div>
@@ -599,8 +599,8 @@
 
     <!-- MODAL 2: EDIT PESANAN (UPDATE) -->
     <div v-if="showEditModal && editingOrder" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-xl rounded-2xl bg-surface-container border border-outline-variant/30 p-6 md:p-8 shadow-2xl">
-        <button @click="showEditModal = false" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-lg hover:bg-surface-container transition-colors">
+      <div class="relative w-full max-w-xl rounded-xl bg-surface-container border border-outline-variant/30 p-6 md:p-8 shadow-2xl">
+        <button @click="showEditModal = false" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-xl hover:bg-surface-container transition-colors">
           <span class="material-symbols-outlined">close</span>
         </button>
 
@@ -618,48 +618,48 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nama Klien</label>
-              <input v-model="editingOrder.client" required type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model="editingOrder.client" required type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Email Klien</label>
-              <input v-model="editingOrder.clientEmail" type="email" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model="editingOrder.clientEmail" type="email" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nama Proyek</label>
-            <input v-model="editingOrder.project" required type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+            <input v-model="editingOrder.project" required type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Paket Jasa / Scope</label>
-              <input v-model="editingOrder.scope" type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model="editingOrder.scope" type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">PIC Tim</label>
-              <input v-model="editingOrder.assignee" type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model="editingOrder.assignee" type="text" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nilai Kontrak (IDR)</label>
-              <input v-model.number="editingOrder.budget" required type="number" step="500000" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model.number="editingOrder.budget" required type="number" step="500000" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Deadline</label>
-              <input v-model="editingOrder.deadline" type="date" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model="editingOrder.deadline" type="date" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Progress (%)</label>
-              <input v-model.number="editingOrder.progress" type="number" min="0" max="100" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <input v-model.number="editingOrder.progress" type="number" min="0" max="100" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-on-surface-variant mb-1">Status Proyek</label>
-            <select v-model="editingOrder.status" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+            <select v-model="editingOrder.status" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
               <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
               <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
               <option value="Review">Dalam Review</option>
@@ -668,8 +668,8 @@
           </div>
 
           <div class="pt-3 flex justify-end gap-2.5 border-t border-outline-variant/20">
-            <button @click="showEditModal = false" type="button" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">Batal</button>
-            <button type="submit" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-secondary to-primary-container text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-secondary/20 active:scale-[0.99] transition-all">
+            <button @click="showEditModal = false" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-secondary to-primary-container text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-secondary/20 active:scale-[0.99] transition-all">
               Perbarui Pesanan
             </button>
           </div>
@@ -679,7 +679,7 @@
 
     <!-- MODAL 3: CONFIRM DELETE (DELETE) -->
     <div v-if="deletingOrder" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-md rounded-2xl bg-surface-container border border-error/30 p-6 md:p-8 shadow-2xl text-center">
+      <div class="relative w-full max-w-md rounded-xl bg-surface-container border border-error/30 p-6 md:p-8 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-xl bg-error/15 text-error flex items-center justify-center mx-auto mb-4">
           <span class="material-symbols-outlined text-[28px]">warning</span>
         </div>
@@ -689,10 +689,10 @@
         </p>
 
         <div class="flex items-center justify-center gap-3">
-          <button @click="deletingOrder = null" type="button" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
+          <button @click="deletingOrder = null" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
             Batal
           </button>
-          <button @click="executeDelete" type="button" class="px-5 py-2.5 rounded-lg bg-error text-white font-bold text-sm hover:brightness-110 shadow-md shadow-error/20 transition-all">
+          <button @click="executeDelete" type="button" class="px-5 py-2.5 rounded-xl bg-error text-white font-bold text-sm hover:brightness-110 shadow-md shadow-error/20 transition-all">
             Ya, Hapus
           </button>
         </div>
@@ -702,7 +702,7 @@
     <!-- Toast Notification -->
     <div 
       v-if="toastMessage" 
-      class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-surface-container-high/95 backdrop-blur-xl border border-secondary/40 text-on-surface shadow-2xl shadow-secondary/10 transition-all transform animate-bounce"
+      class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-surface-container-high/95 backdrop-blur-xl border border-secondary/40 text-on-surface shadow-2xl shadow-secondary/10 transition-all transform animate-bounce"
     >
       <span class="material-symbols-outlined text-secondary text-[22px]">check_circle</span>
       <span class="text-sm font-medium">{{ toastMessage }}</span>

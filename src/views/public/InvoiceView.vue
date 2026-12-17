@@ -8,20 +8,20 @@
       </div>
 
       <!-- Error -->
-      <div v-else-if="errorMessage" class="rounded-3xl bg-surface-container-low border border-error/35 p-10 text-center space-y-3">
+      <div v-else-if="errorMessage" class="rounded-xl bg-surface-container-low border border-error/35 p-10 text-center space-y-3">
         <span class="material-symbols-outlined text-5xl text-error">receipt_long</span>
         <h2 class="font-headline-md text-primary font-bold">Invoice Tidak Dapat Diakses</h2>
         <p class="text-sm text-on-surface-variant max-w-md mx-auto">{{ errorMessage }}</p>
         <router-link
           to="/produk"
-          class="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded-full bg-surface-container-high text-primary text-sm font-bold"
+          class="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded-xl bg-surface-container-high text-primary text-sm font-bold"
         >
           Kembali ke Katalog
         </router-link>
       </div>
 
       <!-- Invoice Card -->
-      <div v-else-if="order" class="rounded-3xl bg-surface-container-low border border-outline-variant/30 overflow-hidden shadow-2xl">
+      <div v-else-if="order" class="rounded-xl bg-surface-container-low border border-outline-variant/30 overflow-hidden shadow-2xl">
         <!-- Status Banner -->
         <div
           class="p-6 sm:p-8 border-b border-outline-variant/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -35,7 +35,7 @@
             </p>
           </div>
           <div class="flex flex-col sm:items-end gap-1">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold" :class="statusPillClass">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold" :class="statusPillClass">
               <span class="w-2 h-2 rounded-full" :class="statusDotClass"></span>
               {{ statusLabel }}
             </span>
@@ -49,7 +49,7 @@
           <!-- Action Feedback Banner -->
           <div
             v-if="actionNotice.message"
-            class="p-3.5 rounded-2xl text-xs font-semibold flex items-center gap-2 border"
+            class="p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 border"
             :class="actionNotice.type === 'error' ? 'bg-error-container/30 border-error/40 text-error' : 'bg-secondary/15 border-secondary/35 text-secondary'"
           >
             <span class="material-symbols-outlined text-[18px]">{{ actionNotice.type === 'error' ? 'error' : 'check_circle' }}</span>
@@ -59,7 +59,7 @@
           <!-- ================= PENDING PAYMENT SECTION ================= -->
           <div
             v-if="order.status === 'pending'"
-            class="p-6 rounded-2xl bg-surface-container-lowest/90 border border-amber-500/35 space-y-5"
+            class="p-6 rounded-xl bg-surface-container-lowest/90 border border-amber-500/35 space-y-5"
           >
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-start gap-3">
@@ -74,7 +74,7 @@
                   </p>
                 </div>
               </div>
-              <span v-if="order.expired_at" class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25 shrink-0">
+              <span v-if="order.expired_at" class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-3 py-1 rounded-xl border border-amber-500/25 shrink-0">
                 Batas: {{ order.expired_at }}
               </span>
             </div>
@@ -85,7 +85,7 @@
                 @click="payWithMidtransSnap"
                 :disabled="isPaying"
                 type="button"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 disabled:opacity-60"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 disabled:opacity-60"
               >
                 <span class="material-symbols-outlined text-[19px]">qr_code_scanner</span>
                 <span>{{ isPaying ? 'Membuka Midtrans Snap...' : 'Bayar Sekarang via Midtrans (QRIS / VA)' }}</span>
@@ -95,7 +95,7 @@
                 :href="order.payment_url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-container-high text-primary text-xs font-bold border border-outline-variant/30"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container-high text-primary text-xs font-bold border border-outline-variant/30"
               >
                 <span class="material-symbols-outlined text-[16px]">open_in_new</span>
                 Buka Halaman Midtrans
@@ -108,7 +108,7 @@
                 :href="order.payment_url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110"
               >
                 <span class="material-symbols-outlined text-[19px]">open_in_new</span>
                 <span>Lanjut Bayar via Tripay ({{ order.payment_method }})</span>
@@ -132,7 +132,7 @@
                   @click="runSimulation('paid')"
                   :disabled="isPaying"
                   type="button"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs shadow-lg hover:brightness-110 disabled:opacity-60"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs shadow-lg hover:brightness-110 disabled:opacity-60"
                 >
                   <span class="material-symbols-outlined text-[17px]">verified</span>
                   <span>{{ isPaying ? 'Memproses...' : 'Simulasikan Bayar Lunas Sekarang' }}</span>
@@ -141,7 +141,7 @@
                   @click="runSimulation('expired')"
                   :disabled="isPaying"
                   type="button"
-                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-container-high hover:bg-error-container/30 text-on-surface-variant hover:text-error text-xs font-semibold border border-outline-variant/30"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-error-container/30 text-on-surface-variant hover:text-error text-xs font-semibold border border-outline-variant/30"
                 >
                   Simulasikan Kedaluwarsa
                 </button>
@@ -153,7 +153,7 @@
               <button
                 @click="copyInvoiceLink"
                 type="button"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-bright text-primary text-xs font-bold border border-outline-variant/30"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary text-xs font-bold border border-outline-variant/30"
               >
                 <span class="material-symbols-outlined text-[16px]">content_copy</span>
                 {{ copiedLink ? 'Link Tersalin ✓' : 'Salin Link Invoice Privat' }}
@@ -161,7 +161,7 @@
               <button
                 @click="loadInvoice(false)"
                 type="button"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container text-secondary text-xs font-bold border border-secondary/30"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container text-secondary text-xs font-bold border border-secondary/30"
               >
                 <span class="material-symbols-outlined text-[16px]">refresh</span>
                 Cek Status Sekarang
@@ -171,7 +171,7 @@
                 @click="confirmManualAsAdmin"
                 :disabled="isPaying"
                 type="button"
-                class="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/20 hover:bg-secondary/30 text-secondary text-xs font-bold border border-secondary/40"
+                class="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 text-secondary text-xs font-bold border border-secondary/40"
               >
                 <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
                 Konfirmasi Lunas (Admin)
@@ -182,11 +182,11 @@
           <!-- ================= PAID & SECURE DOWNLOAD SECTION ================= -->
           <div
             v-if="order.status === 'paid'"
-            class="p-6 rounded-2xl bg-secondary/10 border border-secondary/35 space-y-4"
+            class="p-6 rounded-xl bg-secondary/10 border border-secondary/35 space-y-4"
           >
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-secondary/20 text-secondary flex items-center justify-center shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-secondary/20 text-secondary flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-[26px]">verified</span>
                 </div>
                 <div>
@@ -199,7 +199,7 @@
               <button
                 @click="copyInvoiceLink"
                 type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-lowest/80 text-primary text-xs font-semibold border border-outline-variant/30 shrink-0"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-lowest/80 text-primary text-xs font-semibold border border-outline-variant/30 shrink-0"
               >
                 <span class="material-symbols-outlined text-[15px]">bookmark</span>
                 {{ copiedLink ? 'Link Disalin ✓' : 'Simpan Link Unduhan' }}
@@ -210,7 +210,7 @@
               <div
                 v-for="lic in order.licenses"
                 :key="lic.license_key"
-                class="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div class="space-y-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
@@ -218,7 +218,7 @@
                     <span class="px-2 py-0.5 rounded bg-surface-container-high text-[10px] font-mono text-primary">{{ lic.version || 'v1.0' }}</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <code class="text-xs font-mono text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-md border border-secondary/25">
+                    <code class="text-xs font-mono text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-xl border border-secondary/25">
                       {{ lic.license_key }}
                     </code>
                     <button
@@ -241,14 +241,14 @@
                   <a
                     v-if="lic.has_file"
                     :href="getDownloadHref(lic.license_key)"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all"
                   >
                     <span class="material-symbols-outlined text-[18px]">download</span>
                     <span>Unduh File Privat</span>
                   </a>
                   <span
                     v-else
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold"
                   >
                     <span class="material-symbols-outlined text-[16px]">hourglass_top</span>
                     File belum diunggah admin
@@ -261,7 +261,7 @@
           <!-- Items Table -->
           <div class="space-y-3">
             <h3 class="font-label-lg text-primary font-bold">Rincian Produk Digital</h3>
-            <div class="divide-y divide-outline-variant/20 rounded-2xl bg-surface-container-lowest/70 border border-outline-variant/20">
+            <div class="divide-y divide-outline-variant/20 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/20">
               <div
                 v-for="item in order.items"
                 :key="item.id"
@@ -295,7 +295,7 @@
           <!-- Guest to Member Conversion Banner / Member Library Link -->
           <div
             v-if="!isAuthenticated"
-            class="p-4 rounded-2xl bg-surface-container border border-primary-container/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            class="p-4 rounded-xl bg-surface-container border border-primary-container/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div>
               <p class="text-xs font-bold text-primary">Simpan semua lisensi produk Anda secara permanen</p>
@@ -305,7 +305,7 @@
             </div>
             <router-link
               to="/register"
-              class="px-4 py-2 rounded-full bg-primary-container/20 text-primary-container border border-primary-container/40 text-xs font-bold text-center shrink-0 hover:bg-primary-container/30"
+              class="px-4 py-2 rounded-xl bg-primary-container/20 text-primary-container border border-primary-container/40 text-xs font-bold text-center shrink-0 hover:bg-primary-container/30"
             >
               Buat Akun Gratis
             </router-link>

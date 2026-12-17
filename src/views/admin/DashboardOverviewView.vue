@@ -16,7 +16,7 @@
               @click="loadDashboard"
               :disabled="isLoading"
               type="button"
-              class="px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs text-primary font-semibold inline-flex items-center gap-1 border border-outline-variant/30 transition-colors"
+              class="px-3.5 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-xs text-primary font-semibold inline-flex items-center gap-1 border border-outline-variant/30 transition-colors"
             >
               <span class="material-symbols-outlined text-[15px]" :class="{ 'animate-spin': isLoading }">refresh</span>
               Refresh
@@ -27,13 +27,13 @@
         <!-- 4 Dynamic Stats Cards Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
           <!-- Card 1: Total Pendapatan Lunas -->
-          <div class="relative group overflow-hidden rounded-2xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
+          <div class="relative group overflow-hidden rounded-xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
             <div class="flex items-center justify-between gap-space-xs mb-space-sm">
               <div class="flex items-center gap-2">
-                <span class="flex items-center justify-center w-6 h-6 rounded-md bg-surface-container-highest/80 font-label-md text-primary-container font-bold">1</span>
+                <span class="flex items-center justify-center w-6 h-6 rounded-xl bg-surface-container-highest/80 font-label-md text-primary-container font-bold">1</span>
                 <span class="font-label-md text-on-surface-variant font-medium">Pendapatan Lunas</span>
               </div>
-              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm font-semibold">
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-xl bg-secondary-container/20 text-secondary font-label-sm font-semibold">
                 Real-time
               </span>
             </div>
@@ -44,13 +44,13 @@
           </div>
 
           <!-- Card 2: Produk Terjual -->
-          <div class="relative group overflow-hidden rounded-2xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
+          <div class="relative group overflow-hidden rounded-xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
             <div class="flex items-center justify-between gap-space-xs mb-space-sm">
               <div class="flex items-center gap-2">
-                <span class="flex items-center justify-center w-6 h-6 rounded-md bg-surface-container-highest/80 font-label-md text-primary-container font-bold">2</span>
+                <span class="flex items-center justify-center w-6 h-6 rounded-xl bg-surface-container-highest/80 font-label-md text-primary-container font-bold">2</span>
                 <span class="font-label-md text-on-surface-variant font-medium">Total Unduhan / Lisensi</span>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-primary-container/15 text-primary-container font-label-sm font-semibold">
+              <span class="px-2 py-0.5 rounded-xl bg-primary-container/15 text-primary-container font-label-sm font-semibold">
                 {{ kpi.live_products }} Live
               </span>
             </div>
@@ -63,10 +63,10 @@
           </div>
 
           <!-- Card 3: Proyek Jasa Aktif -->
-          <div class="relative group overflow-hidden rounded-2xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
+          <div class="relative group overflow-hidden rounded-xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
             <div class="flex items-center justify-between gap-space-xs mb-space-sm">
               <div class="flex items-center gap-2">
-                <span class="flex items-center justify-center w-6 h-6 rounded-md bg-surface-container-highest/80 font-label-md text-primary-container font-bold">3</span>
+                <span class="flex items-center justify-center w-6 h-6 rounded-xl bg-surface-container-highest/80 font-label-md text-primary-container font-bold">3</span>
                 <span class="font-label-md text-on-surface-variant font-medium">Proyek Jasa Aktif</span>
               </div>
               <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
@@ -80,13 +80,13 @@
           </div>
 
           <!-- Card 4: Menunggu Konfirmasi -->
-          <div class="relative group overflow-hidden rounded-2xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
+          <div class="relative group overflow-hidden rounded-xl bg-surface-container/70 backdrop-blur-md p-space-md shadow-xl border border-outline-variant/20">
             <div class="flex items-center justify-between gap-space-xs mb-space-sm">
               <div class="flex items-center gap-2">
-                <span class="flex items-center justify-center w-6 h-6 rounded-md bg-surface-container-highest/80 font-label-md text-primary-container font-bold">4</span>
+                <span class="flex items-center justify-center w-6 h-6 rounded-xl bg-surface-container-highest/80 font-label-md text-primary-container font-bold">4</span>
                 <span class="font-label-md text-on-surface-variant font-medium">Menunggu Bayar</span>
               </div>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-label-sm font-semibold">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-xl bg-amber-500/15 text-amber-300 font-label-sm font-semibold">
                 Pending
               </span>
             </div>
@@ -103,7 +103,7 @@
       <!-- Bottom Bento Split: Transaksi Terbaru (65%) & Project Progress (35%) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
         <!-- Left Column: Transaksi & Pesanan Terbaru (Live Data) -->
-        <div class="lg:col-span-8 flex flex-col rounded-2xl bg-surface-container-low/90 backdrop-blur-md p-space-md lg:p-space-lg shadow-xl border border-outline-variant/20 overflow-hidden">
+        <div class="lg:col-span-8 flex flex-col rounded-xl bg-surface-container-low/90 backdrop-blur-md p-space-md lg:p-space-lg shadow-xl border border-outline-variant/20 overflow-hidden">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-space-md gap-space-xs">
             <div>
               <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Transaksi Terbaru</h2>
@@ -112,7 +112,7 @@
             <div class="relative">
               <select
                 v-model="trxFilter"
-                class="appearance-none bg-surface-container-high text-on-surface font-label-md py-1.5 pl-3 pr-8 rounded-lg border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 cursor-pointer text-xs transition-all"
+                class="appearance-none bg-surface-container-high text-on-surface font-label-md py-1.5 pl-3 pr-8 rounded-xl border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 cursor-pointer text-xs transition-all"
               >
                 <option value="Semua">Semua Status</option>
                 <option value="Berhasil">Berhasil</option>
@@ -159,7 +159,7 @@
                   </td>
                   <td class="py-3.5 text-center whitespace-nowrap">
                     <span
-                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xl text-[11px] font-semibold"
                       :class="trx.status === 'Berhasil'
                         ? 'bg-secondary/10 border border-secondary/30 text-secondary'
                         : trx.status === 'Menunggu'
@@ -191,7 +191,7 @@
         </div>
 
         <!-- Right Column: Live Project Progress -->
-        <div class="lg:col-span-4 flex flex-col rounded-2xl bg-surface-container-low/90 backdrop-blur-md p-space-md lg:p-space-lg shadow-xl border border-outline-variant/20 justify-between">
+        <div class="lg:col-span-4 flex flex-col rounded-xl bg-surface-container-low/90 backdrop-blur-md p-space-md lg:p-space-lg shadow-xl border border-outline-variant/20 justify-between">
           <div>
             <div class="flex items-center justify-between mb-space-xs">
               <h2 class="font-headline-sm text-primary font-bold">Progres Proyek Klien</h2>
@@ -208,7 +208,7 @@
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-label-md text-on-surface font-semibold truncate">{{ proj.project }}</span>
                   <span
-                    class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0"
+                    class="px-2 py-0.5 rounded-xl text-[10px] font-bold shrink-0"
                     :class="proj.status === 'Selesai'
                       ? 'bg-secondary/15 text-secondary'
                       : proj.status === 'Review'
@@ -235,7 +235,7 @@
 
           <router-link
             to="/admin/pesanan"
-            class="mt-space-md w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-md font-bold flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all"
+            class="mt-space-md w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-md font-bold flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all"
           >
             <span class="material-symbols-outlined text-[18px]">add_task</span>
             Kelola Pesanan &amp; Proyek

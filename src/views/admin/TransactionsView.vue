@@ -6,7 +6,7 @@
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
           <div class="flex flex-col gap-space-xs">
             <div class="flex items-center gap-space-xs">
-              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest bg-secondary/10 px-2 py-0.5 rounded-full">Financial Audit</span>
+              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest bg-secondary/10 px-2 py-0.5 rounded-xl">Financial Audit</span>
               <span class="text-outline text-xs">•</span>
               <span class="font-label-sm text-label-sm text-outline">asetlab.id Live Ledger</span>
             </div>
@@ -24,7 +24,7 @@
               @click="refreshTransactions"
               :disabled="isLoading"
               type="button"
-              class="flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-variant text-on-surface px-4 py-2.5 rounded-lg font-label-md text-xs border border-outline-variant/30 shadow-sm transition-all duration-200 disabled:opacity-60"
+              class="flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-variant text-on-surface px-4 py-2.5 rounded-xl font-label-md text-xs border border-outline-variant/30 shadow-sm transition-all duration-200 disabled:opacity-60"
             >
               <span class="material-symbols-outlined text-[18px] text-secondary" :class="{ 'animate-spin': isLoading }">sync</span>
               <span>{{ isLoading ? 'Memuat...' : 'Sinkronkan Mutasi' }}</span>
@@ -33,7 +33,7 @@
             <button
               @click="openClearDummyModal"
               type="button"
-              class="flex items-center gap-space-xs bg-error-container/20 hover:bg-error-container/35 text-error border border-error/40 px-4 py-2.5 rounded-lg font-label-md text-xs font-semibold shadow-sm transition-all"
+              class="flex items-center gap-space-xs bg-error-container/20 hover:bg-error-container/35 text-error border border-error/40 px-4 py-2.5 rounded-xl font-label-md text-xs font-semibold shadow-sm transition-all"
               title="Bersihkan 5 data transaksi dummy awal"
             >
               <span class="material-symbols-outlined text-[18px]">delete_sweep</span>
@@ -43,7 +43,7 @@
             <button
               @click="exportCsv"
               type="button"
-              class="flex items-center gap-space-xs bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest px-4 py-2.5 rounded-lg font-label-md text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 active:scale-[0.99] transition-all"
+              class="flex items-center gap-space-xs bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest px-4 py-2.5 rounded-xl font-label-md text-xs font-bold shadow-[0_4px_16px_rgba(0,242,254,0.3)] hover:brightness-110 active:scale-[0.99] transition-all"
             >
               <span class="material-symbols-outlined text-[18px]">download</span>
               <span>Unduh CSV</span>
@@ -57,10 +57,10 @@
           <div class="relative overflow-hidden bg-surface-container-low rounded-xl p-space-md shadow-md border border-outline-variant/20 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-space-xs">
               <div class="flex items-center gap-2">
-                <span class="w-5 h-5 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">1</span>
+                <span class="w-5 h-5 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">1</span>
                 <span class="font-label-md text-label-md text-on-surface-variant">Pemasukan Kotor</span>
               </div>
-              <span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-full font-semibold">Lunas</span>
+              <span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-xl font-semibold">Lunas</span>
             </div>
             <div class="mt-2 flex flex-col">
               <span class="font-headline-md text-headline-md text-primary tracking-tight font-extrabold font-tabular">
@@ -76,10 +76,10 @@
           <div class="relative overflow-hidden bg-surface-container-low rounded-xl p-space-md shadow-md border border-outline-variant/20 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-space-xs">
               <div class="flex items-center gap-2">
-                <span class="w-5 h-5 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">2</span>
+                <span class="w-5 h-5 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">2</span>
                 <span class="font-label-md text-label-md text-on-surface-variant">Pendapatan Bersih</span>
               </div>
-              <span class="font-label-sm text-label-sm text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-full font-semibold">
+              <span class="font-label-sm text-label-sm text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-xl font-semibold">
                 Net {{ netMarginPercent }}%
               </span>
             </div>
@@ -97,10 +97,10 @@
           <div class="relative overflow-hidden bg-surface-container-low rounded-xl p-space-md shadow-md border border-outline-variant/20 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-space-xs">
               <div class="flex items-center gap-2">
-                <span class="w-5 h-5 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-outline font-bold">3</span>
+                <span class="w-5 h-5 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-outline font-bold">3</span>
                 <span class="font-label-md text-label-md text-on-surface-variant">Menunggu / Piutang</span>
               </div>
-              <span class="font-label-sm text-label-sm text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full font-semibold">
+              <span class="font-label-sm text-label-sm text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-xl font-semibold">
                 {{ summary.pending_count }} pending
               </span>
             </div>
@@ -118,10 +118,10 @@
           <div class="relative overflow-hidden bg-surface-container-low rounded-xl p-space-md shadow-md border border-outline-variant/20 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-space-xs">
               <div class="flex items-center gap-2">
-                <span class="w-5 h-5 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">4</span>
+                <span class="w-5 h-5 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-secondary font-bold">4</span>
                 <span class="font-label-md text-label-md text-on-surface-variant">Rasio Berhasil</span>
               </div>
-              <span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-full font-semibold">Live</span>
+              <span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-xl font-semibold">Live</span>
             </div>
             <div class="mt-2 flex flex-col">
               <span class="font-headline-md text-headline-md text-on-surface tracking-tight font-extrabold font-tabular">
@@ -174,11 +174,11 @@
                 Daftarkan URL webhook berikut pada dashboard Midtrans atau Tripay agar verifikasi pembayaran dan pengiriman lisensi berjalan otomatis:
               </p>
               <div class="space-y-2 pt-1">
-                <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/25">
+                <div class="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/25">
                   <span class="text-[10px] text-outline uppercase block">Midtrans Notification URL</span>
                   <code class="text-[11px] text-primary-container break-all">/api/webhook_payment.php?gateway=midtrans</code>
                 </div>
-                <div class="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/25">
+                <div class="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/25">
                   <span class="text-[10px] text-outline uppercase block">Tripay Callback URL</span>
                   <code class="text-[11px] text-secondary break-all">/api/webhook_payment.php?gateway=tripay</code>
                 </div>
@@ -197,7 +197,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="font-headline-sm text-on-surface font-bold">Riwayat Transaksi &amp; Mutasi</h2>
-                <span class="bg-surface-container-highest text-primary-fixed text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Live DB</span>
+                <span class="bg-surface-container-highest text-primary-fixed text-label-sm px-2.5 py-0.5 rounded-xl font-semibold">Live DB</span>
               </div>
               <span class="font-body-sm text-outline">
                 Menampilkan {{ filteredTransactions.length }} dari {{ ledgerList.length }} transaksi
@@ -207,7 +207,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <select
                 v-model="statusFilter"
-                class="bg-surface-container text-on-surface text-xs font-semibold px-3 py-2 rounded-lg border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="bg-surface-container text-on-surface text-xs font-semibold px-3 py-2 rounded-xl border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               >
                 <option value="Semua">Status: Semua</option>
                 <option value="Berhasil">Berhasil / Lunas</option>
@@ -221,7 +221,7 @@
                   v-model="searchQuery"
                   type="text"
                   placeholder="Cari invoice, klien, produk..."
-                  class="bg-surface-container pl-8 pr-4 py-2 rounded-lg text-xs text-on-surface placeholder:text-outline/70 border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all w-52 sm:w-64"
+                  class="bg-surface-container pl-8 pr-4 py-2 rounded-xl text-xs text-on-surface placeholder:text-outline/70 border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all w-52 sm:w-64"
                 />
               </div>
             </div>
@@ -265,7 +265,7 @@
                     </div>
                   </td>
                   <td class="py-3.5 px-space-md whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded-md text-[11px] text-on-surface border border-outline-variant/20">
+                    <span class="inline-flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded-xl text-[11px] text-on-surface border border-outline-variant/20">
                       {{ trx.method }}
                     </span>
                   </td>
@@ -280,7 +280,7 @@
                   </td>
                   <td class="py-3.5 px-space-md text-center whitespace-nowrap">
                     <span
-                      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold"
+                      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold"
                       :class="trx.status === 'Berhasil'
                         ? 'bg-secondary/15 text-secondary border border-secondary/25'
                         : trx.status === 'Menunggu'
@@ -301,7 +301,7 @@
                         @click="confirmManualPayment(trx)"
                         :disabled="confirmingId === trx.id"
                         type="button"
-                        class="px-2.5 py-1 rounded-md bg-secondary/15 hover:bg-secondary/30 text-secondary text-[11px] font-bold border border-secondary/35 transition-colors disabled:opacity-50"
+                        class="px-2.5 py-1 rounded-xl bg-secondary/15 hover:bg-secondary/30 text-secondary text-[11px] font-bold border border-secondary/35 transition-colors disabled:opacity-50"
                         title="Konfirmasi Pembayaran Lunas & Terbitkan Lisensi"
                       >
                         {{ confirmingId === trx.id ? '...' : 'Set Lunas' }}
@@ -309,7 +309,7 @@
                       <button
                         @click="selectedWebhookTrx = trx"
                         type="button"
-                        class="p-1.5 rounded-md hover:bg-surface-container-highest text-outline hover:text-primary transition-colors"
+                        class="p-1.5 rounded-xl hover:bg-surface-container-highest text-outline hover:text-primary transition-colors"
                         title="Lihat Detail & Log Webhook"
                       >
                         <span class="material-symbols-outlined text-[18px]">data_object</span>
@@ -317,7 +317,7 @@
                       <button
                         @click="confirmDeleteTrx(trx)"
                         type="button"
-                        class="p-1.5 rounded-md hover:bg-error-container/30 text-outline hover:text-error transition-colors"
+                        class="p-1.5 rounded-xl hover:bg-error-container/30 text-outline hover:text-error transition-colors"
                         title="Hapus Transaksi Ini"
                       >
                         <span class="material-symbols-outlined text-[18px]">delete</span>
@@ -340,8 +340,8 @@
 
     <!-- Modal Detail / Webhook Payload -->
     <div v-if="selectedWebhookTrx" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-xl rounded-2xl bg-surface-container-high border border-outline-variant/30 p-6 shadow-2xl space-y-4">
-        <button @click="selectedWebhookTrx = null" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-lg hover:bg-surface-container transition-colors">
+      <div class="relative w-full max-w-xl rounded-xl bg-surface-container-high border border-outline-variant/30 p-6 shadow-2xl space-y-4">
+        <button @click="selectedWebhookTrx = null" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-xl hover:bg-surface-container transition-colors">
           <span class="material-symbols-outlined">close</span>
         </button>
         <div>
@@ -354,7 +354,7 @@
 
     <!-- Modal Konfirmasi Hapus Transaksi Tunggal -->
     <div v-if="deletingTrx" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-md rounded-2xl bg-surface-container-high border border-outline-variant/30 p-6 md:p-8 shadow-2xl text-center">
+      <div class="relative w-full max-w-md rounded-xl bg-surface-container-high border border-outline-variant/30 p-6 md:p-8 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-xl bg-error-container/40 text-error flex items-center justify-center mx-auto mb-4">
           <span class="material-symbols-outlined text-[28px]">delete_forever</span>
         </div>
@@ -363,10 +363,10 @@
           Apakah Anda yakin ingin menghapus data transaksi <strong class="text-primary font-mono">{{ deletingTrx.ref_invoice || deletingTrx.refInvoice || deletingTrx.id }}</strong> senilai <strong class="text-on-surface">{{ formatRupiah(deletingTrx.amount) }}</strong>?
         </p>
         <div class="flex justify-center gap-3">
-          <button @click="deletingTrx = null" :disabled="isDeleting" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
+          <button @click="deletingTrx = null" :disabled="isDeleting" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
             Batal
           </button>
-          <button @click="executeDeleteTrx" :disabled="isDeleting" class="px-5 py-2.5 rounded-lg bg-error text-white font-bold text-sm hover:brightness-110 shadow-md transition-all flex items-center gap-1.5">
+          <button @click="executeDeleteTrx" :disabled="isDeleting" class="px-5 py-2.5 rounded-xl bg-error text-white font-bold text-sm hover:brightness-110 shadow-md transition-all flex items-center gap-1.5">
             <span v-if="isDeleting" class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>
             <span>{{ isDeleting ? 'Menghapus...' : 'Ya, Hapus Transaksi' }}</span>
           </button>
@@ -376,7 +376,7 @@
 
     <!-- Modal Konfirmasi Bersihkan Semua Data Dummy -->
     <div v-if="showClearDummyModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-md rounded-2xl bg-surface-container-high border border-error/40 p-6 md:p-8 shadow-2xl text-center">
+      <div class="relative w-full max-w-md rounded-xl bg-surface-container-high border border-error/40 p-6 md:p-8 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-xl bg-error-container/40 text-error flex items-center justify-center mx-auto mb-4">
           <span class="material-symbols-outlined text-[28px]">delete_sweep</span>
         </div>
@@ -385,10 +385,10 @@
           Tindakan ini akan menghapus 5 data transaksi dummy awal (<strong class="text-on-surface font-mono">TRX-94821 s/d TRX-94817</strong>) dari buku kas dan database sehingga ledger Anda bersih untuk transaksi riil.
         </p>
         <div class="flex justify-center gap-3">
-          <button @click="showClearDummyModal = false" :disabled="isDeleting" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
+          <button @click="showClearDummyModal = false" :disabled="isDeleting" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
             Batal
           </button>
-          <button @click="executeClearDummy" :disabled="isDeleting" class="px-5 py-2.5 rounded-lg bg-error text-white font-bold text-sm hover:brightness-110 shadow-md transition-all flex items-center gap-1.5">
+          <button @click="executeClearDummy" :disabled="isDeleting" class="px-5 py-2.5 rounded-xl bg-error text-white font-bold text-sm hover:brightness-110 shadow-md transition-all flex items-center gap-1.5">
             <span v-if="isDeleting" class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>
             <span>{{ isDeleting ? 'Membersihkan...' : 'Ya, Bersihkan Data Dummy' }}</span>
           </button>

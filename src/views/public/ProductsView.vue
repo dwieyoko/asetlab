@@ -52,7 +52,7 @@
               :key="cat"
               @click="selectCategory(cat)"
               type="button"
-              class="px-space-md py-space-xs rounded-full font-label-md text-label-md font-semibold transition-all border"
+              class="px-space-md py-space-xs rounded-xl font-label-md text-label-md font-semibold transition-all border"
               :class="activeCategory === cat
                 ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold shadow-[0_2px_12px_rgba(0,242,254,0.3)] border-transparent'
                 : 'bg-surface-container-high/90 text-primary hover:text-primary-container hover:bg-surface-bright border-outline-variant/30'"
@@ -65,14 +65,14 @@
 
       <!-- Filter & Sort Controls Ribbon -->
       <section class="w-full px-margin-mobile md:px-margin pb-space-lg">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-container-low/60 backdrop-blur-md rounded-2xl p-space-md shadow-md border border-outline-variant/20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-container-low/60 backdrop-blur-md rounded-xl p-space-md shadow-md border border-outline-variant/20">
           <div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
             <span class="material-symbols-outlined text-primary-container text-[20px]">tune</span>
             <span>Menampilkan <strong class="text-primary font-bold">{{ filteredProducts.length }}</strong> dari {{ liveProducts.length }} Produk Live</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-space-sm w-full sm:w-auto justify-end">
-            <div class="relative inline-flex items-center bg-surface-container rounded-full px-space-md py-space-xs shadow-sm border border-outline-variant/30">
+            <div class="relative inline-flex items-center bg-surface-container rounded-xl px-space-md py-space-xs shadow-sm border border-outline-variant/30">
               <span class="font-label-sm text-label-sm text-outline mr-2">URUTKAN:</span>
               <select v-model="sortBy" class="bg-transparent font-label-md text-label-md text-primary focus:outline-none cursor-pointer pr-4 appearance-none">
                 <option class="bg-surface-container-high text-primary" value="populer">Terpopuler</option>
@@ -88,7 +88,7 @@
 
       <!-- Product Catalog Grid -->
       <section class="w-full px-margin-mobile md:px-margin pb-space-xl">
-        <div v-if="!productsLoaded" class="max-w-7xl mx-auto py-16 text-center rounded-3xl bg-surface-container-low/70 border border-outline-variant/20">
+        <div v-if="!productsLoaded" class="max-w-7xl mx-auto py-16 text-center rounded-xl bg-surface-container-low/70 border border-outline-variant/20">
           <span class="material-symbols-outlined text-4xl text-primary-container animate-spin">progress_activity</span>
           <p class="text-sm text-on-surface-variant mt-3">Memuat katalog produk digital...</p>
         </div>
@@ -97,7 +97,7 @@
           <article
             v-for="item in filteredProducts"
             :key="item.id"
-            class="group relative flex flex-col bg-surface-container-low/80 backdrop-blur-xl rounded-2xl p-space-md shadow-xl hover:shadow-[0_12px_32px_rgba(0,242,254,0.18)] transition-all duration-300 border border-outline-variant/20"
+            class="group relative flex flex-col bg-surface-container-low/80 backdrop-blur-xl rounded-xl p-space-md shadow-xl hover:shadow-[0_12px_32px_rgba(0,242,254,0.18)] transition-all duration-300 border border-outline-variant/20"
           >
             <!-- Card Image Cover -->
             <router-link :to="`/produk/${item.slug || item.id}`" class="relative block w-full h-56 rounded-xl overflow-hidden bg-surface-container-highest">
@@ -138,7 +138,7 @@
                 <span class="text-primary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">{{ item.category }}</span>
                 <div class="flex items-center gap-1.5 text-xs">
                   <span
-                    class="px-2 py-0.5 rounded-full font-semibold"
+                    class="px-2 py-0.5 rounded-xl font-semibold"
                     :class="item.has_file ? 'bg-secondary/15 text-secondary' : 'bg-amber-500/15 text-amber-300'"
                   >
                     {{ item.has_file ? 'Siap Unduh' : 'File Disiapkan' }}
@@ -171,7 +171,7 @@
                   </div>
                   <span
                     v-if="getDiscountPercent(item) > 0"
-                    class="text-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary/15 font-bold border border-secondary/30"
+                    class="text-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-xl bg-secondary/15 font-bold border border-secondary/30"
                   >
                     Hemat {{ getDiscountPercent(item) }}%
                   </span>
@@ -180,7 +180,7 @@
                 <div v-if="item.has_file" class="grid grid-cols-2 gap-space-xs pt-1">
                   <button
                     @click="handleAddToCart(item)"
-                    class="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-full bg-surface-container-high text-primary font-label-md text-label-md hover:bg-surface-bright transition-colors text-center border border-outline-variant/30 font-semibold"
+                    class="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-surface-container-high text-primary font-label-md text-label-md hover:bg-surface-bright transition-colors text-center border border-outline-variant/30 font-semibold"
                     type="button"
                   >
                     <span class="material-symbols-outlined text-[16px]">{{ hasInCart(item.id) ? 'check' : 'add_shopping_cart' }}</span>
@@ -188,7 +188,7 @@
                   </button>
                   <button
                     @click="buyNow(item)"
-                    class="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-md text-label-md font-bold shadow-[0_2px_14px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all"
+                    class="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-md text-label-md font-bold shadow-[0_2px_14px_rgba(0,242,254,0.3)] hover:brightness-110 transition-all"
                     type="button"
                   >
                     <span class="material-symbols-outlined text-[16px]">bolt</span>
@@ -199,7 +199,7 @@
                 <div v-else class="pt-1">
                   <router-link
                     :to="`/produk/${item.slug || item.id}`"
-                    class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md border border-outline-variant/30 hover:text-primary transition-colors"
+                    class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-surface-container-high text-on-surface-variant font-label-md text-label-md border border-outline-variant/30 hover:text-primary transition-colors"
                   >
                     <span class="material-symbols-outlined text-[16px]">hourglass_top</span>
                     <span>File Sedang Disiapkan — Lihat Detail</span>
@@ -210,7 +210,7 @@
           </article>
 
           <!-- Empty State -->
-          <div v-if="filteredProducts.length === 0" class="col-span-full py-16 text-center rounded-3xl bg-surface-container-low/60 border border-outline-variant/20 p-8">
+          <div v-if="filteredProducts.length === 0" class="col-span-full py-16 text-center rounded-xl bg-surface-container-low/60 border border-outline-variant/20 p-8">
             <span class="material-symbols-outlined text-[48px] text-outline mb-3">inventory_2</span>
             <h3 class="font-headline-sm text-primary font-bold">
               {{ liveProducts.length === 0 ? 'Belum Ada Produk Digital yang Dirilis' : 'Tidak ada produk yang cocok' }}
@@ -222,7 +222,7 @@
               v-if="activeCategory !== 'Semua' || searchQuery"
               @click="selectCategory('Semua'); searchQuery = ''"
               type="button"
-              class="mt-4 px-5 py-2 rounded-full bg-surface-container-high text-primary font-label-md text-label-md hover:bg-surface-bright"
+              class="mt-4 px-5 py-2 rounded-xl bg-surface-container-high text-primary font-label-md text-label-md hover:bg-surface-bright"
             >
               Reset Filter
             </button>

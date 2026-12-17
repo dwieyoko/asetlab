@@ -35,7 +35,7 @@
       <!-- Items List -->
       <div class="flex-1 overflow-y-auto p-6 space-y-4">
         <div v-if="items.length === 0" class="h-full flex flex-col items-center justify-center text-center py-12">
-          <div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-outline mb-4">
+          <div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center text-outline mb-4">
             <span class="material-symbols-outlined text-[32px]">shopping_cart</span>
           </div>
           <h4 class="font-headline-sm text-primary font-bold">Keranjang masih kosong</h4>
@@ -45,7 +45,7 @@
           <router-link
             to="/produk"
             @click="closeCartDrawer"
-            class="mt-5 px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-bright text-primary text-xs font-bold border border-outline-variant/30 transition-colors"
+            class="mt-5 px-5 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary text-xs font-bold border border-outline-variant/30 transition-colors"
           >
             Lihat Katalog Produk
           </router-link>
@@ -54,7 +54,7 @@
         <div
           v-for="item in items"
           :key="item.id"
-          class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/25 flex gap-3.5 items-start group"
+          class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/25 flex gap-3.5 items-start group"
         >
           <img
             v-if="item.image"
@@ -117,7 +117,7 @@
         <button
           @click="goToCheckout"
           type="button"
-          class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2"
+          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all flex items-center justify-center gap-2"
         >
           <span>Lanjut ke Checkout</span>
           <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -138,7 +138,7 @@
             :key="inv.invoice_number"
             :to="{ name: 'Invoice', params: { invoice: inv.invoice_number }, query: inv.access_token ? { token: inv.access_token } : {} }"
             @click="closeCartDrawer"
-            class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs border border-outline-variant/20 transition-colors"
+            class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs border border-outline-variant/20 transition-colors"
           >
             <span class="font-mono font-bold text-primary truncate">{{ inv.invoice_number }}</span>
             <span class="text-secondary font-semibold shrink-0 ml-2">{{ formatRupiah(inv.total_amount) }}</span>

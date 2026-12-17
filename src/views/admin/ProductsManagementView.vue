@@ -25,7 +25,7 @@
           <button
             @click="triggerSync"
             :disabled="isSyncing"
-            class="px-4 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md flex items-center gap-2 transition-all duration-200 disabled:opacity-60 border border-outline-variant/30 shadow-sm"
+            class="px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md flex items-center gap-2 transition-all duration-200 disabled:opacity-60 border border-outline-variant/30 shadow-sm"
             type="button"
           >
             <span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim" :class="{ 'animate-spin': isSyncing }">cloud_sync</span>
@@ -34,7 +34,7 @@
 
           <button
             @click="openAddModal"
-            class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary text-surface-container-lowest font-headline-sm text-label-lg font-bold shadow-md shadow-primary-container/20 hover:shadow-primary-container/30 hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-secondary-fixed to-secondary text-surface-container-lowest font-headline-sm text-label-lg font-bold shadow-md shadow-primary-container/20 hover:shadow-primary-container/30 hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
             type="button"
           >
             <span class="material-symbols-outlined font-bold text-[20px]">add_circle</span>
@@ -45,13 +45,13 @@
 
       <!-- Quick Metric Glass Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">
-        <div class="p-space-md rounded-2xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
+        <div class="p-space-md rounded-xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
           <div class="flex items-start justify-between mb-space-sm">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">1</span>
+              <span class="w-6 h-6 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">1</span>
               <span class="font-label-md text-label-md text-outline">Total Koleksi</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm flex items-center gap-1 font-semibold">
+            <span class="px-2 py-0.5 rounded-xl bg-secondary/10 text-secondary font-label-sm text-label-sm flex items-center gap-1 font-semibold">
               <span class="material-symbols-outlined text-[14px]">inventory</span> Live
             </span>
           </div>
@@ -70,13 +70,13 @@
           </div>
         </div>
 
-        <div class="p-space-md rounded-2xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
+        <div class="p-space-md rounded-xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
           <div class="flex items-start justify-between mb-space-sm">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">2</span>
+              <span class="w-6 h-6 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">2</span>
               <span class="font-label-md text-label-md text-outline">File Aset Terunggah</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-primary-container/10 text-primary-container font-label-sm text-label-sm flex items-center gap-1 font-semibold">
+            <span class="px-2 py-0.5 rounded-xl bg-primary-container/10 text-primary-container font-label-sm text-label-sm flex items-center gap-1 font-semibold">
               <span class="material-symbols-outlined text-[14px]">lock</span> Privat
             </span>
           </div>
@@ -95,13 +95,13 @@
           </div>
         </div>
 
-        <div class="p-space-md rounded-2xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
+        <div class="p-space-md rounded-xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
           <div class="flex items-start justify-between mb-space-sm">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">3</span>
+              <span class="w-6 h-6 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">3</span>
               <span class="font-label-md text-label-md text-outline">Total Unduhan &amp; Terjual</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm flex items-center gap-1 font-semibold">
+            <span class="px-2 py-0.5 rounded-xl bg-secondary/10 text-secondary font-label-sm text-label-sm flex items-center gap-1 font-semibold">
               <span class="material-symbols-outlined text-[14px]">arrow_outward</span> Real-time
             </span>
           </div>
@@ -118,13 +118,13 @@
           </div>
         </div>
 
-        <div class="p-space-md rounded-2xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
+        <div class="p-space-md rounded-xl bg-surface-container-low/90 backdrop-blur-xl relative overflow-hidden group hover:bg-surface-container-high/90 transition-all duration-300">
           <div class="flex items-start justify-between mb-space-sm">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-md bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">4</span>
+              <span class="w-6 h-6 rounded-xl bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">4</span>
               <span class="font-label-md text-label-md text-outline">Estimasi Valuasi GMV</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm flex items-center gap-1 font-semibold">
+            <span class="px-2 py-0.5 rounded-xl bg-secondary/10 text-secondary font-label-sm text-label-sm flex items-center gap-1 font-semibold">
               <span class="material-symbols-outlined text-[14px]">trending_up</span> Akumulasi
             </span>
           </div>
@@ -149,7 +149,7 @@
             v-for="cat in categories"
             :key="cat"
             @click="activeCategory = cat"
-            class="px-3.5 py-1.5 rounded-lg font-label-md text-xs transition-all shrink-0"
+            class="px-3.5 py-1.5 rounded-xl font-label-md text-xs transition-all shrink-0"
             :class="activeCategory === cat ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold shadow-sm' : 'bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'"
           >
             {{ cat }}
@@ -162,7 +162,7 @@
             v-model="searchQuery"
             type="text"
             placeholder="Cari judul produk atau SKU..."
-            class="w-full bg-surface-container pl-9 pr-4 py-2 rounded-lg text-xs text-on-surface placeholder:text-outline border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+            class="w-full bg-surface-container pl-9 pr-4 py-2 rounded-xl text-xs text-on-surface placeholder:text-outline border border-outline-variant/30 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
           />
           <button
             v-if="searchQuery"
@@ -175,7 +175,7 @@
       </div>
 
       <!-- Dynamic Inventory Table -->
-      <div class="rounded-2xl bg-surface-container-low overflow-hidden shadow-xl border border-outline-variant/20">
+      <div class="rounded-xl bg-surface-container-low overflow-hidden shadow-xl border border-outline-variant/20">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -235,7 +235,7 @@
                     v-else
                     @click="openEditModal(item)"
                     type="button"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold hover:bg-amber-500/20 transition-colors"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold hover:bg-amber-500/20 transition-colors"
                   >
                     <span class="material-symbols-outlined text-[14px]">upload_file</span>
                     Belum Upload File
@@ -244,7 +244,7 @@
 
                 <!-- Column 3: Category -->
                 <td class="py-4 px-space-md whitespace-nowrap">
-                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary-container/10 border border-primary-container/30 text-primary-container">
+                  <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-primary-container/10 border border-primary-container/30 text-primary-container">
                     {{ item.category }}
                   </span>
                 </td>
@@ -276,7 +276,7 @@
                 <td class="py-4 px-space-md whitespace-nowrap">
                   <button
                     @click="toggleStatus(item)"
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm transition-all cursor-pointer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-label-sm text-label-sm transition-all cursor-pointer"
                     :class="item.status === 'Live' ? 'bg-secondary/15 text-secondary border border-secondary/30 hover:bg-secondary/25' : 'bg-surface-container-highest text-outline border border-outline-variant/30 hover:text-on-surface'"
                     :title="'Klik untuk mengubah menjadi ' + (item.status === 'Live' ? 'Draft' : 'Live')"
                   >
@@ -291,21 +291,21 @@
                     <router-link
                       :to="`/produk/${item.slug || item.id}`"
                       target="_blank"
-                      class="p-2 rounded-lg bg-surface-container hover:bg-secondary/20 text-on-surface-variant hover:text-secondary transition-colors"
+                      class="p-2 rounded-xl bg-surface-container hover:bg-secondary/20 text-on-surface-variant hover:text-secondary transition-colors"
                       title="Lihat Halaman Produk"
                     >
                       <span class="material-symbols-outlined text-[18px]">open_in_new</span>
                     </router-link>
                     <button
                       @click="openEditModal(item)"
-                      class="p-2 rounded-lg bg-surface-container hover:bg-primary-container/20 text-on-surface-variant hover:text-primary transition-colors"
+                      class="p-2 rounded-xl bg-surface-container hover:bg-primary-container/20 text-on-surface-variant hover:text-primary transition-colors"
                       title="Edit Produk & Upload File"
                     >
                       <span class="material-symbols-outlined text-[18px]">edit</span>
                     </button>
                     <button
                       @click="confirmDelete(item)"
-                      class="p-2 rounded-lg bg-surface-container hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-colors"
+                      class="p-2 rounded-xl bg-surface-container hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-colors"
                       title="Hapus Produk"
                     >
                       <span class="material-symbols-outlined text-[18px]">delete</span>
@@ -339,13 +339,13 @@
 
     <!-- ================= MODAL FORM: TAMBAH / EDIT PRODUK DIGITAL ================= -->
     <div v-if="showFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface-container-high border border-outline-variant/30 p-6 md:p-8 shadow-2xl">
-        <button @click="closeFormModal" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-lg hover:bg-surface-container transition-colors">
+      <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-surface-container-high border border-outline-variant/30 p-6 md:p-8 shadow-2xl">
+        <button @click="closeFormModal" class="absolute top-5 right-5 text-outline hover:text-on-surface p-1 rounded-xl hover:bg-surface-container transition-colors">
           <span class="material-symbols-outlined">close</span>
         </button>
 
         <div class="flex items-center gap-3 mb-6">
-          <div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary-container">
+          <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
             <span class="material-symbols-outlined text-[22px]">{{ isEditMode ? 'edit_note' : 'add_box' }}</span>
           </div>
           <div>
@@ -359,7 +359,7 @@
         </div>
 
         <!-- Inline Error -->
-        <div v-if="formError" class="mb-4 p-3 rounded-lg bg-error-container/30 border border-error/40 text-error text-xs flex items-center gap-2">
+        <div v-if="formError" class="mb-4 p-3 rounded-xl bg-error-container/30 border border-error/40 text-error text-xs flex items-center gap-2">
           <span class="material-symbols-outlined text-[18px]">error</span>
           <span>{{ formError }}</span>
         </div>
@@ -374,7 +374,7 @@
                 required
                 type="text"
                 placeholder="e.g. Modern AI SaaS Dashboard UI Kit"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
             <div>
@@ -383,7 +383,7 @@
                 v-model="formState.sku"
                 type="text"
                 placeholder="DS-CYBER-2026"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 font-mono transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 font-mono transition-all"
               />
             </div>
           </div>
@@ -394,7 +394,7 @@
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Kategori *</label>
               <select
                 v-model="formState.category"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               >
                 <option value="UI Kit">UI Kit</option>
                 <option value="Source Code">Source Code</option>
@@ -409,7 +409,7 @@
                 required
                 type="text"
                 placeholder="v1.0.0"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
             <div>
@@ -418,7 +418,7 @@
                 v-model="formState.license_type"
                 type="text"
                 placeholder="Commercial Single Project"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
           </div>
@@ -434,7 +434,7 @@
                 min="0"
                 step="1000"
                 placeholder="299000"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
             <div>
@@ -445,14 +445,14 @@
                 min="0"
                 step="1000"
                 placeholder="450000"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">Status Publikasi</label>
               <select
                 v-model="formState.status"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               >
                 <option value="Live">Live (Tampil di Toko)</option>
                 <option value="Draft">Draft (Arsip Internal)</option>
@@ -472,12 +472,12 @@
                 <span class="text-[10px] text-outline">JPG/PNG/WEBP • Max 5MB</span>
               </div>
 
-              <div v-if="formState.image" class="relative w-full h-28 rounded-lg overflow-hidden bg-surface-container border border-outline-variant/20">
+              <div v-if="formState.image" class="relative w-full h-28 rounded-xl overflow-hidden bg-surface-container border border-outline-variant/20">
                 <img :src="formState.image" alt="Preview Cover" class="w-full h-full object-cover" />
               </div>
 
               <div class="flex items-center gap-2">
-                <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-highest border border-outline-variant/40 text-xs font-semibold text-primary transition-colors">
+                <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-highest border border-outline-variant/40 text-xs font-semibold text-primary transition-colors">
                   <span class="material-symbols-outlined text-[16px]">upload</span>
                   <span>{{ uploadingImage ? 'Mengunggah...' : 'Upload Gambar' }}</span>
                   <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" :disabled="uploadingImage" @change="handleImageUpload" />
@@ -487,7 +487,7 @@
                 v-model="formState.image"
                 type="text"
                 placeholder="Atau tempel URL gambar /uploads/products/..."
-                class="w-full bg-surface-container px-3 py-2 rounded-lg border border-outline-variant/30 text-xs text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container px-3 py-2 rounded-xl border border-outline-variant/30 text-xs text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
 
@@ -503,7 +503,7 @@
 
               <div
                 v-if="formState.file_path"
-                class="p-3 rounded-lg bg-secondary/10 border border-secondary/30 flex items-start gap-2.5"
+                class="p-3 rounded-xl bg-secondary/10 border border-secondary/30 flex items-start gap-2.5"
               >
                 <span class="material-symbols-outlined text-secondary text-[20px] shrink-0">verified_user</span>
                 <div class="min-w-0 flex-1">
@@ -514,12 +514,12 @@
                   </p>
                 </div>
               </div>
-              <div v-else class="p-3 rounded-lg bg-surface-container border border-dashed border-outline-variant/40 text-center">
+              <div v-else class="p-3 rounded-xl bg-surface-container border border-dashed border-outline-variant/40 text-center">
                 <p class="text-xs text-outline">Belum ada file aset yang diunggah.</p>
                 <p class="text-[10px] text-outline mt-0.5">Pembeli akan menerima file ini setelah transaksi lunas.</p>
               </div>
 
-              <label class="w-full cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-secondary/15 hover:bg-secondary/25 border border-secondary/40 text-xs font-bold text-secondary transition-colors">
+              <label class="w-full cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-secondary/15 hover:bg-secondary/25 border border-secondary/40 text-xs font-bold text-secondary transition-colors">
                 <span class="material-symbols-outlined text-[17px]">{{ uploadingFile ? 'progress_activity' : 'cloud_upload' }}</span>
                 <span>{{ uploadingFile ? 'Mengunggah ke Storage Privat...' : (formState.file_path ? 'Ganti File Produk Digital' : 'Pilih & Upload File Produk') }}</span>
                 <input
@@ -541,7 +541,7 @@
                 v-model="formState.preview_url"
                 type="url"
                 placeholder="https://demo.asetlab.web.id/fintech-ui"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
             <div>
@@ -550,7 +550,7 @@
                 v-model="tagsInput"
                 type="text"
                 placeholder="Figma, Tailwind, SaaS, Dark Mode"
-                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+                class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
               />
             </div>
           </div>
@@ -562,7 +562,7 @@
               v-model="formState.description"
               rows="3"
               placeholder="Jelaskan fitur utama, kompatibilitas software (Figma/Next.js/Tailwind), dan manfaat untuk pembeli..."
-              class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
             ></textarea>
           </div>
 
@@ -573,18 +573,18 @@
               v-model="highlightsInput"
               rows="3"
               placeholder="240+ Komponen Figma Auto-Layout&#10;Design Token JSON Siap Tailwind CSS&#10;Free Update Versi Minor Selamanya"
-              class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
             ></textarea>
           </div>
 
           <div class="pt-4 flex justify-end gap-2.5 border-t border-outline-variant/30">
-            <button @click="closeFormModal" type="button" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
+            <button @click="closeFormModal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
               Batal
             </button>
             <button
               type="submit"
               :disabled="isSaving || uploadingImage || uploadingFile"
-              class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all disabled:opacity-60"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all disabled:opacity-60"
             >
               {{ isSaving ? 'Menyimpan...' : (isEditMode ? 'Simpan Perubahan' : 'Simpan & Rilis Produk') }}
             </button>
@@ -595,7 +595,7 @@
 
     <!-- ================= MODAL KONFIRMASI HAPUS ================= -->
     <div v-if="deletingProduct" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="relative w-full max-w-md rounded-2xl bg-surface-container-high border border-outline-variant/30 p-6 md:p-8 shadow-2xl text-center">
+      <div class="relative w-full max-w-md rounded-xl bg-surface-container-high border border-outline-variant/30 p-6 md:p-8 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-xl bg-error-container/40 text-error flex items-center justify-center mx-auto mb-4">
           <span class="material-symbols-outlined text-[28px]">warning</span>
         </div>
@@ -604,10 +604,10 @@
           Apakah Anda yakin ingin menghapus produk <strong class="text-on-surface">"{{ deletingProduct.title }}"</strong>? Jika produk pernah dibeli, sebaiknya ubah status ke Draft.
         </p>
         <div class="flex justify-center gap-3">
-          <button @click="deletingProduct = null" class="px-4 py-2.5 rounded-lg text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
+          <button @click="deletingProduct = null" class="px-4 py-2.5 rounded-xl text-sm font-medium text-outline hover:text-on-surface hover:bg-surface-container transition-all">
             Batal
           </button>
-          <button @click="executeDelete" class="px-5 py-2.5 rounded-lg bg-error text-white font-bold text-sm hover:brightness-110 shadow-md transition-all">
+          <button @click="executeDelete" class="px-5 py-2.5 rounded-xl bg-error text-white font-bold text-sm hover:brightness-110 shadow-md transition-all">
             Ya, Hapus Produk
           </button>
         </div>
@@ -617,7 +617,7 @@
     <!-- Toast Notification -->
     <div
       v-if="toast.message"
-      class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-surface-container-highest text-sm font-semibold shadow-2xl flex items-center gap-2 border"
+      class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-surface-container-highest text-sm font-semibold shadow-2xl flex items-center gap-2 border"
       :class="toast.type === 'error' ? 'border-error/40 text-error' : 'border-secondary/40 text-secondary'"
     >
       <span class="material-symbols-outlined text-[20px]">{{ toast.type === 'error' ? 'error' : 'check_circle' }}</span>

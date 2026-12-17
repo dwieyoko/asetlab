@@ -21,13 +21,13 @@
       </div>
 
       <!-- Not Found -->
-      <div v-else-if="!product" class="py-20 text-center rounded-3xl bg-surface-container-low border border-outline-variant/25 p-10">
+      <div v-else-if="!product" class="py-20 text-center rounded-xl bg-surface-container-low border border-outline-variant/25 p-10">
         <span class="material-symbols-outlined text-5xl text-outline mb-3">inventory_2</span>
         <h2 class="font-headline-md text-primary font-bold">Produk Tidak Ditemukan</h2>
         <p class="text-sm text-on-surface-variant mt-1">Produk mungkin sudah diarsipkan atau URL tidak valid.</p>
         <router-link
           to="/produk"
-          class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm"
+          class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm"
         >
           <span class="material-symbols-outlined text-[18px]">arrow_back</span>
           Kembali ke Katalog
@@ -39,7 +39,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Preview Visual & Highlights -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="relative rounded-3xl overflow-hidden bg-surface-container-low border border-outline-variant/30 shadow-2xl">
+            <div class="relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 shadow-2xl">
               <img
                 v-if="product.image"
                 :src="product.image"
@@ -70,7 +70,7 @@
             </div>
 
             <!-- Description & Highlights Card -->
-            <div class="rounded-3xl bg-surface-container-low/90 border border-outline-variant/25 p-6 sm:p-8 space-y-6">
+            <div class="rounded-xl bg-surface-container-low/90 border border-outline-variant/25 p-6 sm:p-8 space-y-6">
               <div>
                 <h2 class="font-headline-sm text-primary font-bold mb-2">Deskripsi Produk</h2>
                 <p class="font-body-md text-on-surface leading-relaxed whitespace-pre-line">
@@ -97,7 +97,7 @@
                 <span
                   v-for="tag in product.tags"
                   :key="tag"
-                  class="px-3 py-1 rounded-full bg-surface-container-high text-primary text-xs font-medium border border-outline-variant/25"
+                  class="px-3 py-1 rounded-xl bg-surface-container-high text-primary text-xs font-medium border border-outline-variant/25"
                 >
                   #{{ tag }}
                 </span>
@@ -107,7 +107,7 @@
 
           <!-- Right: Purchase & License Card (Sticky) -->
           <div class="lg:col-span-5 lg:sticky lg:top-24">
-            <div class="rounded-3xl bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/35 p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="rounded-xl bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/35 p-6 sm:p-8 shadow-2xl space-y-6">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-xs text-outline">SKU: {{ product.sku }}</span>
@@ -122,12 +122,12 @@
               </div>
 
               <!-- Price Box -->
-              <div class="p-5 rounded-2xl bg-surface-container-lowest/90 border border-outline-variant/25 space-y-2">
+              <div class="p-5 rounded-xl bg-surface-container-lowest/90 border border-outline-variant/25 space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-xs text-on-surface-variant font-medium">Harga Lisensi</span>
                   <span
                     v-if="discountPercent > 0"
-                    class="px-2.5 py-0.5 rounded-full bg-secondary/15 border border-secondary/35 text-secondary text-xs font-bold"
+                    class="px-2.5 py-0.5 rounded-xl bg-secondary/15 border border-secondary/35 text-secondary text-xs font-bold"
                   >
                     Hemat {{ discountPercent }}%
                   </span>
@@ -166,7 +166,7 @@
                 <button
                   @click="buyNow"
                   type="button"
-                  class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                  class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-label-lg font-bold shadow-[0_4px_24px_rgba(0,242,254,0.35)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                 >
                   <span class="material-symbols-outlined text-[20px]">bolt</span>
                   <span>Beli Sekarang (Guest / Member)</span>
@@ -175,7 +175,7 @@
                 <button
                   @click="handleAddToCart"
                   type="button"
-                  class="w-full py-3 px-6 rounded-full bg-surface-container-high hover:bg-surface-bright text-primary font-label-md font-bold border border-outline-variant/35 transition-all flex items-center justify-center gap-2"
+                  class="w-full py-3 px-6 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary font-label-md font-bold border border-outline-variant/35 transition-all flex items-center justify-center gap-2"
                 >
                   <span class="material-symbols-outlined text-[19px]">
                     {{ alreadyInCart ? 'shopping_bag' : 'add_shopping_cart' }}
@@ -183,7 +183,7 @@
                   <span>{{ alreadyInCart ? 'Sudah di Keranjang — Lihat Keranjang' : 'Tambah ke Keranjang' }}</span>
                 </button>
               </div>
-              <div v-else class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs space-y-1">
+              <div v-else class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs space-y-1">
                 <div class="flex items-center gap-2 font-bold">
                   <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
                   <span>Produk Belum Tersedia untuk Checkout</span>
@@ -223,7 +223,7 @@
               v-for="rel in relatedProducts"
               :key="rel.id"
               :to="`/produk/${rel.slug || rel.id}`"
-              class="group rounded-2xl bg-surface-container-low border border-outline-variant/25 overflow-hidden hover:border-primary-container/40 transition-all flex flex-col"
+              class="group rounded-xl bg-surface-container-low border border-outline-variant/25 overflow-hidden hover:border-primary-container/40 transition-all flex flex-col"
             >
               <img :src="rel.image" :alt="rel.title" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300" />
               <div class="p-4 flex-1 flex flex-col justify-between gap-2">

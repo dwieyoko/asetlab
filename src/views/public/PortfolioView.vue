@@ -30,7 +30,7 @@
           :key="tab.value"
           @click="activeFilter = tab.value"
           type="button"
-          class="px-space-lg py-space-xs rounded-full font-label-md text-label-md transition-all duration-300 whitespace-nowrap"
+          class="px-space-lg py-space-xs rounded-xl font-label-md text-label-md transition-all duration-300 whitespace-nowrap"
           :class="activeFilter === tab.value
             ? 'bg-gradient-to-r from-primary-container to-secondary text-on-primary shadow-[0_4px_18px_rgba(0,242,254,0.35)] font-bold'
             : 'bg-surface-container-high/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest'"
@@ -43,12 +43,12 @@
         <article
           v-for="project in filteredProjects"
           :key="project.id"
-          class="group rounded-3xl bg-surface-container-low/90 border border-outline-variant/25 p-space-lg md:p-space-xl shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          class="group rounded-xl bg-surface-container-low/90 border border-outline-variant/25 p-space-lg md:p-space-xl shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-primary-container/15 text-primary-container text-xs font-bold">{{ project.categoryLabel }}</span>
-              <span v-if="project.year" class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs">{{ project.year }}</span>
+              <span class="px-3 py-1 rounded-xl bg-primary-container/15 text-primary-container text-xs font-bold">{{ project.categoryLabel }}</span>
+              <span v-if="project.year" class="px-3 py-1 rounded-xl bg-surface-container-high text-on-surface-variant text-xs">{{ project.year }}</span>
             </div>
             <h2 class="font-headline-lg text-primary font-bold">{{ project.title }}</h2>
             <p class="font-body-md text-on-surface-variant leading-relaxed">{{ project.summary }}</p>
@@ -57,13 +57,13 @@
               <span
                 v-for="tech in project.techStack"
                 :key="tech"
-                class="px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-medium"
+                class="px-3 py-1 rounded-xl bg-surface-container-highest text-primary text-xs font-medium"
               >
                 {{ tech }}
               </span>
             </div>
 
-            <div v-if="project.testimonial?.quote" class="p-4 rounded-2xl bg-surface-container-lowest/80 border border-outline-variant/20">
+            <div v-if="project.testimonial?.quote" class="p-4 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/20">
               <p class="text-sm text-on-surface italic">“{{ project.testimonial.quote }}”</p>
               <p class="text-xs text-secondary font-semibold mt-1.5">— {{ project.testimonial.author }}</p>
             </div>
@@ -73,7 +73,7 @@
                 :href="project.liveUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-secondary text-on-primary text-sm font-bold"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary text-sm font-bold"
               >
                 <span>Kunjungi Situs Live</span>
                 <span class="material-symbols-outlined text-[18px]">open_in_new</span>
@@ -82,7 +82,7 @@
           </div>
 
           <div class="lg:col-span-5">
-            <div class="rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant/25">
+            <div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/25">
               <img
                 v-if="project.image"
                 :src="project.image"
@@ -98,10 +98,10 @@
     <!-- Empty Curated Portfolio State + Live Products Proof -->
     <section v-else class="w-full px-margin-mobile md:px-margin pb-space-xl">
       <div class="max-w-6xl mx-auto space-y-10">
-        <div class="rounded-3xl bg-surface-container-low/90 border border-outline-variant/30 p-8 md:p-12 space-y-6">
+        <div class="rounded-xl bg-surface-container-low/90 border border-outline-variant/30 p-8 md:p-12 space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-3 max-w-2xl">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary-container text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-primary-container/15 text-primary-container text-xs font-bold">
                 <span class="material-symbols-outlined text-[16px]">verified</span>
                 Kebijakan Transparansi Portofolio
               </span>
@@ -114,7 +114,7 @@
             </div>
             <router-link
               to="/produk"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary-container to-secondary text-on-primary font-bold text-sm shrink-0 shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-on-primary font-bold text-sm shrink-0 shadow-[0_4px_20px_rgba(0,242,254,0.35)] hover:brightness-110 transition-all"
             >
               <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
               <span>Uji Kualitas Lewat Produk Kami</span>
@@ -139,7 +139,7 @@
               v-for="item in liveProducts.slice(0, 3)"
               :key="item.id"
               :to="`/produk/${item.slug || item.id}`"
-              class="group rounded-2xl bg-surface-container-low border border-outline-variant/25 hover:border-primary-container/40 overflow-hidden transition-all flex flex-col"
+              class="group rounded-xl bg-surface-container-low border border-outline-variant/25 hover:border-primary-container/40 overflow-hidden transition-all flex flex-col"
             >
               <div class="h-44 bg-surface-container-highest overflow-hidden">
                 <img v-if="item.image" :src="item.image" :alt="item.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />

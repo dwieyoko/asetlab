@@ -4,15 +4,15 @@
 
     <div class="max-w-6xl mx-auto px-margin-mobile md:px-margin pt-8 space-y-8">
       <!-- Profile Header -->
-      <div class="rounded-3xl bg-surface-container-low border border-outline-variant/30 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="rounded-xl bg-surface-container-low border border-outline-variant/30 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-container/25 to-secondary/25 border border-primary-container/40 flex items-center justify-center text-primary font-headline-sm font-extrabold text-xl">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary-container/25 to-secondary/25 border border-primary-container/40 flex items-center justify-center text-primary font-headline-sm font-extrabold text-xl">
             {{ userInitials }}
           </div>
           <div>
             <div class="flex items-center gap-2">
               <h1 class="font-headline-md text-primary font-extrabold">{{ user?.name || 'Anggota AsetLab' }}</h1>
-              <span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary text-[11px] font-bold uppercase border border-secondary/30">
+              <span class="px-2.5 py-0.5 rounded-xl bg-secondary/15 text-secondary text-[11px] font-bold uppercase border border-secondary/30">
                 {{ user?.role === 'admin' ? 'Admin' : 'Member' }}
               </span>
             </div>
@@ -24,14 +24,14 @@
           <router-link
             v-if="isAdmin"
             to="/admin"
-            class="px-4 py-2 rounded-full bg-secondary/15 text-secondary border border-secondary/35 text-xs font-bold inline-flex items-center gap-1.5"
+            class="px-4 py-2 rounded-xl bg-secondary/15 text-secondary border border-secondary/35 text-xs font-bold inline-flex items-center gap-1.5"
           >
             <span class="material-symbols-outlined text-[16px]">dashboard</span>
             Panel Admin
           </router-link>
           <router-link
             to="/produk"
-            class="px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-bright text-primary border border-outline-variant/30 text-xs font-bold inline-flex items-center gap-1.5"
+            class="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary border border-outline-variant/30 text-xs font-bold inline-flex items-center gap-1.5"
           >
             <span class="material-symbols-outlined text-[16px]">storefront</span>
             Belanja Produk
@@ -44,7 +44,7 @@
         <button
           @click="activeTab = 'library'"
           type="button"
-          class="px-5 py-2.5 rounded-full text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
+          class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           :class="activeTab === 'library'
             ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow-md'
             : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-outline-variant/25'"
@@ -56,7 +56,7 @@
         <button
           @click="activeTab = 'orders'"
           type="button"
-          class="px-5 py-2.5 rounded-full text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
+          class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           :class="activeTab === 'orders'
             ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow-md'
             : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-outline-variant/25'"
@@ -68,7 +68,7 @@
         <button
           @click="activeTab = 'security'"
           type="button"
-          class="px-5 py-2.5 rounded-full text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
+          class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shrink-0"
           :class="activeTab === 'security'
             ? 'bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest shadow-md'
             : 'bg-surface-container-low text-on-surface-variant hover:text-primary border border-outline-variant/25'"
@@ -86,7 +86,7 @@
 
       <!-- TAB 1: DIGITAL LIBRARY -->
       <div v-else-if="activeTab === 'library'" class="space-y-4">
-        <div v-if="licenses.length === 0" class="rounded-3xl bg-surface-container-low border border-outline-variant/25 p-12 text-center">
+        <div v-if="licenses.length === 0" class="rounded-xl bg-surface-container-low border border-outline-variant/25 p-12 text-center">
           <span class="material-symbols-outlined text-5xl text-outline mb-3">inventory_2</span>
           <h3 class="font-headline-sm text-primary font-bold">Belum Ada Produk di Library</h3>
           <p class="text-sm text-on-surface-variant mt-1 max-w-md mx-auto">
@@ -94,7 +94,7 @@
           </p>
           <router-link
             to="/produk"
-            class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs"
+            class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-xs"
           >
             Jelajahi Katalog Produk
           </router-link>
@@ -104,14 +104,14 @@
           <article
             v-for="lic in licenses"
             :key="lic.license_key"
-            class="rounded-3xl bg-surface-container-low border border-outline-variant/30 overflow-hidden shadow-lg flex flex-col"
+            class="rounded-xl bg-surface-container-low border border-outline-variant/30 overflow-hidden shadow-lg flex flex-col"
           >
             <div class="p-5 flex gap-4 items-start">
               <img
                 v-if="lic.image"
                 :src="lic.image"
                 :alt="lic.product_title"
-                class="w-20 h-20 rounded-2xl object-cover bg-surface-container-high shrink-0 border border-outline-variant/25"
+                class="w-20 h-20 rounded-xl object-cover bg-surface-container-high shrink-0 border border-outline-variant/25"
               />
               <div class="min-w-0 flex-1 space-y-1">
                 <div class="flex items-center gap-2">
@@ -133,7 +133,7 @@
                 <button
                   @click="copyLicense(lic.license_key)"
                   type="button"
-                  class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs text-primary font-semibold shrink-0"
+                  class="px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs text-primary font-semibold shrink-0"
                 >
                   {{ copiedKey === lic.license_key ? 'Tersalin ✓' : 'Salin' }}
                 </button>
@@ -147,7 +147,7 @@
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
                   <div
-                    class="h-full bg-gradient-to-r from-primary-container to-secondary rounded-full"
+                    class="h-full bg-gradient-to-r from-primary-container to-secondary rounded-xl"
                     :style="{ width: `${Math.min(100, (lic.download_count / Math.max(1, lic.max_downloads)) * 100)}%` }"
                   ></div>
                 </div>
@@ -161,7 +161,7 @@
                 <a
                   v-if="lic.has_file"
                   :href="getDownloadHref(lic)"
-                  class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow hover:brightness-110 shrink-0"
+                  class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest text-xs font-bold shadow hover:brightness-110 shrink-0"
                 >
                   <span class="material-symbols-outlined text-[17px]">download</span>
                   Unduh File
@@ -174,7 +174,7 @@
       </div>
 
       <!-- TAB 2: ORDER HISTORY -->
-      <div v-else-if="activeTab === 'orders'" class="rounded-3xl bg-surface-container-low border border-outline-variant/25 overflow-hidden">
+      <div v-else-if="activeTab === 'orders'" class="rounded-xl bg-surface-container-low border border-outline-variant/25 overflow-hidden">
         <div v-if="orders.length === 0" class="p-12 text-center">
           <span class="material-symbols-outlined text-5xl text-outline mb-3">receipt_long</span>
           <h3 class="font-headline-sm text-primary font-bold">Belum Ada Riwayat Transaksi</h3>
@@ -202,7 +202,7 @@
                 <td class="py-4 px-5 text-right font-bold text-on-surface">{{ formatRupiah(ord.total_amount) }}</td>
                 <td class="py-4 px-5 text-center">
                   <span
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-bold text-[11px]"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl font-bold text-[11px]"
                     :class="ord.status === 'paid'
                       ? 'bg-secondary/15 text-secondary'
                       : ord.status === 'pending'
@@ -215,7 +215,7 @@
                 <td class="py-4 px-5 text-right">
                   <router-link
                     :to="{ name: 'Invoice', params: { invoice: ord.invoice_number }, query: { token: ord.access_token } }"
-                    class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-bright text-primary font-bold"
+                    class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-primary font-bold"
                   >
                     {{ ord.status === 'pending' ? 'Bayar' : 'Lihat' }}
                   </router-link>
@@ -227,7 +227,7 @@
       </div>
 
       <!-- TAB 3: ACCOUNT SECURITY (CHANGE PASSWORD) -->
-      <div v-else class="max-w-xl rounded-3xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
+      <div v-else class="max-w-xl rounded-xl bg-surface-container-low border border-outline-variant/25 p-6 sm:p-8 space-y-5">
         <div>
           <h2 class="font-headline-sm text-primary font-bold">Perbarui Kata Sandi</h2>
           <p class="text-xs text-on-surface-variant mt-1">Gunakan kombinasi minimal 8 karakter untuk menjaga keamanan lisensi produk Anda.</p>
@@ -248,7 +248,7 @@
               v-model="pwdForm.current"
               type="password"
               required
-              class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
             />
           </div>
           <div>
@@ -258,7 +258,7 @@
               type="password"
               required
               minlength="8"
-              class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
             />
           </div>
           <div>
@@ -268,13 +268,13 @@
               type="password"
               required
               minlength="8"
-              class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
+              class="w-full bg-surface-container-lowest px-3.5 py-2.5 rounded-xl border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
             />
           </div>
           <button
             type="submit"
             :disabled="savingPwd"
-            class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all disabled:opacity-60"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary text-surface-container-lowest font-bold text-sm hover:brightness-110 shadow-md shadow-primary-container/20 active:scale-[0.99] transition-all disabled:opacity-60"
           >
             {{ savingPwd ? 'Menyimpan...' : 'Simpan Kata Sandi Baru' }}
           </button>
