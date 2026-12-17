@@ -151,69 +151,39 @@
     </main>
 
     <!-- Global Footer -->
-    <footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20 pt-space-xl pb-space-lg mt-auto">
-      <div class="w-full px-margin-mobile md:px-margin">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-space-xl">
-          <div class="space-y-space-md">
-            <div class="flex items-center gap-space-sm">
-              <BrandLogo to="/" size="md" />
-            </div>
-            <p class="font-body-md text-body-md text-on-surface leading-relaxed">
-              Platform aset digital siap produksi untuk developer, desainer, dan tim produk di Indonesia. Unduh instan dengan lisensi resmi.
+    <footer class="w-full bg-[#09090b] border-t border-white/[0.08] py-10 mt-auto">
+      <div class="w-full px-margin-mobile md:px-margin space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-md">
+            <BrandLogo to="/" size="md" />
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              Platform aset digital siap pakai untuk developer, desainer, dan tim produk. Unduh instan dengan lisensi resmi.
             </p>
-            <div class="flex items-center gap-2 text-on-surface-variant text-sm">
-              <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-              <span>Pengiriman Otomatis 24/7</span>
-            </div>
           </div>
 
-          <div class="space-y-space-sm">
-            <h4 class="font-label-lg text-label-lg text-primary tracking-wide">Katalog Produk Digital</h4>
-            <ul class="space-y-space-xs">
-              <li><router-link :to="{ path: '/produk', query: { kategori: 'UI Kit' } }" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">UI Kit &amp; Design System</router-link></li>
-              <li><router-link :to="{ path: '/produk', query: { kategori: 'Source Code' } }" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Source Code &amp; Starter</router-link></li>
-              <li><router-link :to="{ path: '/produk', query: { kategori: 'Template & OS' } }" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Template &amp; Notion OS</router-link></li>
-              <li><router-link :to="{ path: '/produk', query: { kategori: '3D & Grafis' } }" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Aset 3D &amp; Grafis</router-link></li>
-            </ul>
-          </div>
-
-          <div class="space-y-space-sm">
-            <h4 class="font-label-lg text-label-lg text-primary tracking-wide">Portal Akses</h4>
-            <ul class="space-y-space-xs">
-              <li><router-link to="/portofolio" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Portofolio &amp; Bukti Karya</router-link></li>
-              <li><router-link to="/checkout" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Keranjang &amp; Checkout</router-link></li>
-              <li><router-link to="/lacak-pesanan" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Lacak Pesanan Guest</router-link></li>
-              <li><router-link to="/lisensi" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Ketentuan Lisensi &amp; Garansi</router-link></li>
-              <li v-if="!isAuthenticated"><router-link to="/login" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Masuk ke Akun</router-link></li>
-              <li v-if="isAuthenticated"><router-link to="/akun" class="font-body-md text-body-md text-primary hover:underline transition-colors">Library Produk Saya</router-link></li>
-              <li v-if="isAdmin"><router-link to="/admin" class="font-body-md text-body-md text-secondary hover:underline transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">admin_panel_settings</span> Dashboard Admin</router-link></li>
-            </ul>
-          </div>
-
-          <div class="space-y-space-sm">
-            <h4 class="font-label-lg text-label-lg text-primary tracking-wide">Keamanan &amp; Lisensi</h4>
-            <ul class="space-y-2 text-xs text-on-surface-variant">
-              <li class="flex items-start gap-2">
-                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0 mt-0.5">verified_user</span>
-                <span>Checkout Guest &amp; Member dengan verifikasi pembayaran otomatis.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="material-symbols-outlined text-[16px] text-primary-container shrink-0 mt-0.5">key</span>
-                <span>License key unik dan akses unduhan privat terenkripsi.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0 mt-0.5">folder_zip</span>
-                <span>Semua produk terverifikasi siap unduh sebelum dipublikasikan.</span>
-              </li>
-            </ul>
-          </div>
+          <nav aria-label="Footer Navigasi" class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm">
+            <router-link to="/produk" class="text-on-surface-variant hover:text-primary transition-colors">Katalog</router-link>
+            <router-link to="/portofolio" class="text-on-surface-variant hover:text-primary transition-colors">Portofolio</router-link>
+            <router-link to="/lacak-pesanan" class="text-on-surface-variant hover:text-primary transition-colors">Lacak Pesanan</router-link>
+            <router-link to="/lisensi" class="text-on-surface-variant hover:text-primary transition-colors">Lisensi &amp; Garansi</router-link>
+            <router-link v-if="!isAuthenticated" to="/login" class="text-on-surface-variant hover:text-primary transition-colors">Masuk</router-link>
+            <router-link v-else to="/akun" class="text-primary hover:underline transition-colors font-medium">Library Saya</router-link>
+            <router-link
+              v-if="isAdmin"
+              to="/admin"
+              class="text-secondary hover:underline transition-colors inline-flex items-center gap-1 font-medium"
+            >
+              <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+              <span>Admin</span>
+            </router-link>
+          </nav>
         </div>
 
-        <div class="pt-space-lg border-t border-outline-variant/15 flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface font-body-sm text-body-sm">
+        <div class="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-outline">
           <span>© 2026 asetlab.id. Seluruh hak cipta dilindungi.</span>
-          <span class="text-on-surface-variant flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
-            AsetLab Digital Commerce Platform
+          <span class="inline-flex items-center gap-2 text-on-surface-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Pengiriman Otomatis 24/7
           </span>
         </div>
       </div>
