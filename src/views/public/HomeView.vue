@@ -127,37 +127,7 @@
         </section>
       </div>
 
-      <!-- SECTION 2: KATEGORI PRODUK DIGITAL -->
-      <section class="w-full px-margin-mobile md:px-margin py-space-lg">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-          <router-link
-            v-for="cat in categoryCards"
-            :key="cat.name"
-            :to="{ path: '/produk', query: { kategori: cat.name } }"
-            @mousemove="handleSpotlightMove"
-            class="studio-card spotlight-card group rounded-xl p-space-lg hover:-translate-y-1 flex flex-col justify-between gap-4"
-          >
-            <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-primary group-hover:text-primary-container group-hover:border-primary-container/40 transition-colors">
-                <span class="material-symbols-outlined text-[22px]">{{ cat.icon }}</span>
-              </div>
-              <span class="text-xs font-mono text-on-surface-variant">
-                {{ countByCategory(cat.name) }} item
-              </span>
-            </div>
-            <div>
-              <h2 class="font-headline-sm text-primary font-bold group-hover:text-white transition-colors">
-                {{ cat.name }}
-              </h2>
-              <p class="font-body-sm text-on-surface-variant mt-1 leading-relaxed">
-                {{ cat.desc }}
-              </p>
-            </div>
-          </router-link>
-        </div>
-      </section>
-
-      <!-- SECTION 3: PRODUK DIGITAL TERSEDIA (LIVE DARI DATABASE) -->
+      <!-- SECTION 2: PRODUK DIGITAL TERSEDIA (LIVE DARI DATABASE) -->
       <section class="w-full px-margin-mobile md:px-margin py-space-xl" id="produk-unggulan">
         <div class="max-w-7xl mx-auto space-y-space-lg">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -386,29 +356,6 @@ import { products, productsLoaded, formatRupiah } from '@/data/mockData';
 import { ConsultationsApi } from '@/services/api';
 import { handleSpotlightMove } from '@/utils/spotlight';
 
-const categoryCards = [
-  {
-    name: 'UI Kit',
-    icon: 'palette',
-    desc: 'Design system Figma, komponen responsif, dan token warna siap handoff.',
-  },
-  {
-    name: 'Source Code',
-    icon: 'code_blocks',
-    desc: 'Starter web app & landing page modern dengan kode bersih dan terdokumentasi.',
-  },
-  {
-    name: 'Template & OS',
-    icon: 'dashboard_customize',
-    desc: 'Template operasional Notion, spreadsheet bisnis, dan alur kerja produktivitas.',
-  },
-  {
-    name: '3D & Grafis',
-    icon: 'deployed_code',
-    desc: 'Ikon 3D resolusi tinggi, ilustrasi vektor, dan aset visual siap pakai.',
-  },
-];
-
 const liveProducts = computed(() =>
   products.value.filter((p) => p.status === 'Live')
 );
@@ -420,10 +367,6 @@ const readyProductsCount = computed(() =>
 const featuredProducts = computed(() =>
   liveProducts.value.slice(0, 6)
 );
-
-function countByCategory(categoryName) {
-  return liveProducts.value.filter((p) => p.category === categoryName).length;
-}
 
 const showModal = ref(false);
 const isSubmittingConsult = ref(false);
