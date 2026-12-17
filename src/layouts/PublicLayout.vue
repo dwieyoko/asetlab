@@ -52,22 +52,15 @@
             </span>
           </button>
 
-          <!-- Guest Auth Links -->
+          <!-- Guest Auth Link (subtle, non-intrusive) -->
           <template v-if="!isAuthenticated">
             <router-link
               to="/login"
-              class="hidden md:inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-white hover:bg-surface-container font-label-md transition-colors"
+              class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-on-surface-variant hover:text-white hover:bg-surface-container font-label-md transition-colors"
+              title="Masuk untuk akses Library Pembeli atau Admin"
             >
               <span class="material-symbols-outlined text-[18px]">lock</span>
               <span>Masuk</span>
-            </router-link>
-
-            <router-link
-              to="/register"
-              class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-secondary text-label-sm font-semibold border border-secondary/20 transition-all hover:scale-105"
-            >
-              <span class="material-symbols-outlined text-[16px]">person_add</span>
-              <span>Daftar</span>
             </router-link>
           </template>
 
@@ -129,11 +122,8 @@
         <router-link @click="mobileMenuOpen = false" to="/portofolio" class="py-2 text-on-surface hover:text-primary">Portofolio</router-link>
         <router-link @click="mobileMenuOpen = false" to="/checkout" class="py-2 text-on-surface hover:text-primary">Checkout</router-link>
         <template v-if="!isAuthenticated">
-          <router-link @click="mobileMenuOpen = false" to="/login" class="py-2 text-on-surface hover:text-primary flex items-center gap-2">
+          <router-link @click="mobileMenuOpen = false" to="/login" class="py-2 text-on-surface-variant hover:text-primary flex items-center gap-2 text-sm">
             <span class="material-symbols-outlined text-[18px]">lock</span> Masuk ke Akun
-          </router-link>
-          <router-link @click="mobileMenuOpen = false" to="/register" class="py-2 text-secondary hover:underline flex items-center gap-2">
-            <span class="material-symbols-outlined text-[18px]">person_add</span> Daftar Akun Baru
           </router-link>
         </template>
         <template v-else>
@@ -188,7 +178,6 @@
               <li><router-link to="/portofolio" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Portofolio &amp; Bukti Karya</router-link></li>
               <li><router-link to="/checkout" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Keranjang &amp; Checkout</router-link></li>
               <li v-if="!isAuthenticated"><router-link to="/login" class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors">Masuk ke Akun</router-link></li>
-              <li v-if="!isAuthenticated"><router-link to="/register" class="font-body-md text-body-md text-secondary hover:underline transition-colors">Daftar Anggota Baru</router-link></li>
               <li v-if="isAuthenticated"><router-link to="/akun" class="font-body-md text-body-md text-primary hover:underline transition-colors">Library Produk Saya</router-link></li>
               <li v-if="isAdmin"><router-link to="/admin" class="font-body-md text-body-md text-secondary hover:underline transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">admin_panel_settings</span> Dashboard Admin</router-link></li>
             </ul>
