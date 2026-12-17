@@ -199,10 +199,14 @@
                 <td class="py-4 px-space-md">
                   <div class="flex items-center gap-3">
                     <img
+                      v-if="item.image"
                       :src="item.image"
                       :alt="item.title"
                       class="w-12 h-12 rounded-xl object-cover bg-surface-container-high border border-outline-variant/30 shrink-0 shadow-md"
                     />
+                    <div v-else class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/30 shrink-0 flex items-center justify-center text-outline">
+                      <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                    </div>
                     <div class="flex flex-col min-w-0">
                       <span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors truncate max-w-[260px]">
                         {{ item.title }}

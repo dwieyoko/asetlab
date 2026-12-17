@@ -61,13 +61,7 @@ CREATE TABLE `products` (
   INDEX `idx_products_status_cat` (`status`, `category`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `products` (`id`, `slug`, `sku`, `title`, `category`, `price`, `original_price`, `downloads`, `rating`, `status`, `version`, `license_type`, `description`, `highlights`, `preview_url`, `image`, `tags`) VALUES
-('PROD-001', 'fintech-crypto-saas-dashboard-ui-kit', 'DS-CYBERPULSE-25', 'Fintech & Crypto SaaS Dashboard UI Kit', 'UI Kit', 349000.00, 520000.00, 412, 4.90, 'Live', 'v2.4.0', 'Commercial Agency License', 'Design system Figma lengkap dengan 240+ komponen terautentikasi token, dark mode Obsidian Cyberpulse, dan dokumentasi auto-layout.', '["240+ Komponen Figma Auto-Layout", "Design Token JSON Siap Tailwind CSS", "Dark & Light Mode Variable Ready", "Free Update Versi Minor Selamanya"]', '', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBg9T4DTRaBkFvrg4pFnhR2FgqglJ4EpxLOjsVpsi1Fq54VWbRkdS-DNQBw27OBFPqcGKygWzveoIyWU-pyyvPRgVroCHVK_EzXkPn-9Thj7ZksV_eQTkNivC5Y6_65ZhjVQBlquaRBZoJGHxXw4YCx98VAmpdZlpJcpAd9-E9-mobxP1EEp0meRavidw2lJICGSZYNFZE7_fQMC8hfRgkDnWTf6cOy0t0wWxQt0ebR7xqGMgdGOAGopg', '["Figma", "Tailwind", "SaaS", "Dark Mode"]'),
-('PROD-002', 'saas-landing-page-nextjs-tailwind', 'TMPL-NEXTJS-LANDING', 'SaaS Landing Page Next.js & Tailwind', 'Source Code', 299000.00, 450000.00, 328, 4.80, 'Live', 'v1.8.2', 'Commercial Developer License', 'Template modern Next.js 14 App Router dengan optimasi SEO 100/100, komponen modular, dan integrasi analitik siap pakai.', '["Next.js App Router + TypeScript", "Skor Lighthouse SEO & Performa 99+", "15+ Section Siap Konversi", "Dokumentasi Deploy Vercel & VPS"]', '', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDEjS290740Qc3P7-bU9o1pLp02f0R_iXh0pB2K9aF4qA-0N8jK92jZ21Q0_5p4', '["Next.js", "React", "Tailwind"]'),
-('PROD-003', 'asetlab-design-system-token-library', 'DS-TOKEN-LIB-ASET', 'Asetlab Design System & Token Library', 'UI Kit', 499000.00, 750000.00, 189, 5.00, 'Live', 'v3.0.0', 'Studio Unlimited License', 'Master token library untuk Flutter, React, Vue, dan Tailwind CSS lengkap dengan panduan tipografi dan skala warna.', '["Multi-platform Tokens (CSS, Tailwind, Flutter)", "Aksesibilitas Kontras WCAG AA", "Komponen Form, Tabel & Modal Lengkap"]', '', 'https://lh3.googleusercontent.com/aida-public/AB6AXuD28K8p02f0R_iXh0pB2K9aF4qA-0N8jK92jZ21Q0_5p4e7R8s9', '["Design System", "Tokens", "Figma"]'),
-('PROD-004', 'ecommerce-mobile-app-ui-starter', 'APP-ECOMMERCE-STARTER', 'E-Commerce Mobile App UI Starter', 'UI Kit', 279000.00, 420000.00, 541, 4.70, 'Live', 'v1.2.0', 'Commercial Single Project', 'Desain mobile app e-commerce komprehensif dengan 60+ layar mulai dari onboarding, katalog, checkout, hingga tracking paket.', '["60+ Screen iOS & Android", "Alur Checkout & Payment Siap Pakai", "Prototype Interaktif Figma"]', '', 'https://lh3.googleusercontent.com/aida-public/AB6AXuCHCeZo0BiPaq-zAbEFfp48AYriqBbCnJu2PTpOd4Kxnk9PtH3tvMmfdPqpsJVs2HDnsX0uFUiCY7YPnAuBO6wamOZfu_hQkCAZtadSIgVM-JhjdI3DiSkJpNvTI25BdCVWDfPWBWVdUumuQypcEbzeZDUFoUZh_D61XjJJKUtFMWreDUuxX3PKpmHpaNAlnl_ofhEjLxP0RpfN4b-u29NuK0DwYyPHNtPnatNlV5MmVJlceiYzwjmfQ', '["Mobile", "iOS", "Android"]'),
-('PROD-005', 'notion-startup-operating-system-2025', 'NOTION-STARTUP-OS', 'Notion Startup Operating System 2025', 'Template & OS', 189000.00, 299000.00, 875, 4.90, 'Live', 'v2.1.0', 'Personal & Team License', 'Sistem operasional Notion untuk startup, product roadmap, sprint tracking, CRM klien, dan manajemen cashflow.', '["Workspace All-in-One Startup", "Template OKR, Sprint & CRM", "Video Panduan Duplikasi & Setup"]', '', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBsG24yZr8lOo19UiP2mmk12yggLnokqBw6-04KyDJaffjOp9oKTRlJa5S1ZI1IApk53Fas6zWx9HftiX21eVE12D94355GNT8vURJYe2EwLz0zxV7aa4Rx4ZhulwLOVCzV3y4QzgpFooXBpzJf5lNJeS0EKR78vXVapOMtTfJFuOiSU-AS-0nF5d2DSLK1gnLJ2S-8vfvSI2DkzEEEkJIEyqizIdlUTT0cxOLEgS2qO7LHKRdtgSnY4A', '["Notion", "Productivity", "Startup"]'),
-('PROD-006', '3d-cybernetic-luminescent-icon-pack', '3D-CYBER-ICON-PACK', '3D Cybernetic Luminescent Icon Pack', '3D & Grafis', 249000.00, 390000.00, 160, 4.80, 'Draft', 'v1.0.0', 'Commercial Agency License', 'Koleksi 80 icon 3D format PNG resolusi tinggi transparan & Blender source file yang mudah diubah warnanya.', '["80 Icon 3D PNG 3000x3000px", "File Source .blend Tersedia", "3 Sudut Kamera Berbeda"]', '', 'https://lh3.googleusercontent.com/aida-public/AB6AXuB5PTQIeTVaAT6R-XDADGuRAXzRdY5qLwkE-w4zgfmQhUNvA24iCkA7Aq7jxZUBu9d0QM54WTYmfgOQEeSAoEFx3fUtLK7voMIsF5ZwGua8la5IsqJKtcUe5bWrUe6pRJ7U1zUGVpfeaLXw0hCKvqpguYqqbcY5S9VRGyyB9yJZmoerCmYi_18vjd0whHp2PHDKO6O4CSDRHft0YciAY441DQx1Gc411N_fXlFml-s2HmR-coZUxCUc8Q', '["3D", "Icons", "Blender"]');
+-- Produk digital dikelola langsung melalui Admin Console (/admin/produk) agar setiap produk memiliki file asli di storage privat.
 
 -- --------------------------------------------------------
 -- 3. Table `coupons` (Kode Promo / Diskon)
@@ -86,9 +80,7 @@ CREATE TABLE `coupons` (
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `coupons` (`code`, `discount_type`, `discount_value`, `min_purchase`, `max_uses`, `is_active`) VALUES
-('LAUNCH20', 'percent', 20.00, 100000.00, 500, 1),
-('HEMAT50K', 'fixed', 50000.00, 250000.00, 200, 1);
+-- Contoh data kupon dapat ditambahkan melalui Admin atau SQL manual sesuai kebutuhan promosi.
 
 -- --------------------------------------------------------
 -- 4. Table `digital_orders` (Checkout Produk Digital — Support Guest & Member)
@@ -204,12 +196,7 @@ CREATE TABLE `orders` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `orders` (`id`, `client`, `client_email`, `client_avatar`, `project`, `scope`, `assignee`, `budget`, `deadline`, `progress`, `status`) VALUES
-('ORD-2025-089', 'PT FinPay Nusantara', 'corporate@finpay.id', '', 'SaaS Crypto Tracking Platform', 'Full-Stack Web App', 'Bramantyo & Rizky', 48500000.00, '2026-10-28', 75, 'Sedang Dikerjakan'),
-('ORD-2025-090', 'KopiKultur Indonesia', 'tech@kopikultur.co.id', '', 'Omnichannel E-Commerce & Loyalty', 'Web & API Integration', 'Siti Andini', 32000000.00, '2026-11-05', 40, 'Sedang Dikerjakan'),
-('ORD-2025-091', 'LogistiKu Global', 'operation@logistiku.id', '', 'B2B Fleet Management Dashboard', 'UI/UX & Frontend Architecture', 'Bramantyo W.', 65000000.00, '2026-11-12', 15, 'Menunggu Konfirmasi'),
-('ORD-2025-092', 'TechNusa Summit 2026', 'event@technusa.id', '', 'Event Landing Page & Ticketing Gateway', 'Landing Page & Payment Hook', 'Tim Frontend', 25000000.00, '2026-10-20', 100, 'Selesai'),
-('ORD-2025-093', 'Nexa Brand Studio', 'hello@nexabrand.com', '', 'Social Media Growth & Creative Automation', 'Creative Direction & Ads Strategy', 'Siti Andini', 18500000.00, '2026-10-30', 60, 'Review');
+-- Tabel pesanan proyek dimulai kosong untuk data produksi riil.
 
 -- --------------------------------------------------------
 -- 9. Table `transactions` (Buku Besar / Ledger Keuangan)
@@ -239,12 +226,7 @@ CREATE TABLE `transactions` (
   INDEX `idx_trx_invoice` (`ref_invoice`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `transactions` (`id`, `ref_invoice`, `date`, `client`, `client_email`, `category`, `gateway`, `method`, `amount`, `fee_amount`, `net_amount`, `status`, `paid_at`) VALUES
-('TRX-94821', 'INV/20261022/ASET/9041', '22 Okt 2026, 14:32 WIB', 'PT FinPay Nusantara', 'corporate@finpay.id', 'Termin II (Milestone Proyek)', 'midtrans', 'BCA Virtual Account', 24250000.00, 4000.00, 24246000.00, 'Berhasil', '2026-10-22 14:32:00'),
-('TRX-94820', 'INV/20261022/DIGI/1049', '22 Okt 2026, 12:15 WIB', 'Budi Santoso (Studio Dev)', 'budi@studiodev.id', 'Pembelian Lisensi UI Kit', 'midtrans', 'QRIS Dinamis', 349000.00, 2443.00, 346557.00, 'Berhasil', '2026-10-22 12:15:00'),
-('TRX-94819', 'INV/20261021/DIGI/1048', '21 Okt 2026, 19:40 WIB', 'Dian Permana', 'dian@permana.id', 'Next.js Landing Template', 'midtrans', 'Mandiri Virtual Account', 299000.00, 4000.00, 295000.00, 'Berhasil', '2026-10-21 19:40:00'),
-('TRX-94818', 'INV/20261021/ASET/9040', '21 Okt 2026, 16:05 WIB', 'LogistiKu Global', 'operation@logistiku.id', 'DP 30% Perancangan Sistem', 'manual', 'Transfer Bank Corporate', 19500000.00, 0.00, 19500000.00, 'Menunggu', NULL),
-('TRX-94817', 'INV/20261020/DIGI/1047', '20 Okt 2026, 11:22 WIB', 'Ahmad Fauzi', 'ahmad.fauzi@gmail.com', 'Notion Startup OS 2025', 'midtrans', 'GoPay / QRIS', 189000.00, 1323.00, 187677.00, 'Berhasil', '2026-10-20 11:22:00');
+-- Tabel buku besar transaksi dimulai kosong untuk data transaksi riil.
 
 -- --------------------------------------------------------
 -- 10. Table `consultations` (Lead Form Konsultasi Publik)

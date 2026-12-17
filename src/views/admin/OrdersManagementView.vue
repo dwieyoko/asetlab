@@ -125,12 +125,12 @@
         </div>
         <div>
           <div class="flex items-baseline gap-2">
-            <span class="font-headline-lg text-headline-lg font-bold text-primary">4.96</span>
-            <span class="font-body-sm text-body-sm text-outline">/ 5.0 Rating CSAT</span>
+            <span class="font-headline-lg text-headline-lg font-bold text-primary">{{ averageProgress }}%</span>
+            <span class="font-body-sm text-body-sm text-outline">Rerata Progres</span>
           </div>
-          <div class="mt-2 flex items-center gap-1 text-secondary">
-            <span v-for="i in 5" :key="i" class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
-            <span class="font-label-sm text-label-sm text-outline ml-1">100% On-time</span>
+          <div class="mt-2 flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+            <span class="material-symbols-outlined text-[16px]">task_alt</span>
+            <span>{{ completedCount }} dari {{ orders.length }} proyek selesai</span>
           </div>
         </div>
       </div>
@@ -341,7 +341,7 @@
             Menampilkan {{ filteredOrders.length }} dari {{ orders.length }} total pesanan
           </span>
           <div class="flex items-center gap-2">
-            <span class="font-label-sm text-label-sm text-outline">Sinkronisasi otomatis ke LocalStorage</span>
+            <span class="font-label-sm text-label-sm text-outline">Tersinkron dengan database MySQL</span>
           </div>
         </div>
       </div>
@@ -562,7 +562,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-on-surface-variant mb-1">PIC Tim / Assignee</label>
-              <input v-model="newOrder.assignee" type="text" placeholder="Bramantyo & Tim Frontend" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
+              <input v-model="newOrder.assignee" type="text" placeholder="Nama PIC / Tim" class="w-full bg-surface-container-low px-3.5 py-2.5 rounded-lg border border-outline-variant/40 text-sm text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all">
             </div>
           </div>
 
@@ -685,7 +685,7 @@
         </div>
         <h3 class="font-headline-sm text-headline-sm text-primary font-bold mb-2">Hapus Pesanan?</h3>
         <p class="font-body-sm text-body-sm text-on-surface-variant mb-6">
-          Apakah Anda yakin ingin menghapus pesanan <strong class="text-primary font-bold">{{ deletingOrder.id }} - {{ deletingOrder.client }}</strong>? Tindakan ini akan menghapus data dari sistem dan LocalStorage.
+          Apakah Anda yakin ingin menghapus pesanan <strong class="text-primary font-bold">{{ deletingOrder.id }} - {{ deletingOrder.client }}</strong>? Tindakan ini akan menghapus data dari database.
         </p>
 
         <div class="flex items-center justify-center gap-3">
@@ -734,7 +734,7 @@ const newOrder = ref({
   clientEmail: '',
   project: '',
   scope: 'Fullstack Web Application',
-  assignee: 'Bramantyo & Tim',
+  assignee: 'Tim AsetLab',
   budget: 25000000,
   deadline: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
   status: 'Menunggu Konfirmasi'
@@ -754,7 +754,12 @@ const pendingCount = computed(() => orders.value.filter(o => o.status === 'Menun
 const inProgressCount = computed(() => orders.value.filter(o => o.status === 'Sedang Dikerjakan').length);
 const reviewCount = computed(() => orders.value.filter(o => o.status === 'Review').length);
 const completedCount = computed(() => orders.value.filter(o => o.status === 'Selesai').length);
-const totalPipelineValue = computed(() => orders.value.reduce((acc, o) => acc + (o.budget || 0), 0));
+const totalPipelineValue = computed(() => orders.value.reduce((acc, o) => acc + (Number(o.budget) || 0), 0));
+const averageProgress = computed(() => {
+  if (orders.value.length === 0) return 0;
+  const total = orders.value.reduce((acc, o) => acc + (Number(o.progress) || 0), 0);
+  return Math.round(total / orders.value.length);
+});
 
 // Status Tabs with dynamic counts
 const statusTabs = computed(() => [
@@ -821,14 +826,18 @@ function getStatusDotClass(status) {
 }
 
 // Cycle status through workflow: Menunggu -> Sedang Dikerjakan -> Review -> Selesai
-function cycleStatus(order) {
+async function cycleStatus(order) {
   const flow = ['Menunggu Konfirmasi', 'Sedang Dikerjakan', 'Review', 'Selesai'];
   const currentIndex = flow.indexOf(order.status);
   const nextStatus = currentIndex >= 0 && currentIndex < flow.length - 1 ? flow[currentIndex + 1] : flow[0];
   const nextProgress = nextStatus === 'Selesai' ? 100 : nextStatus === 'Review' ? 85 : nextStatus === 'Sedang Dikerjakan' ? 50 : 10;
-  
-  updateOrder(order.id, { status: nextStatus, progress: nextProgress });
-  showToast(`Pesanan ${order.id} dimajukan ke: ${nextStatus}`);
+
+  try {
+    await updateOrder(order.id, { status: nextStatus, progress: nextProgress });
+    showToast(`Pesanan ${order.id} dimajukan ke: ${nextStatus}`);
+  } catch (err) {
+    showToast(err?.message || 'Gagal memperbarui status pesanan.');
+  }
 }
 
 // CRUD: Create
@@ -838,7 +847,7 @@ function openAddModal() {
     clientEmail: '',
     project: '',
     scope: 'Fullstack Web Application',
-    assignee: 'Bramantyo & Tim',
+    assignee: 'Tim AsetLab',
     budget: 25000000,
     deadline: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
     status: 'Menunggu Konfirmasi'
@@ -846,10 +855,14 @@ function openAddModal() {
   showNewOrderModal.value = true;
 }
 
-function submitCreateOrder() {
-  const created = addOrder(newOrder.value);
-  showNewOrderModal.value = false;
-  showToast(`Pesanan baru "${created.id} - ${created.client}" berhasil dibuat!`);
+async function submitCreateOrder() {
+  try {
+    const created = await addOrder(newOrder.value);
+    showNewOrderModal.value = false;
+    showToast(`Pesanan baru "${created.id} - ${created.client}" berhasil dibuat!`);
+  } catch (err) {
+    showToast(err?.message || 'Gagal menyimpan pesanan ke database.');
+  }
 }
 
 // CRUD: Update
@@ -858,11 +871,14 @@ function openEditModal(order) {
   showEditModal.value = true;
 }
 
-function submitEditOrder() {
-  if (editingOrder.value) {
-    updateOrder(editingOrder.value.id, editingOrder.value);
+async function submitEditOrder() {
+  if (!editingOrder.value) return;
+  try {
+    await updateOrder(editingOrder.value.id, editingOrder.value);
     showEditModal.value = false;
     showToast(`Pesanan ${editingOrder.value.id} berhasil diperbarui!`);
+  } catch (err) {
+    showToast(err?.message || 'Gagal memperbarui pesanan.');
   }
 }
 
@@ -871,13 +887,17 @@ function confirmDelete(order) {
   deletingOrder.value = order;
 }
 
-function executeDelete() {
-  if (deletingOrder.value) {
-    const id = deletingOrder.value.id;
-    const client = deletingOrder.value.client;
-    deleteOrder(id);
+async function executeDelete() {
+  if (!deletingOrder.value) return;
+  const id = deletingOrder.value.id;
+  const client = deletingOrder.value.client;
+  try {
+    await deleteOrder(id);
     deletingOrder.value = null;
     showToast(`Pesanan ${id} (${client}) berhasil dihapus.`);
+  } catch (err) {
+    deletingOrder.value = null;
+    showToast(err?.message || 'Gagal menghapus pesanan.');
   }
 }
 </script>

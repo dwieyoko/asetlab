@@ -154,6 +154,8 @@ class PaymentGatewayService
             'QRIS Dinamis'             => 'QRIS2',
             'BCA Virtual Account'      => 'BCAVA',
             'Mandiri Virtual Account'  => 'MANDIRIVA',
+            'BRI Virtual Account'      => 'BRIVA',
+            'BNI Virtual Account'      => 'BNIVA',
             'BRI / BNI Virtual Account' => 'BRIVA',
         ];
         $channelCode = $methodMap[$order['payment_method'] ?? ''] ?? 'QRIS2';

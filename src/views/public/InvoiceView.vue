@@ -125,7 +125,7 @@
                 <span>Mode Simulator Pembayaran Aktif (Testing End-to-End)</span>
               </div>
               <p class="text-xs text-on-surface-variant">
-                Gateway pembayaran sedang dalam mode simulator di <code class="text-primary">api/secrets.php</code>. Klik tombol di bawah untuk mensimulasikan webhook pelunasan otomatis &amp; menerbitkan License Key + akses unduhan file privat.
+                Gateway pembayaran sedang dalam mode simulator pengujian. Klik tombol di bawah untuk mensimulasikan pelunasan &amp; penerbitan License Key + akses unduhan file privat.
               </p>
               <div class="flex flex-wrap items-center gap-3">
                 <button
@@ -462,7 +462,7 @@ async function payWithMidtransSnap() {
     if (order.value.payment_url) {
       window.open(order.value.payment_url, '_blank');
     } else {
-      showNotice('Snap token belum tersedia. Periksa MIDTRANS_CLIENT_KEY di api/secrets.php.', 'error');
+      showNotice('Snap token belum tersedia. Silakan muat ulang atau hubungi dukungan.', 'error');
     }
     return;
   }

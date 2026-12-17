@@ -153,7 +153,10 @@
                 :key="item.id"
                 class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/20"
               >
-                <img :src="item.image" :alt="item.title" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+                <img v-if="item.image" :src="item.image" :alt="item.title" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+                <div v-else class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-outline shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                </div>
                 <div class="flex-1 min-w-0">
                   <p class="text-xs font-bold text-primary truncate">{{ item.title }}</p>
                   <p class="text-[11px] text-outline truncate">{{ item.license_type }}</p>
@@ -178,7 +181,7 @@
                 <input
                   v-model="couponInput"
                   type="text"
-                  placeholder="Contoh: LAUNCH20"
+                  placeholder="Masukkan kode promo"
                   class="flex-1 bg-surface-container-lowest px-3.5 py-2 rounded-lg border border-outline-variant/40 text-xs uppercase font-mono text-primary placeholder:text-outline/60 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all"
                 />
                 <button
@@ -235,7 +238,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useCart, saveRecentInvoice } from '@/stores/cart';
 import { useAuth } from '@/stores/auth';
@@ -253,11 +256,25 @@ const buyer = ref({
   whatsapp: (user.value?.whatsapp || '').replace(/^62/, ''),
 });
 
+watch(
+  user,
+  (u) => {
+    if (!u) return;
+    if (!buyer.value.name) buyer.value.name = u.name || '';
+    if (!buyer.value.email) buyer.value.email = u.email || '';
+    if (!buyer.value.whatsapp && u.whatsapp) {
+      buyer.value.whatsapp = String(u.whatsapp).replace(/^62/, '');
+    }
+  },
+  { immediate: true }
+);
+
 const paymentMethods = [
-  { id: 'qris', label: 'QRIS Dinamis', badge: 'Termurah & Instan', desc: 'Scan via GoPay, OVO, DANA, ShopeePay, BCA/Mandiri Mobile' },
+  { id: 'qris', label: 'QRIS Dinamis', badge: 'Instan', desc: 'Scan via GoPay, OVO, DANA, ShopeePay, atau Mobile Banking' },
   { id: 'bca_va', label: 'BCA Virtual Account', badge: 'Otomatis', desc: 'Verifikasi otomatis 24 jam via m-BCA / KlikBCA' },
   { id: 'mandiri_va', label: 'Mandiri Virtual Account', badge: '', desc: 'Bayar mudah lewat Livin by Mandiri' },
-  { id: 'bri_va', label: 'BRI / BNI Virtual Account', badge: '', desc: 'Transfer virtual account bank Himbara' },
+  { id: 'bri_va', label: 'BRI Virtual Account', badge: '', desc: 'Transfer virtual account BRI (BRIVA)' },
+  { id: 'bni_va', label: 'BNI Virtual Account', badge: '', desc: 'Transfer virtual account BNI' },
 ];
 
 const selectedPaymentMethod = ref('QRIS Dinamis');
@@ -284,17 +301,9 @@ async function applyCoupon() {
       couponMessage.value = `Kupon ${code} berhasil diterapkan! Hemat ${formatRupiah(discountAmount.value)}.`;
     }
   } catch (err) {
-    // Fallback validasi demo lokal jika backend PHP sedang offline saat dev Vite
-    if (!err?.status && (code === 'LAUNCH20' || code === 'HEMAT50K')) {
-      const disc = code === 'LAUNCH20' ? Math.round(subtotal.value * 0.2) : Math.min(subtotal.value, 50000);
-      appliedCoupon.value = { code };
-      discountAmount.value = disc;
-      couponMessage.value = `Kupon ${code} diterapkan (mode dev lokal): hemat ${formatRupiah(disc)}.`;
-    } else {
-      appliedCoupon.value = null;
-      discountAmount.value = 0;
-      couponMessage.value = err?.message || 'Kode kupon tidak valid.';
-    }
+    appliedCoupon.value = null;
+    discountAmount.value = 0;
+    couponMessage.value = err?.message || 'Kode kupon tidak valid atau tidak dapat diverifikasi.';
   } finally {
     checkingCoupon.value = false;
   }

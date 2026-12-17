@@ -137,15 +137,14 @@
             <span class="font-label-sm text-label-sm text-on-surface-variant">Live Real-time</span>
           </div>
 
-          <!-- Notification Bell -->
-          <button 
-            @click="notifyClicked"
-            class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors" 
-            type="button"
+          <!-- Status Link -->
+          <router-link
+            to="/admin/transaksi"
+            class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors"
+            title="Pantau Mutasi Transaksi"
           >
-            <span class="material-symbols-outlined text-[22px]">notifications</span>
-            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span>
-          </button>
+            <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+          </router-link>
 
           <div class="h-6 w-px bg-outline-variant/40"></div>
 
@@ -190,9 +189,5 @@ const adminInitials = computed(() => {
 function handleLogout() {
   logout();
   router.push('/login');
-}
-
-function notifyClicked() {
-  alert('Notifikasi: Seluruh layanan dan gateway pembayaran normal.');
 }
 </script>

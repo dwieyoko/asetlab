@@ -57,10 +57,14 @@
           class="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/25 flex gap-3.5 items-start group"
         >
           <img
+            v-if="item.image"
             :src="item.image"
             :alt="item.title"
             class="w-16 h-16 rounded-xl object-cover bg-surface-container-high shrink-0 border border-outline-variant/20"
           />
+          <div v-else class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center text-outline shrink-0 border border-outline-variant/20">
+            <span class="material-symbols-outlined text-[24px]">inventory_2</span>
+          </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-start justify-between gap-2">
               <router-link
@@ -124,17 +128,42 @@
           Bisa Guest Checkout tanpa daftar akun
         </p>
       </div>
+
+      <!-- Recent Guest Invoices (from localStorage) -->
+      <div v-if="recentInvoices.length > 0" class="px-6 py-4 border-t border-outline-variant/20 bg-surface-container-lowest space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-outline block">Riwayat Invoice Terakhir</span>
+        <div class="space-y-1.5 max-h-28 overflow-y-auto">
+          <router-link
+            v-for="inv in recentInvoices.slice(0, 3)"
+            :key="inv.invoice_number"
+            :to="{ name: 'Invoice', params: { invoice: inv.invoice_number }, query: inv.access_token ? { token: inv.access_token } : {} }"
+            @click="closeCartDrawer"
+            class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs border border-outline-variant/20 transition-colors"
+          >
+            <span class="font-mono font-bold text-primary truncate">{{ inv.invoice_number }}</span>
+            <span class="text-secondary font-semibold shrink-0 ml-2">{{ formatRupiah(inv.total_amount) }}</span>
+          </router-link>
+        </div>
+      </div>
     </aside>
   </Teleport>
 </template>
 
 <script setup>
+import { ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { useCart } from '@/stores/cart';
+import { useCart, getRecentInvoices } from '@/stores/cart';
 import { formatRupiah } from '@/data/mockData';
 
 const router = useRouter();
 const { items, isOpen, count, subtotal, removeFromCart, closeCartDrawer } = useCart();
+const recentInvoices = ref(getRecentInvoices());
+
+watch(isOpen, (open) => {
+  if (open) {
+    recentInvoices.value = getRecentInvoices();
+  }
+});
 
 function goToCheckout() {
   closeCartDrawer();

@@ -41,10 +41,14 @@
           <div class="lg:col-span-7 space-y-6">
             <div class="relative rounded-3xl overflow-hidden bg-surface-container-low border border-outline-variant/30 shadow-2xl">
               <img
+                v-if="product.image"
                 :src="product.image"
                 :alt="product.title"
                 class="w-full h-[280px] sm:h-[420px] object-cover"
               />
+              <div v-else class="w-full h-[280px] sm:h-[420px] flex items-center justify-center bg-surface-container-highest text-outline">
+                <span class="material-symbols-outlined text-6xl">inventory_2</span>
+              </div>
               <div class="absolute top-4 left-4 flex flex-wrap items-center gap-2">
                 <span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary-container text-xs font-bold border border-primary-container/30">
                   {{ product.category }}
@@ -107,10 +111,9 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-xs text-outline">SKU: {{ product.sku }}</span>
-                  <div class="flex items-center gap-1 text-secondary text-xs font-bold">
-                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
-                    <span class="text-primary">{{ product.rating || 4.9 }}</span>
-                    <span class="text-on-surface-variant font-normal">({{ product.downloads || 0 }} terjual)</span>
+                  <div v-if="product.downloads > 0" class="flex items-center gap-1 text-secondary text-xs font-bold">
+                    <span class="material-symbols-outlined text-[16px]">download_done</span>
+                    <span class="text-on-surface-variant font-normal">{{ product.downloads }} terjual</span>
                   </div>
                 </div>
                 <h1 class="font-headline-lg text-2xl sm:text-3xl text-primary font-extrabold tracking-tight leading-tight">
@@ -159,7 +162,7 @@
               </div>
 
               <!-- Action CTAs -->
-              <div class="space-y-3 pt-1">
+              <div v-if="product.has_file" class="space-y-3 pt-1">
                 <button
                   @click="buyNow"
                   type="button"
@@ -179,6 +182,13 @@
                   </span>
                   <span>{{ alreadyInCart ? 'Sudah di Keranjang — Lihat Keranjang' : 'Tambah ke Keranjang' }}</span>
                 </button>
+              </div>
+              <div v-else class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs space-y-1">
+                <div class="flex items-center gap-2 font-bold">
+                  <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+                  <span>Produk Belum Tersedia untuk Checkout</span>
+                </div>
+                <p class="text-on-surface-variant">File unduhan produk ini sedang disiapkan agar pembeli langsung menerima paket lengkap saat pelunasan.</p>
               </div>
 
               <!-- Trust Footnotes -->
@@ -232,7 +242,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { products, formatRupiah, formatFileSize } from '@/data/mockData';
 import { ProductsApi } from '@/services/api';
@@ -245,25 +255,64 @@ const { addToCart, hasInCart, openCartDrawer } = useCart();
 const product = ref(null);
 const isLoading = ref(true);
 
+function updateProductSeo(p) {
+  if (typeof document === 'undefined' || !p) return;
+  document.title = `${p.title} — asetlab.id`;
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl) {
+    descEl.setAttribute('content', p.description || `${p.title} (${p.category}) — Produk digital siap unduh di asetlab.id`);
+  }
+
+  let ldEl = document.getElementById('product-jsonld');
+  if (!ldEl) {
+    ldEl = document.createElement('script');
+    ldEl.id = 'product-jsonld';
+    ldEl.type = 'application/ld+json';
+    document.head.appendChild(ldEl);
+  }
+  ldEl.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.title,
+    description: p.description || p.title,
+    sku: p.sku,
+    category: p.category,
+    image: p.image || undefined,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'IDR',
+      price: Number(p.price || 0),
+      availability: p.has_file && p.status === 'Live' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      url: window.location.href,
+    },
+  });
+}
+
+function clearProductSeo() {
+  if (typeof document === 'undefined') return;
+  const ldEl = document.getElementById('product-jsonld');
+  if (ldEl) ldEl.remove();
+}
+
 async function loadProduct() {
   isLoading.value = true;
   const slugOrId = String(route.params.slug || '');
 
-  // Cari dulu di store lokal agar instan
   const localMatch = products.value.find(
     (p) => p.slug === slugOrId || p.id === slugOrId
   );
   if (localMatch) {
     product.value = localMatch;
+    updateProductSeo(localMatch);
   }
 
-  // Ambil versi terbaru dari backend API
   try {
     const res = slugOrId.startsWith('PROD-')
       ? await ProductsApi.getById(slugOrId)
       : await ProductsApi.getBySlug(slugOrId);
     if (res?.status === 'success' && res?.data) {
       product.value = res.data;
+      updateProductSeo(res.data);
     }
   } catch {
     if (!localMatch) {
@@ -295,7 +344,7 @@ const relatedProducts = computed(() => {
 });
 
 function handleAddToCart() {
-  if (!product.value) return;
+  if (!product.value || !product.value.has_file) return;
   if (alreadyInCart.value) {
     openCartDrawer();
   } else {
@@ -304,11 +353,12 @@ function handleAddToCart() {
 }
 
 function buyNow() {
-  if (!product.value) return;
+  if (!product.value || !product.value.has_file) return;
   addToCart(product.value, { openDrawer: false });
   router.push('/checkout');
 }
 
 onMounted(loadProduct);
+onUnmounted(clearProductSeo);
 watch(() => route.params.slug, loadProduct);
 </script>

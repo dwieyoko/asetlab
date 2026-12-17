@@ -140,8 +140,25 @@ try {
         $stmtProd->execute($uniqueIds);
         $dbProducts = $stmtProd->fetchAll();
 
-        if (count($dbProducts) === 0) {
-            sendResponse(['status' => 'error', 'message' => 'Produk yang dipilih tidak tersedia atau belum Live'], 404);
+        if (count($dbProducts) !== count($uniqueIds)) {
+            $foundIds = array_column($dbProducts, 'id');
+            $missingIds = array_values(array_diff($uniqueIds, $foundIds));
+            sendResponse([
+                'status'  => 'error',
+                'message' => 'Sebagian produk di keranjang tidak tersedia atau sudah tidak aktif: ' . implode(', ', $missingIds),
+            ], 404);
+        }
+
+        // Pastikan seluruh produk memiliki file digital fisik di storage privat sebelum diproses
+        foreach ($dbProducts as $prod) {
+            $safeBase = !empty($prod['file_path']) ? basename((string) $prod['file_path']) : '';
+            $fullPath = $safeBase !== '' ? (STORAGE_PRIVATE_DIR . '/' . $safeBase) : '';
+            if ($safeBase === '' || !is_file($fullPath)) {
+                sendResponse([
+                    'status'  => 'error',
+                    'message' => 'Produk "' . $prod['title'] . '" belum siap dibeli karena file unduhan belum tersedia.',
+                ], 400);
+            }
         }
 
         $subtotal = 0.0;
@@ -249,8 +266,16 @@ try {
         }
 
         if ($appliedCoupon) {
-            $stmtIncCoupon = $pdo->prepare("UPDATE coupons SET used_count = used_count + 1 WHERE id = ?");
+            $stmtIncCoupon = $pdo->prepare(
+                "UPDATE coupons
+                 SET used_count = used_count + 1
+                 WHERE id = ? AND is_active = 1 AND (max_uses IS NULL OR used_count < max_uses)"
+            );
             $stmtIncCoupon->execute([$appliedCoupon['id']]);
+            if ($stmtIncCoupon->rowCount() === 0) {
+                $pdo->rollBack();
+                sendResponse(['status' => 'error', 'message' => 'Kuota kupon telah habis atau tidak aktif'], 400);
+            }
         }
 
         $trxId       = 'TRX-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
